@@ -15,12 +15,8 @@ export interface ContactEnv {
   MS_CLIENT_SECRET?: string;
   CONTACT_SENDER?: string;
 }
-export type ContactTopic = 'project' | 'demo';
 export interface ContactData {
   id: string;
-  // A project inquiry, or a Swirl Cloud demo request naming the company.
-  topic: ContactTopic;
-  company: string;
   name: string;
   email: string;
   subject: string;
@@ -53,30 +49,18 @@ function validEmail(email: string): boolean {
   return dot > 0 && dot < domain.length - 1;
 }
 
-// Demo requests carry no visitor subject; the company names the inquiry, its
-// notification and its CRM lead.
-const demoSubject = (company: string) => `Démo Swirl Cloud — ${company}`;
-
 export function validateContact(value: unknown): ContactData | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const v = value as Record<string, unknown>;
-  const topic = v.topic;
-  if (topic !== 'project' && topic !== 'demo') return null;
-  const company = v.company ?? '';
-  if (typeof company !== 'string') return null;
-  const subject = topic === 'demo' ? '' : v.subject;
-  if (typeof subject !== 'string') return null;
   if (
-    !['id', 'name', 'email', 'message', 'website'].every(
+    !['id', 'name', 'email', 'subject', 'message', 'website'].every(
       (k) => typeof v[k] === 'string',
     )
   )
     return null;
   const data = {
     ...v,
-    topic,
-    company: company.trim(),
-    subject: topic === 'demo' ? demoSubject(company.trim()) : subject.trim(),
+    subject: (v.subject as string).trim(),
     name: (v.name as string).trim(),
     email: (v.email as string).trim().toLowerCase(),
     message: (v.message as string).trim(),
@@ -99,11 +83,6 @@ export function validateContact(value: unknown): ContactData | null {
     data.subject.length > 160 ||
     // oxlint-disable-next-line no-control-regex -- Subjects must not contain ASCII control bytes.
     /[\x00-\x1f\x7f]/.test(data.subject) ||
-    // 140 keeps a demo subject (prefix and company) within the 160 above.
-    data.company.length > 140 ||
-    (data.topic === 'demo' && data.company.length < 2) ||
-    // oxlint-disable-next-line no-control-regex -- Company names are single-line text.
-    /[\x00-\x1f\x7f]/.test(data.company) ||
     !['fr', 'en'].includes(data.lang) ||
     data.consent !== true ||
     !Number.isFinite(data.startedAt) ||
@@ -155,7 +134,6 @@ const notificationText = (data: ContactData) =>
   [
     `Nom : ${data.name}`,
     `E-mail : ${data.email}`,
-    ...(data.company ? [`Entreprise : ${data.company}`] : []),
     `Sujet : ${data.subject}`,
     '',
     data.message,
@@ -333,15 +311,13 @@ interface StoredContact {
   name: string;
   message: string;
   service: string;
-  topic: string;
-  company: string | null;
   notification_status: string;
 }
 
 function findContact(db: ContactDatabase, id: string) {
   return db
     .prepare(
-      'SELECT email,name,message,service,topic,company,notification_status FROM contact_messages WHERE id = ?',
+      'SELECT email,name,message,service,notification_status FROM contact_messages WHERE id = ?',
     )
     .bind(id)
     .first<StoredContact>();
@@ -355,9 +331,7 @@ function duplicateResponse(
     existing.email !== data.email ||
     existing.name !== data.name ||
     existing.message !== data.message ||
-    existing.service !== data.subject ||
-    existing.topic !== data.topic ||
-    (existing.company ?? '') !== data.company
+    existing.service !== data.subject
   )
     return json({ error: 'conflict' }, 409);
   return json({ ok: true, notified: existing.notification_status === 'sent' });

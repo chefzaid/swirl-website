@@ -3,8 +3,6 @@ import { SqliteContactDatabase } from '../runtime/sqlite.ts';
 import type { ContactData } from '../server/contact.ts';
 export const valid = (): ContactData => ({
   id: crypto.randomUUID(),
-  topic: 'project',
-  company: '',
   name: 'Test visitor',
   email: 'visitor@example.test',
   subject: 'Refonte de notre portail client',

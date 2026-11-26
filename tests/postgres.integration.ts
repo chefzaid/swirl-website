@@ -28,8 +28,6 @@ if (
   );
 const fixture = (): ContactData => ({
   id: crypto.randomUUID(),
-  topic: 'project',
-  company: '',
   name: 'Test visitor',
   email: 'visitor@example.test',
   subject: 'Architecture',
@@ -262,7 +260,7 @@ void test('PostgreSQL shared storage, delivery ownership and snapshot migration'
       try {
         const path = join(directory, 'contact.sqlite');
         const sqlite = new SqliteContactDatabase(path, 'db/migrations');
-        const row = { ...fixture(), topic: 'demo' as const, company: 'Acme' };
+        const row = fixture();
         await insertWithinLimits(
           sqlite,
           row,
@@ -270,7 +268,9 @@ void test('PostgreSQL shared storage, delivery ownership and snapshot migration'
           Date.now(),
         );
         sqlite.sqlite
-          .prepare("UPDATE contact_messages SET notification_status = 'failed'")
+          .prepare(
+            "UPDATE contact_messages SET notification_status = 'failed', topic = 'demo', company = 'Acme'",
+          )
           .run();
         sqlite.sqlite
           .prepare(

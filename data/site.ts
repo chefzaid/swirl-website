@@ -73,8 +73,6 @@ const serviceSlugs: Record<Service['id'], Bilingual> = {
 };
 export const homePath = (lang: Lang) => (lang === 'fr' ? '/' : '/en/');
 export const contactPath = (lang: Lang) => `${homePath(lang)}#contact`;
-// Opens the contact form with the Swirl Cloud demo request selected.
-export const demoPath = (lang: Lang) => `${homePath(lang)}?topic=demo#contact`;
 export const privacyPath = (lang: Lang) =>
   lang === 'fr' ? '/confidentialite/' : '/en/privacy/';
 export const projectsPath = (lang: Lang) =>

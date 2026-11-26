@@ -6,7 +6,7 @@ import ContactCta from '../../components/ContactCta.astro';
 import type { Lang } from '../../data/portfolio';
 import { product } from '../../data/product';
 import { howItWorks as page } from '../../data/how-it-works';
-import { absoluteUrl, productPagePath, productPath, siteConfig, relatedArticles, demoPath } from '../../data/site';
+import { absoluteUrl, productPagePath, productPath, siteConfig, relatedArticles, contactPath } from '../../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const en = lang === 'en';
@@ -23,7 +23,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
       <h1>{page.heading[lang]} <span>{page.accent[lang]}</span></h1>
       <p class="case-lead">{page.lead[lang]}</p>
       <div class="hero-actions">
-        <a class="button" href={demoPath(lang)}>{en ? 'Request a demo' : 'Demander une démo'} <span aria-hidden="true">↗</span></a>
+        <a class="button" href={contactPath(lang)}>{en ? 'Request a demo' : 'Demander une démo'} <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="#architecture">{en ? 'See the architecture' : 'Voir l’architecture'} <span aria-hidden="true">↓</span></a>
       </div>
       <ul class="tags case-tags" aria-label="Technologies">{page.tags.map(tag => <li>{tag}</li>)}</ul>

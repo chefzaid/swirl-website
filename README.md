@@ -100,11 +100,11 @@ blocks requests to Odoo. Install its browser once with
 
 ## Contact form and data
 
-Visitors send a project inquiry or a Swirl Cloud demo request (links ending in
-`?topic=demo#contact` preselect it). The form confirms that the inquiry is
-**stored**, not emailed. It checks the origin, validates every field, limits
-body size and submission rate, and uses a honeypot, a timing check and
-idempotency keys. No endpoint lists messages.
+The form stores inquiries in the private `contact_messages` table and confirms
+that the inquiry is **stored**, not emailed. It checks the origin, validates
+every field (including a free-text subject), limits body size and submission
+rate, and uses a honeypot, a timing check and idempotency keys. No endpoint
+lists messages.
 
 - **Storage:** SQLite on a persistent volume, one replica. PostgreSQL is opt-in
   and needs a data cutover first; see [PostgreSQL and HA](docs/high-availability.md).
@@ -122,7 +122,7 @@ Inspect a local database without changing it:
 node --input-type=module -e "
 import { DatabaseSync } from 'node:sqlite';
 const db = new DatabaseSync('.data/contact.sqlite', { readOnly: true });
-console.table(db.prepare('SELECT id, topic, company, name, email, created_at, notification_status FROM contact_messages ORDER BY created_at DESC').all());
+console.table(db.prepare('SELECT id, name, email, service, created_at, notification_status FROM contact_messages ORDER BY created_at DESC').all());
 db.close();"
 ```
 

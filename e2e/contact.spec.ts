@@ -15,10 +15,10 @@ async function hydratedForm(page: Page) {
   return form;
 }
 
-test('a project inquiry is stored and confirmed', async ({ page }) => {
+test('a contact inquiry is stored and confirmed', async ({ page }) => {
   await page.goto('/en/#contact');
   const form = await hydratedForm(page);
-  await expect(form.getByLabel('A project')).toBeChecked();
+  await expect(form.getByRole('radio')).toHaveCount(0);
   await form.getByLabel('Your name').fill('Ada Lovelace');
   await form.getByLabel('Your email').fill('ada@example.com');
   await form.getByLabel('Subject').fill('Analytical engine');
@@ -33,24 +33,25 @@ test('a project inquiry is stored and confirmed', async ({ page }) => {
   await expect(page.getByText('Your message has been saved.')).toBeVisible();
 });
 
-test('the product page opens a Swirl Cloud demo request', async ({ page }) => {
+test('the product page demo link opens the contact form directly on the subject', async ({
+  page,
+}) => {
   await page.goto('/swirl-cloud/');
   await page
     .getByRole('link', { name: /Demander une démo/ })
     .first()
     .click();
-  await expect(page).toHaveURL(/\/\?topic=demo#contact$/);
+  await expect(page).toHaveURL(/\/#contact$/);
   const form = await hydratedForm(page);
-  await expect(form.getByLabel('Une démo Swirl Cloud')).toBeChecked();
-  await expect(form.getByLabel('Sujet')).toHaveCount(0);
+  await expect(form.getByRole('radio')).toHaveCount(0);
   await form.getByLabel('Votre nom').fill('Marie Curie');
   await form.getByLabel('Votre e-mail').fill('marie@example.com');
-  await form.getByLabel('Votre entreprise').fill('Institut du Radium');
+  await form.getByLabel('Sujet').fill('Démo Swirl Cloud');
   await form
-    .getByLabel('Parlez-nous de votre contexte')
+    .getByLabel('Parlez-nous de votre projet')
     .fill('Quarante postes, trois applications métier, exigences NIS2.');
   await form.getByLabel(/J’accepte/).check();
-  await form.getByRole('button', { name: 'Demander une démo' }).click();
+  await form.getByRole('button', { name: 'Envoyer le message' }).click();
   await expect(
     page.getByRole('heading', { name: 'Merci pour votre message.' }),
   ).toBeVisible();

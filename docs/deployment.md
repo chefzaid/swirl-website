@@ -236,8 +236,7 @@ to the app as `ODOO_URL`, `ODOO_DATABASE` and `ODOO_API_KEY`, and the pod label
 `swirl-cloud.io/odoo-crm-intake: "true"` admits the pod to Odoo. Without these
 values inquiries wait in `contact_crm_queue` and are sent once Odoo is set up.
 
-A lead is named after the inquiry's subject, or `Démo Swirl Cloud — <company>`
-for a demo request (sent with the company as `partner_name`). Queue rows record
+A lead is named after the inquiry's subject. Queue rows record
 `status` (`queued`, `sent` or `manual`), `attempts`, `lead_id` and `last_error`.
 Outages are retried with backoff up to hourly; a rejected key or request (401,
 403, 422) becomes `manual`. Once the cause is fixed:

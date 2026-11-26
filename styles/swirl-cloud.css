@@ -1,5 +1,5 @@
-/* Swirl Cloud product pages, its homepage presentation and the demo choice in
-   the contact form. Builds on the service and form styles in globals.css. */
+/* Swirl Cloud product pages and homepage presentation. Builds on the service
+   styles in globals.css. */
 .cloud-teaser {
   display: flex;
   align-items: center;
@@ -122,56 +122,6 @@
 }
 @media (max-width: 760px) {
   .product-layers {
-    grid-template-columns: 1fr;
-  }
-}
-/* Contact form: a project or a Swirl Cloud demo request. */
-.topic-choice {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-}
-.topic-choice legend {
-  padding: 0;
-  margin-bottom: 11px;
-  font-size: 11px;
-  color: light-dark(#29262f, #dcd8e4);
-}
-.topic-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.topic-options label {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 12px 13px;
-  border: 1px solid light-dark(#b1acba, #4f455f);
-  border-radius: 4px;
-  background: light-dark(#dad8df, #29262f);
-  font-size: 12px;
-  color: light-dark(#29262f, #dcd8e4);
-  cursor: pointer;
-}
-.topic-options label:has(input:checked) {
-  border-color: var(--primary);
-  color: light-dark(#16141b, #f2f1f6);
-}
-.topic-options label:has(input:focus-visible) {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-.topic-options input {
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  flex-shrink: 0;
-  accent-color: var(--primary);
-}
-@media (max-width: 420px) {
-  .topic-options {
     grid-template-columns: 1fr;
   }
 }

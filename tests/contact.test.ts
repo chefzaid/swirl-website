@@ -108,8 +108,6 @@ void test('accepts arbitrary subjects, stores their exact text and rejects confl
   );
   const { subject: _subject, ...noSubject } = valid();
   assert.equal(validateContact(noSubject), null);
-  const { topic: _topic, ...noTopic } = valid();
-  assert.equal(validateContact(noTopic), null);
   sqlite.close();
 });
 void test('rejects control characters in email addresses before storage', async () => {
