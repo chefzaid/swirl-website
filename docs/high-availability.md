@@ -18,8 +18,12 @@ evictions; it does not prevent hardware failures or guarantee spare capacity.
 Swirl Website owns database `swirl_website`, role `swirl_website_user`, and its schema. The
 connection uses `postgres.infra.svc.cluster.local:5432`. Vault KV v2 path
 `secret/apps/swirl-website/database` holds `DATABASE_URL` and `password`. The runtime
-receives only `DATABASE_URL`; the administrator credentials at
-`secret/infra/postgres` are reserved for the setup hook.
+receives only `DATABASE_URL`; the setup hook signs in with the site's PostgreSQL
+provisioning login at `secret/apps/swirl-website/postgres-admin` (`username`,
+`password`), which may create the site's database and role and manage
+`swirl_website_user`, nothing of other applications. Swirl Cloud creates it from
+`postgres` in `infra/onboarding.json`; elsewhere any account that may create a
+database and a role fits.
 
 From an authenticated operator environment, prepare the ExternalSecrets:
 

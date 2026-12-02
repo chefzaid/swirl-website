@@ -97,7 +97,9 @@ registry credentials in Vault KV v2 at `secret/apps/swirl-website/registry`:
 
 `infra/k8s/registry-credentials.yaml` turns them into the image pull Secret and
 `infra/argocd/repository-credentials.yaml` into Argo CD's access to
-`http://gitlab.swirl.internal/swirl/swirl-website.git`. The
+`http://gitlab.swirl.internal/swirl/swirl-website.git` (Swirl Cloud's onboarding
+creates that repository credential itself, so it is not a bootstrap file; apply it
+yourself on the standalone path below). The
 `vault-backend` ClusterSecretStore must be ready. Let the first pipeline release
 the site (`01-release`), then, from an operator host:
 

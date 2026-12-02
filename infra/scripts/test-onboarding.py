@@ -226,6 +226,12 @@ class OnboardingTests(unittest.TestCase):
         for name in CONTRACT.get("bootstrap", []):
             for doc in yaml.safe_load_all((self.copy / name).read_text()):
                 self.assertIn(doc["kind"], {"Namespace", "Role", "RoleBinding", "ExternalSecret"})
+                # Swirl Cloud applies bootstrap files in apps only; it creates the Argo CD
+                # repository credential in infra itself.
+                self.assertIn(doc["metadata"].get("namespace", "apps"), {"apps"})
+        if SWIRL_WEBSITE:
+            # The HA setup hook signs in with the site's own provisioning login, never the platform's administrator.
+            self.assertEqual(CONTRACT.get("postgres"), {"adoptRoles": ["swirl_website_user"]})
         self.assertNotIn("scripts", CONTRACT)
 
     def test_release_rules_preserve_manual_and_scan_only_pipelines(self):

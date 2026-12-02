@@ -123,13 +123,17 @@
     }
   ],
   "bootstrap": [
-    "infra/k8s/delivery-rbac.yaml",
-    "infra/argocd/repository-credentials.yaml"
+    "infra/k8s/delivery-rbac.yaml"
   ],
   "dns": {
     "hosts": [
       "{{APP_HOST}}",
       "{{APP_ALIAS}}.{{PUBLIC_DOMAIN}}"
+    ]
+  },
+  "postgres": {
+    "adoptRoles": [
+      "swirl_website_user"
     ]
   },
   "pipeline": {

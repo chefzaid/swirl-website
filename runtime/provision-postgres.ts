@@ -30,8 +30,13 @@ async function main() {
       const exists = await connection.unsafe(
         "SELECT 1 FROM pg_roles WHERE rolname = 'swirl_website_user'",
       );
+      // A provisioning login (CREATEDB, CREATEROLE) may not name SUPERUSER,
+      // REPLICATION or BYPASSRLS in ALTER ROLE, and cannot grant them anyway.
+      const attributes = exists.length
+        ? 'ALTER ROLE swirl_website_user LOGIN NOCREATEDB NOCREATEROLE'
+        : 'CREATE ROLE swirl_website_user LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS';
       const command = await connection.unsafe(
-        `SELECT format('${exists.length ? 'ALTER' : 'CREATE'} ROLE swirl_website_user LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD %L', $1::text) AS statement`,
+        `SELECT format('${attributes} PASSWORD %L', $1::text) AS statement`,
         [appPassword],
       );
       await connection.unsafe(command[0].statement);
