@@ -122,10 +122,13 @@ branches, so delete a branch on both remotes.
 
 It uses the GitHub Actions secrets `GITLAB_SYNC_USERNAME`, `GITLAB_SYNC_TOKEN`
 and `REPOSITORY_SYNC_ADMIN_TOKEN` and the variable `GITLAB_PROJECT_ID`. The
-GitLab project token (`write_repository`, `self_rotate`) is checked monthly and
-renewed before it expires. To reconcile the secrets and the GitLab webhook, with
-`GITLAB_ADMIN_TOKEN` and `GITHUB_ADMIN_TOKEN` set in the environment (never on
-the command line):
+sync runs as the GitLab user `swirl-website-sync`, Maintainer of this project and
+Guest of the `swirl` group, so pipelines of synced pushes pull base images through
+the group's Dependency Proxy (it refuses project bots); its mail is off. Its token
+(`write_repository`, `self_rotate`) is checked monthly and renewed before it
+expires. To reconcile the user, the secrets and the GitLab webhook, with a GitLab
+administrator `GITLAB_ADMIN_TOKEN` and `GITHUB_ADMIN_TOKEN` set in the environment
+(never on the command line):
 
 ```sh
 GITLAB_PROJECT_PATH=swirl/swirl-website \
