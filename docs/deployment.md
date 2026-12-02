@@ -79,7 +79,8 @@ and the build checks cover them.
 project's protected `main` and to create `v*` tags, and creates the GitLab
 Release with it. The shared runner can only read the `apps/swirl-website`
 Deployment (`infra/k8s/delivery-rbac.yaml`); it cannot change workloads or read
-Secrets.
+Secrets. Onboarding's bootstrap applies that file, not Argo CD: the platform's
+project for version-1 applications admits no RBAC.
 
 Check the manifests locally with `kubectl kustomize infra/k8s` and
 `ansible-playbook --syntax-check infra/ansible/site.yaml`.

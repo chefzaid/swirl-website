@@ -65,6 +65,8 @@ role, binding = list(yaml.safe_load_all((source / 'infra/k8s/delivery-rbac.yaml'
 assert role['rules'] == [{'apiGroups':['apps'], 'resources':['deployments'],
                           'resourceNames':['swirl-website'], 'verbs':['get','list','watch']}]
 assert binding['subjects'] == [{'kind':'ServiceAccount', 'name':'gitlab-ci-job', 'namespace':'gitlab-runners'}]
+# Argo CD's project for version-1 applications admits no RBAC: onboarding's bootstrap applies it.
+assert 'delivery-rbac.yaml' not in yaml.safe_load((source / 'infra/k8s/kustomization.yaml').read_text())['resources']
 pipeline = yaml.safe_load((source / '.gitlab-ci.yml').read_text())
 # Every check the site ran before versioned releases stays in a blocking job.
 for name in ('01-build', '02-test', '03-package', '01-e2e'):
