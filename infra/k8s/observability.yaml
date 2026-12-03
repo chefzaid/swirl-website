@@ -3,73 +3,12 @@ kind: ConfigMap
 metadata:
   name: swirl-website-kibana-saved-objects
   namespace: apps
+  labels:
+    # Imported by the platform's application discovery (swirl-cloud), which
+    # needs no Kibana credential here.
+    swirl-cloud.io/kibana-saved-objects: "true"
 data:
   swirl-website.ndjson: |
     {"type":"search","id":"swirl-website-errors","attributes":{"title":"Swirl Website — warnings and errors","description":"Swirl Website container stderr and structured warnings/errors.","columns":["@timestamp","kubernetes.pod_name","kubernetes.container_name","stream","level","message","log"],"sort":[["@timestamp","desc"]],"grid":{},"hideChart":true,"kibanaSavedObjectMeta":{"searchSourceJSON":"{\"query\":{\"query\":\"kubernetes.namespace_name : \\\"apps\\\" and app : \\\"swirl-website\\\" and (stream : \\\"stderr\\\" or level : (\\\"error\\\" or \\\"warn\\\" or \\\"fatal\\\" or \\\"ERROR\\\" or \\\"WARN\\\" or \\\"FATAL\\\"))\",\"language\":\"kuery\"},\"filter\":[],\"highlightAll\":true,\"version\":true,\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"}},"references":[{"name":"kibanaSavedObjectMeta.searchSourceJSON.index","type":"index-pattern","id":"kubernetes-container-logs"}],"migrationVersion":{"search":"7.9.3"},"coreMigrationVersion":"7.17.0"}
     {"type":"search","id":"swirl-website-recent-logs","attributes":{"title":"Swirl Website — recent logs","description":"All Swirl Website container stdout and stderr logs in the apps namespace.","columns":["@timestamp","kubernetes.pod_name","kubernetes.container_name","stream","level","message","log"],"sort":[["@timestamp","desc"]],"grid":{},"hideChart":false,"kibanaSavedObjectMeta":{"searchSourceJSON":"{\"query\":{\"query\":\"kubernetes.namespace_name : \\\"apps\\\" and app : \\\"swirl-website\\\"\",\"language\":\"kuery\"},\"filter\":[],\"highlightAll\":true,\"version\":true,\"indexRefName\":\"kibanaSavedObjectMeta.searchSourceJSON.index\"}"}},"references":[{"name":"kibanaSavedObjectMeta.searchSourceJSON.index","type":"index-pattern","id":"kubernetes-container-logs"}],"migrationVersion":{"search":"7.9.3"},"coreMigrationVersion":"7.17.0"}
     {"type":"dashboard","id":"swirl-website-logs","attributes":{"title":"Swirl Website — Application Logs","description":"Swirl Website container logs. Stderr and structured warnings/errors are separated from the complete recent log stream.","hits":0,"timeRestore":true,"timeFrom":"now-24h","timeTo":"now","refreshInterval":{"pause":false,"value":30000},"optionsJSON":"{\"useMargins\":true,\"syncColors\":false,\"hidePanelTitles\":false}","panelsJSON":"[{\"version\":\"7.17.25\",\"type\":\"search\",\"gridData\":{\"x\":0,\"y\":0,\"w\":48,\"h\":10,\"i\":\"1\"},\"panelIndex\":\"1\",\"embeddableConfig\":{},\"panelRefName\":\"panel_0\"},{\"version\":\"7.17.25\",\"type\":\"search\",\"gridData\":{\"x\":0,\"y\":10,\"w\":48,\"h\":24,\"i\":\"2\"},\"panelIndex\":\"2\",\"embeddableConfig\":{},\"panelRefName\":\"panel_1\"}]","kibanaSavedObjectMeta":{"searchSourceJSON":"{\"query\":{\"query\":\"\",\"language\":\"kuery\"},\"filter\":[]}"}},"references":[{"name":"panel_0","type":"search","id":"swirl-website-errors"},{"name":"panel_1","type":"search","id":"swirl-website-recent-logs"}],"migrationVersion":{"dashboard":"7.17.3"},"coreMigrationVersion":"7.17.0"}
-
----
-apiVersion: batch/v1
-kind: Job
-metadata:
-  name: swirl-website-kibana-bootstrap
-  namespace: apps
-  annotations:
-    argocd.argoproj.io/hook: PostSync
-    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
-spec:
-  backoffLimit: 6
-  activeDeadlineSeconds: 300
-  template:
-    metadata:
-      labels:
-        app: swirl-website-kibana-bootstrap
-    spec:
-      restartPolicy: OnFailure
-      automountServiceAccountToken: false
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 100
-        runAsGroup: 101
-        seccompProfile:
-          type: RuntimeDefault
-      containers:
-        - name: import-saved-objects
-          image: docker.io/curlimages/curl@sha256:58adaa4e8dca9c988bae2aba4ab3434a0bb2da16bbe3f92dec39ec7785166777
-          envFrom:
-            - secretRef:
-                name: kibana-bootstrap-credentials
-          command:
-            - sh
-            - -c
-            - |
-              set -eu
-              until curl --connect-timeout 5 --max-time 15 -fsS --user "${KIBANA_BOOTSTRAP_USERNAME}:${KIBANA_BOOTSTRAP_PASSWORD}" \
-                http://kibana.swirl.internal:5601/api/status >/dev/null; do sleep 5; done
-              response="$(curl --connect-timeout 5 --max-time 60 -fsS --user "${KIBANA_BOOTSTRAP_USERNAME}:${KIBANA_BOOTSTRAP_PASSWORD}" -X POST \
-                -H 'kbn-xsrf: swirl-website-observability-bootstrap' \
-                -F file=@/saved-objects/swirl-website.ndjson \
-                'http://kibana.swirl.internal:5601/api/saved_objects/_import?overwrite=true')"
-              echo "$response"
-              echo "$response" | grep -q '"success":true'
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: ["ALL"]
-          resources:
-            requests:
-              cpu: 10m
-              memory: 16Mi
-            limits:
-              cpu: 100m
-              memory: 64Mi
-          volumeMounts:
-            - name: saved-objects
-              mountPath: /saved-objects
-              readOnly: true
-      volumes:
-        - name: saved-objects
-          configMap:
-            name: swirl-website-kibana-saved-objects

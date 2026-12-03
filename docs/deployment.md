@@ -294,5 +294,6 @@ rights). Replies from addresses not listed with `--reply-sender` are bounced.
 The [Swirl Website — Application Logs](https://kibana.swirlit.dev/app/dashboards#/view/swirl-website-logs)
 dashboard in Kibana shows the app's output (`kubernetes-logs-*`, namespace
 `apps`, `app: swirl-website`), kept seven days. Requests are not logged one by
-one. `infra/k8s/observability.yaml` defines the dashboard and saved searches;
-a PostSync hook imports them with `apps/kibana-bootstrap-credentials`.
+one. `infra/k8s/observability.yaml` defines the dashboard and saved searches in a
+ConfigMap labeled `swirl-cloud.io/kibana-saved-objects`, which the platform's
+application discovery imports within a minute; the site holds no Kibana credential.
