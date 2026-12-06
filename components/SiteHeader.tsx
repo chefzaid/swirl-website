@@ -35,11 +35,9 @@ export default function SiteHeader({
   const en = lang === 'en';
   const t = (fr: string, eng: string) => (en ? eng : fr);
   const section = (id: string) => `${home ?? ''}#${id}`;
-  const before = [
-    [home ?? '#home', t('Accueil', 'Home')],
-    [section('expertises'), t('Expertises', 'Expertise')],
-  ];
+  const before = [[home ?? '#home', t('Accueil', 'Home')]];
   const after = [
+    [section('expertises'), t('Expertises', 'Expertise')],
     [section('projects'), t('Références', 'Projects')],
     [section('about'), t('L’entreprise', 'Company')],
   ];
@@ -116,7 +114,7 @@ export default function SiteHeader({
           >
             <LockKeyhole size={12} aria-hidden="true" />
             <span className="cloud-link-text">
-              {t('Espace collaborateurs', 'Employee access')}
+              {t('Se connecter', 'Login')}
             </span>
           </a>
           <Button
