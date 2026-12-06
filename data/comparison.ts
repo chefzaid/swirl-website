@@ -136,8 +136,8 @@ export const comparison = {
       name: { fr: 'Juridiction', en: 'Jurisdiction' },
       values: {
         swirl: {
-          fr: 'Celle de l’hébergeur et du pays que vous choisissez',
-          en: 'That of the host and country you choose',
+          fr: 'Celle de l’hébergeur et du pays que vous choisissez ; le trafic public passe par Cloudflare (États-Unis), sauf installation interne',
+          en: 'That of the host and country you choose; public traffic passes through Cloudflare (US) unless the installation is internal',
         },
         hyperscaler: {
           fr: 'Celle du fournisseur ; un fournisseur américain reste soumis au droit américain, comme le CLOUD Act',
@@ -154,8 +154,8 @@ export const comparison = {
       name: { fr: 'Partir', en: 'Leaving' },
       values: {
         swirl: {
-          fr: 'Formats standard : Git, images OCI, sauvegardes PostgreSQL et MongoDB ; procédure de sortie en préparation',
-          en: 'Standard formats: Git, OCI images, PostgreSQL and MongoDB dumps; exit procedure on the roadmap',
+          fr: 'Formats standard : Git, images OCI, sauvegardes PostgreSQL et MongoDB ; plan de sortie documenté, export en une commande prévu',
+          en: 'Standard formats: Git, OCI images, PostgreSQL and MongoDB dumps; a documented exit plan, one-command export on the roadmap',
         },
         hyperscaler: {
           fr: 'Les services gérés ont leurs propres API ; en partir implique de réécrire ces intégrations',

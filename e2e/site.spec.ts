@@ -70,3 +70,42 @@ test('a printed guide keeps only the article, in light colours', async ({
     await expect(page.locator(chrome)).toBeHidden();
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
 });
+
+test('the Swirl Cloud menu groups the product pages, guides and documentation', async ({
+  browser,
+}) => {
+  // A native popover: it works on pages that load no JavaScript of their own.
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/en/resources/');
+  const menu = page.getByRole('navigation', { name: 'Swirl Cloud menu' });
+  await expect(menu).toBeHidden();
+  await page.getByRole('button', { name: 'Swirl Cloud' }).click();
+  await expect(menu).toBeVisible();
+  for (const name of [
+    /Overview/,
+    /Security and compliance/,
+    /Regulation guides/,
+    /Architecture/,
+  ])
+    await expect(menu.getByRole('link', { name })).toBeVisible();
+  await menu.getByRole('link', { name: /Security and compliance/ }).click();
+  await expect(page).toHaveURL(/\/en\/swirl-cloud\/security-compliance\/$/);
+  // The Swirl Cloud pages share tabs, the current one marked.
+  const tabs = page.getByRole('navigation', { name: 'Swirl Cloud pages' });
+  await expect(tabs.getByRole('link', { name: 'Security' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await tabs.getByRole('link', { name: 'Docs' }).click();
+  await expect(page).toHaveURL(/\/en\/swirl-cloud\/docs\/$/);
+  await context.close();
+});
+
+test('help diagrams are inlined and follow the theme', async ({ page }) => {
+  await page.goto('/en/swirl-cloud/docs/getting-started/architecture/');
+  const diagrams = page.locator('.docs-diagram svg[role="img"]');
+  await expect(diagrams).toHaveCount(5);
+  await expect(diagrams.first()).toHaveAttribute('aria-label', /Cloudflare/);
+  await expect(page.locator('img[src*="diagrams/"]')).toHaveCount(0);
+});

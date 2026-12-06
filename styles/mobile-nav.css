@@ -49,3 +49,23 @@ body:has(.mobile-nav:popover-open) .menu-toggle .menu-close {
     margin-right: -1px;
   }
 }
+/* The phone menu's Swirl Cloud pages, indented under their label; a long menu
+   scrolls. */
+.mobile-nav {
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+}
+.mobile-nav-group {
+  display: flex;
+  flex-direction: column;
+  padding-block: 8px;
+}
+.mobile-nav-group p {
+  padding-top: 14px;
+  font-size: 16px;
+}
+.mobile-nav .mobile-nav-group a {
+  padding: 9px 0 9px 16px;
+  font-size: 15px;
+  color: var(--muted-foreground);
+}

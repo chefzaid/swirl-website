@@ -46,8 +46,8 @@ export const sovereignty = {
     {
       title: { fr: 'Vos sauvegardes', en: 'Your backups' },
       text: {
-        fr: 'L’archive nocturne reste sur vos serveurs ; la copie hors site, si vous la choisissez, est chiffrée avant l’envoi vers le stockage S3 de votre choix.',
-        en: 'The nightly archive stays on your servers; the off-site copy, if you choose one, is encrypted before it is sent to the S3 storage you pick.',
+        fr: 'Les sauvegardes sont faites sur vos serveurs ; la copie hors site, si vous la choisissez, est chiffrée avant l’envoi vers le stockage S3 ou NFS de votre choix.',
+        en: 'Backups are made on your servers; the off-site copy, if you choose one, is encrypted before it is sent to the S3 or NFS storage you pick.',
       },
     },
     {
@@ -139,20 +139,60 @@ export const sovereignty = {
       },
     },
     {
-      name: { fr: 'Stockage de sauvegarde S3', en: 'S3 backup storage' },
+      name: {
+        fr: 'Stockage de sauvegarde S3 ou NFS',
+        en: 'S3 or NFS backup storage',
+      },
       provider: { fr: 'Choisi par vous', en: 'Chosen by you' },
       use: {
         fr: 'Copie hors site des archives de restauration et des volumes',
         en: 'Off-site copy of recovery archives and volumes',
       },
       receives: {
-        fr: 'Des archives chiffrées avant l’envoi',
-        en: 'Archives encrypted before upload',
+        fr: 'Archives, instantanés du serveur et sauvegardes des volumes, chiffrés avant l’envoi',
+        en: 'Archives, server snapshots and volume backups, encrypted before upload',
       },
       optional: true,
       note: {
         fr: 'Ou une autre machine que vous contrôlez.',
         en: 'Or another machine you control.',
+      },
+    },
+    {
+      name: { fr: 'Relais SMTP', en: 'SMTP relay' },
+      provider: { fr: 'Choisi par vous', en: 'Chosen by you' },
+      use: {
+        fr: 'Messagerie de la plateforme : alertes, e-mails de compte, notifications GitLab et e-mails d’Odoo',
+        en: 'Platform mail: alerts, account emails, GitLab notifications and Odoo mail',
+      },
+      receives: {
+        fr: 'Le contenu des messages, leurs destinataires et l’identifiant du relais',
+        en: 'Message content, recipients and the relay login',
+      },
+      optional: true,
+      note: {
+        fr: 'Ou votre propre serveur de messagerie.',
+        en: 'Or your own mail server.',
+      },
+    },
+    {
+      name: same('Cloudflare Workers'),
+      provider: {
+        fr: 'Cloudflare, Inc. (États-Unis)',
+        en: 'Cloudflare, Inc. (United States)',
+      },
+      use: {
+        fr: 'Veille de panne : sonde les adresses publiques depuis l’extérieur',
+        en: 'Outage watch: probes the public addresses from outside',
+      },
+      receives: {
+        fr: 'La liste des adresses publiques, l’identifiant du relais et les e-mails de panne',
+        en: 'The public address list, the relay login and the outage emails',
+      },
+      optional: true,
+      note: {
+        fr: 'Il suffit de ne pas la déployer.',
+        en: 'Simply leave it undeployed.',
       },
     },
     {
@@ -174,8 +214,8 @@ export const sovereignty = {
     },
   ],
   downloads: {
-    fr: 'Les images et paquets proviennent de registres publics (Docker Hub, Quay, GitHub, Elastic, Kubernetes, Ubuntu, CrowdSec), qui ne voient que l’adresse qui télécharge et ce qui est téléchargé. Chaque image est figée par son empreinte.',
-    en: 'Images and packages come from public registries (Docker Hub, Quay, GitHub, Elastic, Kubernetes, Ubuntu, CrowdSec), which only see the downloading address and what is downloaded. Every image is pinned by its digest.',
+    fr: 'Les images, paquets et chartes Helm proviennent de sources publiques (Docker Hub, Quay, GitHub, Google, AWS, Elastic, Fluent Bit, Kubernetes, les dépôts Helm des projets, Ubuntu, CrowdSec, les signatures ClamAV), qui ne voient que l’adresse qui télécharge et ce qui est téléchargé ; rdap.org vérifie le nom de domaine à l’installation. Chaque image est figée par son empreinte.',
+    en: 'Images, packages and Helm charts come from public sources (Docker Hub, Quay, GitHub, Google, AWS, Elastic, Fluent Bit, Kubernetes, the projects’ Helm repositories, Ubuntu, CrowdSec, ClamAV signatures), which only see the downloading address and what is downloaded; rdap.org checks the domain name during installation. Every image is pinned by its digest.',
   },
   roadmap: [
     {
@@ -191,8 +231,8 @@ export const sovereignty = {
       en: 'Offline installation from a signed bundle, with no downloads from public registries.',
     },
     {
-      fr: 'Une procédure de sortie documentée pour exploiter la plateforme sans Swirl.',
-      en: 'A documented exit procedure to run the platform without Swirl.',
+      fr: 'Un export complet en une commande et un exercice de sortie annuel.',
+      en: 'A one-command export and a yearly exit drill.',
     },
   ] satisfies Bilingual[],
   exit: {

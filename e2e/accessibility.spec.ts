@@ -14,6 +14,7 @@ const pages = [
   '/en/swirl-cloud/sovereignty/',
   '/en/swirl-cloud/docs/',
   '/en/swirl-cloud/docs/installation/install/',
+  '/en/swirl-cloud/docs/getting-started/architecture/',
   '/swirl-cloud/comparatif/',
   '/en/resources/',
   '/ressources/checklist-nis2/',

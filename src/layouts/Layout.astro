@@ -62,8 +62,10 @@ if (path === homePath(lang)) {
 // the header's switch. Applies the visitor's light or dark choice before the page
 // paints, handles every [data-theme-toggle] button (components/SiteHeader), and
 // keeps a tap on the chat button that comes before the button is ready
-// (components/ChatLauncher). It runs at the start of <body>, after the policy
-// Astro adds at the end of <head>, which allows it by its hash.
+// (components/ChatLauncher), and closes a header menu once one of its links is
+// followed, as an in-page link would leave it open. It runs at the start of
+// <body>, after the policy Astro adds at the end of <head>, which allows it by
+// its hash.
 const pageScript = `(() => {
   const root = document.documentElement;
   const apply = (light) => {
@@ -77,6 +79,10 @@ const pageScript = `(() => {
   apply(stored ? stored === 'light' : !matchMedia('(prefers-color-scheme: dark)').matches);
   document.addEventListener('DOMContentLoaded', () => apply(root.dataset.theme === 'light'));
   document.addEventListener('click', (event) => {
+    try {
+      const menu = event.target.closest?.('a') && event.target.closest('[popover]:popover-open');
+      if (menu) menu.hidePopover();
+    } catch {}
     if (event.target.closest?.('.chat-launcher') && !root.dataset.chatReady) root.dataset.chatPending = '1';
     if (!event.target.closest?.('[data-theme-toggle]')) return;
     const light = root.dataset.theme !== 'light';

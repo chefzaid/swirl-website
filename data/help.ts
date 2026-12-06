@@ -1,11 +1,11 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { helpPagePath, helpPath } from './site.ts';
 
 // The Swirl Cloud help center, rendered from .help/pages/<section>/<page>.md
 // (scripts/fetch-help.mjs copies it from the swirl-cloud repository). English
 // only for now; build-time module, never bundled into the browser.
-export const helpPath = '/en/swirl-cloud/docs/';
-export const helpPagePath = (id: string) => `${helpPath}${id}/`;
+export { helpPagePath, helpPath };
 
 const root = resolve('.help/pages');
 if (!existsSync(root))

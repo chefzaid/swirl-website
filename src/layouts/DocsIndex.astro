@@ -1,6 +1,7 @@
 ---
 import Subpage from './Subpage.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import CloudNav from '../../components/CloudNav.astro';
 import '../../styles/swirl-cloud.css';
 import '../../styles/docs.css';
 import { absoluteUrl, productPath, siteConfig } from '../../data/site';
@@ -23,6 +24,7 @@ const start = ['getting-started/overview', 'getting-started/requirements', 'inst
   description="Install, migrate, use and run Swirl Cloud: step-by-step guides, what Swirl adds to each open-source component, and links to their own documentation."
   breadcrumbs={[{ name: 'Swirl Cloud', path: productPath('en') }, { name: 'Documentation', path: helpPath }]}
   structuredData={[list]} webPage={{ '@type': 'CollectionPage', mainEntity: { '@id': canonical + '#pages' } }}>
+  <CloudNav lang="en" current="docs" />
   <header class="case-intro">
     <p class="eyebrow section-kicker">SWIRL CLOUD · DOCUMENTATION</p>
     <h1>Swirl Cloud documentation. <span>Install it, move in, run it.</span></h1>

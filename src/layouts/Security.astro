@@ -3,9 +3,9 @@ import Subpage from './Subpage.astro';
 import GuideCards from '../../components/GuideCards.astro';
 import '../../styles/swirl-cloud.css';
 import ContactCta from '../../components/ContactCta.astro';
+import CloudNav from '../../components/CloudNav.astro';
 import type { Lang } from '../../data/portfolio';
 import { product } from '../../data/product';
-import { howItWorks } from '../../data/how-it-works';
 import { security as page } from '../../data/security';
 import { controlGroups } from '../../data/compliance-controls';
 import { frameworkNames, referenceLabel, type Framework } from '../../data/compliance-frameworks';
@@ -28,6 +28,7 @@ const structuredData = [
 <Subpage lang={lang} path={path} title={`${siteConfig.name} | ${page.title[lang]}`} description={page.description[lang]}
   breadcrumbs={[{ name: product.name, path: overview }, { name: en ? 'Security and compliance' : 'Sécurité et conformité', path }]}
   structuredData={structuredData} webPage={{ about: { '@id': absoluteUrl(overview) + '#product' } }}>
+  <CloudNav lang={lang} current="security" />
   <article class="service-page product-page">
     <header class="case-intro">
       <p class="eyebrow section-kicker">{product.name.toLocaleUpperCase(lang)}</p>
@@ -89,12 +90,6 @@ const structuredData = [
       text={en
       ? 'We show you the compliance dashboard, a report and an evidence pack on our own installation, then map them to your audit.'
       : 'Nous vous montrons le tableau de bord de conformité, un rapport et un dossier de preuves sur notre propre installation, puis nous les rapprochons de votre audit.'} />
-    <section class="service-others" aria-labelledby="others-heading">
-      <h2 id="others-heading">{product.name}</h2>
-      <div class="case-related-grid">
-        <a href={overview}><span class="eyebrow">{en ? 'Overview' : 'Présentation'}</span><p>{product.description[lang]}</p><span class="text-link">{en ? 'Discover Swirl Cloud' : 'Découvrir Swirl Cloud'} ↗</span></a>
-        <a href={productPagePath('how-it-works', lang)}><span class="eyebrow">{en ? 'How it works' : 'Fonctionnement'}</span><p>{howItWorks.description[lang]}</p><span class="text-link">{en ? 'See how it works' : 'Voir le fonctionnement'} ↗</span></a>
-      </div>
-    </section>
+    <CloudNav lang={lang} current="security" variant="next" />
   </article>
 </Subpage>

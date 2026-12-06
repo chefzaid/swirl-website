@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Lang } from '@/data/portfolio';
 import type { ProjectView } from '@/data/project-view';
+import { projectsPath } from '@/data/site';
 import ClientLogo from './ClientLogo';
 export default function ProjectGallery({
   lang,
@@ -101,6 +103,12 @@ export default function ProjectGallery({
             </article>
           ))}
         </div>
+        <p className="projects-more">
+          <a className="text-link" href={projectsPath(lang)}>
+            {t('Toutes nos études de cas', 'All our case studies')}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </p>
       </div>
     </section>
   );

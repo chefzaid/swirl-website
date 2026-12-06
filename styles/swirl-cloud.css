@@ -395,3 +395,53 @@
     left: 50%;
   }
 }
+
+/* The Swirl Cloud pages' tabs (components/CloudNav.astro), under the
+   breadcrumbs; they scroll sideways on a phone. */
+.breadcrumbs:has(+ .cloud-tabs) {
+  margin-bottom: 20px;
+}
+nav.cloud-tabs {
+  display: block;
+  margin-bottom: 56px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cloud-tabs ul {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cloud-tabs a {
+  display: block;
+  margin-bottom: -1px;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.cloud-tabs a:hover {
+  color: var(--foreground);
+}
+.cloud-tabs a[aria-current='page'] {
+  border-bottom-color: var(--primary);
+  color: var(--foreground);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  nav.cloud-tabs {
+    margin-bottom: 40px;
+  }
+  .cloud-tabs ul {
+    gap: 22px;
+  }
+}
+@media print {
+  .cloud-tabs {
+    display: none !important;
+  }
+}

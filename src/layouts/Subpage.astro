@@ -22,7 +22,7 @@ const alternates = { fr: route.alternates.fr ?? productPath('fr'), en: route.alt
 ---
 <Layout lang={lang} path={path} title={title} description={description} breadcrumbs={breadcrumbs} structuredData={structuredData} webPage={webPage}>
   <a class="skip-link" href="#main">{en ? 'Skip to content' : 'Aller au contenu'}</a>
-  <SiteHeader lang={lang} home={home} alternates={alternates} />
+  <SiteHeader lang={lang} home={home} alternates={alternates} current={path.includes('/swirl-cloud/') ? 'cloud' : undefined} />
   <main id="main" class="case-page wrap">
     <nav class="breadcrumbs" aria-label={en ? 'Breadcrumb' : 'Fil d’Ariane'}>
       <a href={home}>Swirl</a>

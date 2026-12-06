@@ -61,8 +61,8 @@ export const security = {
     {
       title: { fr: 'Revue des accès', en: 'Access review' },
       text: {
-        fr: 'Les utilisateurs de Keycloak et de GitLab avec leurs rôles et leur dernière connexion, les administrateurs de Kubernetes et d’Argo CD, les comptes de secours et une feuille de validation à signer.',
-        en: 'Keycloak and GitLab users with their roles and last sign-in, Kubernetes and Argo CD administrators, break-glass accounts, and a keep-or-revoke sheet to sign.',
+        fr: 'Les utilisateurs de Keycloak et de GitLab avec leurs rôles et leur dernière connexion, les administrateurs de Kubernetes et d’Argo CD, les rôles Vault, les comptes Grafana, les comptes de secours et une feuille de validation à signer.',
+        en: 'Keycloak and GitLab users with their roles and last sign-in, Kubernetes and Argo CD administrators, Vault roles, Grafana accounts, break-glass accounts, and a keep-or-revoke sheet to sign.',
       },
     },
     {
@@ -142,8 +142,8 @@ export const security = {
         en: 'Does the evidence leave our servers?',
       },
       answer: {
-        fr: 'Non. Les vérifications, les rapports et le dossier de preuves sont produits sur votre installation ; vous choisissez ce que vous remettez à vos auditeurs.',
-        en: 'No. Checks, reports and the evidence pack are produced on your installation; you choose what to hand to your auditors.',
+        fr: 'Pas sans votre accord. Les vérifications, les rapports et le dossier de preuves sont produits sur votre installation ; des copies n’en sortent que dans vos sauvegardes hors site, chiffrées, et vous choisissez ce que vous remettez à vos auditeurs.',
+        en: 'Not unless you choose. Checks, reports and the evidence pack are produced on your installation; copies leave only inside your encrypted off-site backups, and you choose what to hand to your auditors.',
       },
     },
   ],

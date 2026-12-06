@@ -3,6 +3,7 @@ import type { MarkdownHeading } from 'astro';
 import { getEntry } from 'astro:content';
 import Subpage from './Subpage.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import CloudNav from '../../components/CloudNav.astro';
 import '../../styles/swirl-cloud.css';
 import '../../styles/articles.css';
 import '../../styles/docs.css';
@@ -10,14 +11,20 @@ import { longDate } from '../../lib/utils';
 import { absoluteUrl, organizationRef, productPath, siteConfig, socialImagePath } from '../../data/site';
 import { helpPagePath, helpPath } from '../../data/help';
 import { helpSections } from '../../lib/help';
-import { helpLinks } from '../../lib/help-links.mjs';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { helpDiagrams, helpLinks } from '../../lib/help-links.mjs';
 interface Props { id: string; }
 const { id } = Astro.props;
 const entry = await getEntry('help', id);
 if (!entry) throw new Error(`Missing help page: ${id}`);
-// The rendered HTML, with links between help pages turned into site addresses.
-const html = entry.rendered?.html;
-if (!html) throw new Error(`Help page not rendered: ${id}`);
+// The rendered HTML, with links between help pages turned into site addresses
+// and diagrams inlined from .help/pages/diagrams/.
+const rendered = entry.rendered?.html;
+if (!rendered) throw new Error(`Help page not rendered: ${id}`);
+const html = helpDiagrams(helpLinks(rendered, id),
+  (name: string) => readFileSync(resolve('.help/pages/diagrams', `${name}.svg`), 'utf8'));
+if (html.includes('../diagrams/')) throw new Error(`Help page ${id} has a diagram the site cannot show`);
 const headings = (entry.rendered?.metadata?.headings ?? []) as MarkdownHeading[];
 const page = entry.data;
 const sections = await helpSections();
@@ -40,6 +47,7 @@ const structuredData = [
 <Subpage lang="en" path={path} title={`${siteConfig.name} | ${page.title}`} description={page.description}
   breadcrumbs={[{ name: 'Swirl Cloud', path: productPath('en') }, { name: 'Documentation', path: helpPath }, { name: page.title, path }]}
   structuredData={structuredData} webPage={{ mainEntity: { '@id': canonical + '#article' } }}>
+  <CloudNav lang="en" current="docs" />
   <div class="docs-layout">
     <article class="docs-article">
       <header class="docs-header">
@@ -52,7 +60,7 @@ const structuredData = [
         <h2 id="contents-heading">On this page</h2>
         <ul>{contents.map(heading => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
       </nav>}
-      <div class="article-body docs-body" set:html={helpLinks(html, id)} />
+      <div class="article-body docs-body" set:html={html} />
       <nav class="docs-pager" aria-label="Previous and next pages">
         {previous && <a class="docs-previous" href={helpPagePath(previous.id)}><span>Previous</span>{previous.data.title}</a>}
         {next && <a class="docs-next" href={helpPagePath(next.id)}><span>Next</span>{next.data.title}</a>}

@@ -3,9 +3,9 @@ import Subpage from './Subpage.astro';
 import GuideCards from '../../components/GuideCards.astro';
 import '../../styles/swirl-cloud.css';
 import ContactCta from '../../components/ContactCta.astro';
+import CloudNav from '../../components/CloudNav.astro';
 import type { Lang } from '../../data/portfolio';
 import { product } from '../../data/product';
-import { sovereignty } from '../../data/sovereignty';
 import { comparison as page, optionNames, options } from '../../data/comparison';
 import { absoluteUrl, productPagePath, productPath, siteConfig, relatedArticles, contactPath } from '../../data/site';
 interface Props { lang: Lang; }
@@ -17,6 +17,7 @@ const overview = productPath(lang);
 <Subpage lang={lang} path={path} title={`${siteConfig.name} | ${page.title[lang]}`} description={page.description[lang]}
   breadcrumbs={[{ name: product.name, path: overview }, { name: en ? 'Comparison' : 'Comparatif', path }]}
   webPage={{ about: { '@id': absoluteUrl(overview) + '#product' } }}>
+  <CloudNav lang={lang} current="comparison" />
   <article class="service-page product-page">
     <header class="case-intro">
       <p class="eyebrow section-kicker">{product.name.toLocaleUpperCase(lang)}</p>
@@ -54,12 +55,6 @@ const overview = productPath(lang);
       text={en
       ? 'Tell us what you run today: we size a Swirl Cloud installation for it and show you the platform running.'
       : 'Dites-nous ce que vous faites tourner aujourd’hui : nous dimensionnons une installation Swirl Cloud et vous montrons la plateforme en fonctionnement.'} />
-    <section class="service-others" aria-labelledby="others-heading">
-      <h2 id="others-heading">{product.name}</h2>
-      <div class="case-related-grid">
-        <a href={overview}><span class="eyebrow">{en ? 'Overview' : 'Présentation'}</span><p>{product.description[lang]}</p><span class="text-link">{en ? 'Discover Swirl Cloud' : 'Découvrir Swirl Cloud'} ↗</span></a>
-        <a href={productPagePath('sovereignty', lang)}><span class="eyebrow">{en ? 'Sovereignty' : 'Souveraineté'}</span><p>{sovereignty.description[lang]}</p><span class="text-link">{en ? 'See where your data goes' : 'Voir où vont vos données'} ↗</span></a>
-      </div>
-    </section>
+    <CloudNav lang={lang} current="comparison" variant="next" />
   </article>
 </Subpage>

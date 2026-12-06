@@ -95,8 +95,8 @@ export const product = {
     {
       title: { fr: 'Serveurs et stockage', en: 'Servers and storage' },
       text: {
-        fr: 'Un ou plusieurs serveurs, loués ou à vous, reliés par un réseau privé. Stockage répliqué avec volumes chiffrés au choix, et une archive de restauration quotidienne, chiffrable et copiable hors site.',
-        en: 'One or more servers, rented or owned, joined by a private network. Replicated storage with optional encrypted volumes, and a daily recovery archive that can be encrypted and copied off site.',
+        fr: 'Un ou plusieurs serveurs, loués ou à vous, reliés par un réseau privé. Stockage répliqué avec volumes chiffrés au choix ; une archive de restauration chaque nuit, PostgreSQL toutes les six heures et les volumes chaque jour, chiffrés avant leur copie hors site vers un stockage S3 ou NFS.',
+        en: 'One or more servers, rented or owned, joined by a private network. Replicated storage with optional encrypted volumes; a recovery archive every night, PostgreSQL every six hours and volumes every day, encrypted before they are copied off site to S3 or NFS storage.',
       },
       stack: ['Ubuntu', 'Kubernetes', 'Longhorn', 'restic'],
     },
@@ -119,14 +119,15 @@ export const product = {
     {
       title: { fr: 'Données et secrets', en: 'Data and secrets' },
       text: {
-        fr: 'Bases de données relationnelles et documentaires, cache et flux d’événements, avec des identifiants distincts par environnement. Un coffre-fort conserve les secrets et les transmet aux applications.',
-        en: 'Relational and document databases, caching and event streaming, with separate credentials per environment. A secure store holds the secrets and delivers them to applications.',
+        fr: 'Une base relationnelle, un cache et un flux d’événements pour vos applications, avec des identifiants distincts par environnement, et l’analyse antivirus des fichiers reçus. Un coffre-fort conserve les secrets et les transmet aux applications.',
+        en: 'A relational database, caching and event streaming for your applications, with separate credentials per environment, and malware scanning of uploaded files. A secure store holds the secrets and delivers them to applications.',
       },
       stack: [
         'PostgreSQL',
         'MongoDB',
         'Redis',
         'Kafka',
+        'ClamAV',
         'Vault',
         'External Secrets',
       ],
@@ -172,10 +173,10 @@ export const product = {
     {
       title: { fr: 'Applications métier', en: 'Business applications' },
       text: {
-        fr: 'Un ERP avec authentification SSO, dont le CRM et le chat en direct qui reçoivent les demandes de ce site.',
-        en: 'An ERP with single sign-on, including the CRM and live chat that handle this website’s inquiries.',
+        fr: 'Un ERP avec authentification SSO, dont le CRM et le chat en direct qui reçoivent les demandes de ce site, et un gestionnaire de mots de passe pour vos équipes.',
+        en: 'An ERP with single sign-on, including the CRM and live chat that handle this website’s inquiries, and a password manager for your staff.',
       },
-      stack: ['Odoo'],
+      stack: ['Odoo', 'Vaultwarden'],
     },
   ] satisfies Layer[],
   stackHeading: {
@@ -187,8 +188,8 @@ export const product = {
     en: 'Swirl Cloud currently uses the technologies below, layer by layer. The stack is not fixed: it can be adapted and evolve with your needs.',
   },
   deliveryIntro: {
-    fr: 'Un premier serveur demande au moins 64 Go de mémoire et 500 Go NVMe.',
-    en: 'A first server needs at least 64 GB of memory and 500 GB NVMe.',
+    fr: 'Prévoyez pour un premier serveur 16 cœurs, 64 Go de mémoire et 500 Go NVMe ; le nôtre a 16 cœurs et 128 Go.',
+    en: 'Plan a first server with 16 cores, 64 GB of memory and 500 GB NVMe; ours has 16 cores and 128 GB.',
   },
   delivery: [
     {
@@ -278,8 +279,8 @@ export const product = {
         en: 'Can we leave Swirl Cloud?',
       },
       answer: {
-        fr: 'La plateforme repose principalement sur des composants open source répandus, et vos données restent dans des formats standard, sur vos serveurs. Une procédure documentée d’exploitation autonome et de sortie est en préparation.',
-        en: 'The platform is built mainly on widely used open-source components, and your data stays in standard formats on your servers. A documented self-operation and exit runbook is in progress.',
+        fr: 'La plateforme repose principalement sur des composants open source répandus, et vos données restent dans des formats standard, sur vos serveurs. Un plan de sortie documenté explique comment exploiter la plateforme sans Swirl ou déplacer vos données ; il n’a pas encore été répété de bout en bout.',
+        en: 'The platform is built mainly on widely used open-source components, and your data stays in standard formats on your servers. A documented exit plan explains how to run the platform without Swirl or move your data elsewhere; it has not been rehearsed end to end yet.',
       },
     },
   ],

@@ -4,7 +4,7 @@ import ContactCta from '../../components/ContactCta.astro';
 import GuideCards from '../../components/GuideCards.astro';
 import { projects, services, type Lang, type Service } from '../../data/portfolio';
 import { servicePages } from '../../data/expertise';
-import { absoluteUrl, projectPath, projectsPath, relatedArticles, servicePath, siteConfig, contactPath, organizationRef } from '../../data/site';
+import { absoluteUrl, productPath, projectPath, projectsPath, relatedArticles, servicePath, siteConfig, contactPath, organizationRef } from '../../data/site';
 interface Props { service: Service; lang: Lang; }
 const { service, lang } = Astro.props;
 const en = lang === 'en';
@@ -46,6 +46,9 @@ const structuredData = [
         {page.capabilities.map(capability => <section class="service-card"><h3>{capability.title[lang]}</h3><p>{capability.text[lang]}</p></section>)}
       </div>
       <ul class="tags case-tags" aria-label="Technologies">{service.tags.map(tag => <li>{tag}</li>)}</ul>
+      {service.id === 'cloud-ai' && <p class="case-more"><a class="text-link" href={productPath(lang)}>{en
+        ? 'The private cloud we install: Swirl Cloud'
+        : 'Le cloud privé que nous installons : Swirl Cloud'} <span aria-hidden="true">↗</span></a></p>}
     </section>
     <section class="service-section" aria-labelledby="method-heading">
       <h2 id="method-heading">{en ? 'How we work' : 'Notre méthode'}</h2>

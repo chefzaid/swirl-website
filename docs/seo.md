@@ -27,14 +27,22 @@ fetched at build time ([deployment](deployment.md#swirl-cloud-documentation));
 its routes come from `data/help.ts` and `data/routes.ts`, which add them to the
 bilingual routes of `data/site.ts`. It is English only: its pages declare the
 English URL as `x-default` and no French alternate, and the header's French
-link leads to the French product page. Both product overviews link to it.
+link leads to the French product page. Its diagrams are SVG files in
+`help/diagrams/`, which `lib/help-links.mjs` inlines so they follow the theme.
+
+Every Swirl Cloud page, the guides and the documentation are grouped in the
+header's **Swirl Cloud** menu (`data/cloud-nav.ts`), by what a visitor wants to
+do: discover, check trust, get started. The product pages and the documentation
+share a row of tabs under the breadcrumbs, and each product page ends on the
+next one (`components/CloudNav.astro`).
 
 ## Rules for every page
 
 - A unique title starting with `Swirl | ` (at most 75 characters), a
   description of at most 175 characters, one H1, a self-canonical and a link to the other language.
 - Links stay in the HTML, crawlable without JavaScript. Inner pages hydrate only
-  the chat button; the phone menu is a native popover that works without it.
+  the chat button; the Swirl Cloud menu and the phone menu are native popovers
+  that work without it.
 - Internal links between related pages: home service cards, service pages and
   case studies link to each other (keep `projects` in `data/expertise.ts`
   covering every case study), and service pages, Swirl Cloud pages and guides

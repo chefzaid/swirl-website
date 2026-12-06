@@ -124,8 +124,8 @@ export const howItWorks = {
     {
       title: { fr: 'Préparer', en: 'Prepare' },
       text: {
-        fr: 'Des serveurs, loués ou à vous, et un nom de domaine. Un premier serveur demande au moins 64 Go de mémoire et 500 Go NVMe.',
-        en: 'Servers, rented or owned, and a domain name. A first server needs at least 64 GB of memory and 500 GB NVMe.',
+        fr: 'Des serveurs, loués ou à vous, et un nom de domaine. Prévoyez pour un premier serveur 16 cœurs, 64 Go de mémoire et 500 Go NVMe.',
+        en: 'Servers, rented or owned, and a domain name. Plan a first server with 16 cores, 64 GB of memory and 500 GB NVMe.',
       },
     },
     {
@@ -138,8 +138,8 @@ export const howItWorks = {
     {
       title: { fr: 'Installer et vérifier', en: 'Install and verify' },
       text: {
-        fr: 'Kubernetes, le stockage, l’entrée réseau, Vault, les données, l’authentification SSO, GitLab, Argo CD et Odoo sont installés dans l’ordre, puis contrôlés.',
-        en: 'Kubernetes, storage, ingress, Vault, data services, single sign-on, GitLab, Argo CD and Odoo are installed in order, then checked.',
+        fr: 'Kubernetes, le stockage, l’entrée réseau, Vault, la messagerie, les données, l’authentification SSO, GitLab, la supervision, Odoo puis Argo CD sont installés dans l’ordre, puis contrôlés.',
+        en: 'Kubernetes, storage, ingress, Vault, email, data services, single sign-on, GitLab, monitoring, Odoo, then Argo CD are installed in order, then checked.',
       },
     },
     {
@@ -197,15 +197,15 @@ export const howItWorks = {
         en: 'High availability when you need it',
       },
       text: {
-        fr: 'Un profil pour trois serveurs de contrôle ou plus : etcd intégré, entrée réseau sur chaque serveur, PostgreSQL, Kafka et Redis répliqués, et un contrôle de préparation avant activation. L’exercice de bascule sur trois serveurs reste à mener.',
-        en: 'A profile for three or more control-plane servers: embedded etcd, ingress on every server, replicated PostgreSQL, Kafka and Redis, and a readiness check before activation. The three-server failover drill is still to come.',
+        fr: 'Un profil pour trois serveurs de contrôle ou plus : etcd intégré, entrée réseau par Cloudflare Tunnel sur chaque serveur de contrôle, PostgreSQL, Kafka, Redis et Vault répliqués, et un contrôle de préparation avant activation. L’exercice de bascule sur trois serveurs reste à mener.',
+        en: 'A profile for three or more control-plane servers: embedded etcd, ingress through Cloudflare Tunnel on every control-plane server, replicated PostgreSQL, Kafka, Redis and Vault, and a readiness check before activation. The three-server failover drill is still to come.',
       },
     },
     {
       title: { fr: 'Archive de restauration', en: 'Recovery archive' },
       text: {
-        fr: 'Chaque nuit : l’état de Kubernetes, un instantané de Vault, les sauvegardes PostgreSQL et MongoDB, les fichiers d’Odoo et la procédure de restauration. Sept copies locales ; en option, une copie chiffrée hors site conservée 7 jours, 5 semaines et 12 mois.',
-        en: 'Every night: the Kubernetes state, a Vault snapshot, PostgreSQL and MongoDB dumps, Odoo’s files and the restore procedure. Seven local copies; optionally an encrypted off-site copy kept for 7 days, 5 weeks and 12 months.',
+        fr: 'Chaque nuit : l’état de Kubernetes, un instantané de Vault, les sauvegardes PostgreSQL et MongoDB, la sauvegarde native de GitLab, les fichiers d’Odoo et des applications, et la procédure de restauration ; PostgreSQL aussi toutes les six heures. Hors site, chiffrées : 7 quotidiennes, 5 hebdomadaires, 12 mensuelles et une annuelle gardée 11 ans, plus les volumes chaque jour.',
+        en: 'Every night: the Kubernetes state, a Vault snapshot, PostgreSQL and MongoDB dumps, GitLab’s own backup, Odoo and application files, and the restore procedure; PostgreSQL also every six hours. Off site, encrypted: 7 daily, 5 weekly, 12 monthly and one yearly copy kept 11 years, plus the volumes every day.',
       },
     },
     {
@@ -217,47 +217,63 @@ export const howItWorks = {
     },
   ] satisfies Card[],
   measuredIntro: {
-    fr: 'Mesuré sur notre propre installation, un serveur, en octobre 2026.',
-    en: 'Measured on our own single-server installation in October 2026.',
+    fr: 'Mesuré sur notre propre installation, un serveur de 16 cœurs et 128 Gio, en décembre 2026.',
+    en: 'Measured on our own installation, one server with 16 cores and 128 GiB, in December 2026.',
   },
   measured: [
     {
       label: {
-        fr: 'Réservé par les services de la plateforme',
-        en: 'Reserved by platform services',
+        fr: 'Réservé par les services de la plateforme (profil large)',
+        en: 'Reserved by platform services (large profile)',
       },
       value: {
-        fr: 'environ 5,4 cœurs et 16 Gio',
-        en: 'about 5.4 cores and 16 GiB',
+        fr: 'environ 8 cœurs et 42 Gio',
+        en: 'about 8 cores and 42 GiB',
       },
     },
     {
       label: {
-        fr: 'Pic d’utilisation CPU, applications comprises',
-        en: 'Peak CPU use, applications included',
+        fr: 'Mémoire utilisée sur 7 jours, applications et CI comprises',
+        en: 'Memory in use over 7 days, applications and CI included',
       },
-      value: { fr: '3 cœurs', en: '3 cores' },
+      value: {
+        fr: '45 Gio en moyenne, 66 Gio au pic',
+        en: '45 GiB on average, 66 GiB at peak',
+      },
+    },
+    {
+      label: {
+        fr: 'Processeur utilisé en moyenne sur 7 jours',
+        en: 'Average CPU use over 7 days',
+      },
+      value: {
+        fr: '5,5 cœurs ; les builds CI prennent le reste',
+        en: '5.5 cores; CI builds use the rest',
+      },
     },
     {
       label: {
         fr: 'Adresses publiques sondées (objectif 99,5 %)',
         en: 'Public addresses probed (99.5% objective)',
       },
-      value: { fr: '25', en: '25' },
+      value: { fr: '29', en: '29' },
     },
     {
       label: {
-        fr: 'Retour d’un service après la perte d’un pod',
-        en: 'Service back after losing a pod',
+        fr: 'Retour d’un service après la perte d’un pod (exercice d’octobre 2026)',
+        en: 'Service back after losing a pod (October 2026 drill)',
       },
       value: { fr: '7 à 47 secondes', en: '7 to 47 seconds' },
     },
     {
       label: {
-        fr: 'Point de reprise de l’archive nocturne',
-        en: 'Recovery point of the nightly archive',
+        fr: 'Point de reprise des sauvegardes',
+        en: 'Recovery point of the backups',
       },
-      value: { fr: 'jusqu’à 24 heures', en: 'up to 24 hours' },
+      value: {
+        fr: 'jusqu’à 24 heures (6 pour PostgreSQL)',
+        en: 'up to 24 hours (6 for PostgreSQL)',
+      },
     },
   ] satisfies { label: Bilingual; value: Bilingual }[],
 };

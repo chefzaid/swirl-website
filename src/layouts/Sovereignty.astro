@@ -3,9 +3,9 @@ import Subpage from './Subpage.astro';
 import GuideCards from '../../components/GuideCards.astro';
 import '../../styles/swirl-cloud.css';
 import ContactCta from '../../components/ContactCta.astro';
+import CloudNav from '../../components/CloudNav.astro';
 import type { Lang } from '../../data/portfolio';
 import { product } from '../../data/product';
-import { security } from '../../data/security';
 import { sovereignty as page } from '../../data/sovereignty';
 import { absoluteUrl, productPagePath, productPath, siteConfig, relatedArticles, contactPath } from '../../data/site';
 interface Props { lang: Lang; }
@@ -23,6 +23,7 @@ const structuredData = [
 <Subpage lang={lang} path={path} title={`${siteConfig.name} | ${page.title[lang]}`} description={page.description[lang]}
   breadcrumbs={[{ name: product.name, path: overview }, { name: en ? 'Sovereignty' : 'Souveraineté', path }]}
   structuredData={structuredData} webPage={{ about: { '@id': absoluteUrl(overview) + '#product' } }}>
+  <CloudNav lang={lang} current="sovereignty" />
   <article class="service-page product-page">
     <header class="case-intro">
       <p class="eyebrow section-kicker">{product.name.toLocaleUpperCase(lang)}</p>
@@ -79,12 +80,6 @@ const structuredData = [
       text={en
       ? 'We show you where each piece of data lives on our own installation and plan yours with the host and country you need.'
       : 'Nous vous montrons où vit chaque donnée sur notre propre installation et préparons la vôtre avec l’hébergeur et le pays dont vous avez besoin.'} />
-    <section class="service-others" aria-labelledby="others-heading">
-      <h2 id="others-heading">{product.name}</h2>
-      <div class="case-related-grid">
-        <a href={overview}><span class="eyebrow">{en ? 'Overview' : 'Présentation'}</span><p>{product.description[lang]}</p><span class="text-link">{en ? 'Discover Swirl Cloud' : 'Découvrir Swirl Cloud'} ↗</span></a>
-        <a href={productPagePath('security', lang)}><span class="eyebrow">{en ? 'Security and compliance' : 'Sécurité et conformité'}</span><p>{security.description[lang]}</p><span class="text-link">{en ? 'See the controls' : 'Voir les contrôles'} ↗</span></a>
-      </div>
-    </section>
+    <CloudNav lang={lang} current="sovereignty" variant="next" />
   </article>
 </Subpage>

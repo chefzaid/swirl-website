@@ -231,3 +231,56 @@
     display: none !important;
   }
 }
+
+/* Diagrams from help/diagrams/, inlined by lib/help-links.mjs: their dg-*
+   classes take the page's colours, so they follow the light or dark theme.
+   On a phone they keep a readable size and scroll sideways. */
+.docs-diagram {
+  margin: 28px 0 32px;
+  overflow-x: auto;
+}
+.docs-diagram svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+  font-family: inherit;
+}
+.dg-bg {
+  fill: transparent;
+}
+.dg-box {
+  fill: var(--background);
+  stroke: var(--border);
+}
+.dg-accent {
+  fill: color-mix(in srgb, var(--primary) 12%, var(--background));
+  stroke: var(--primary);
+}
+.dg-zone {
+  fill: color-mix(in srgb, var(--muted) 45%, var(--background));
+  stroke: var(--border);
+}
+.dg-text {
+  fill: var(--foreground);
+}
+.dg-muted {
+  fill: var(--muted-foreground);
+}
+.dg-label {
+  fill: var(--primary);
+}
+.dg-line {
+  fill: none;
+  stroke: var(--muted-foreground);
+}
+.dg-head {
+  fill: var(--muted-foreground);
+}
+.dg-flow {
+  fill: none;
+  stroke: var(--primary);
+}
+.dg-flow-head {
+  fill: var(--primary);
+}

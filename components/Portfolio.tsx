@@ -17,9 +17,9 @@ import {
 } from '@/data/portfolio';
 import { product } from '@/data/product';
 import {
+  helpPath,
+  productPagePath,
   productPath,
-  projectsPath,
-  resourcesPath,
   servicePath,
 } from '@/data/site';
 import SoftwareLifecycle from './SoftwareLifecycle';
@@ -128,15 +128,19 @@ export default function Portfolio({
               {t('Découvrir Swirl Cloud', 'Discover Swirl Cloud')}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <a className="text-link" href={resourcesPath(lang)}>
-              {t(
-                'Nos guides : NIS2, DORA, CRA…',
-                'Our guides: NIS2, DORA, CRA…',
-              )}
+            <a
+              className="text-link"
+              href={productPagePath('how-it-works', lang)}
+            >
+              {t('Comment elle fonctionne', 'How it works')}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <a className="text-link" href={projectsPath(lang)}>
-              {t('Nos études de cas', 'Our case studies')}
+            <a
+              className="text-link"
+              href={helpPath}
+              hrefLang={en ? undefined : 'en'}
+            >
+              {t('La documentation (en anglais)', 'The documentation')}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
