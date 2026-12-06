@@ -110,8 +110,8 @@ export default function SiteHeader({
             className="cloud-link"
             href="https://cloud.swirlit.dev"
             title={t(
-              'Le portail Swirl Cloud de l’équipe Swirl',
-              'The Swirl team’s Swirl Cloud portal',
+              'Le portail Swirl Cloud de Swirl, réservé aux collaborateurs',
+              'Swirl’s own Swirl Cloud portal, for employees',
             )}
           >
             <LockKeyhole size={12} aria-hidden="true" />
