@@ -1,5 +1,5 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
 import Subpage from './Subpage.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import '../../styles/swirl-cloud.css';
@@ -9,11 +9,15 @@ import { longDate } from '../../lib/utils';
 import { absoluteUrl, organizationRef, productPath, siteConfig, socialImagePath } from '../../data/site';
 import { helpPagePath, helpPath } from '../../data/help';
 import { helpSections } from '../../lib/help';
+import { helpLinks } from '../../lib/help-links.mjs';
 interface Props { id: string; }
 const { id } = Astro.props;
 const entry = await getEntry('help', id);
 if (!entry) throw new Error(`Missing help page: ${id}`);
-const { Content, headings } = await render(entry);
+// The rendered HTML, with links between help pages turned into site addresses.
+const html = entry.rendered?.html;
+if (!html) throw new Error(`Help page not rendered: ${id}`);
+const headings = entry.rendered?.metadata?.headings ?? [];
 const page = entry.data;
 const sections = await helpSections();
 const section = sections.find(item => item.pages.some(other => other.id === id))!;
@@ -47,7 +51,7 @@ const structuredData = [
         <h2 id="contents-heading">On this page</h2>
         <ul>{contents.map(heading => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
       </nav>}
-      <div class="article-body docs-body"><Content /></div>
+      <div class="article-body docs-body" set:html={helpLinks(html, id)} />
       <nav class="docs-pager" aria-label="Previous and next pages">
         {previous && <a class="docs-previous" href={helpPagePath(previous.id)}><span>Previous</span>{previous.data.title}</a>}
         {next && <a class="docs-next" href={helpPagePath(next.id)}><span>Next</span>{next.data.title}</a>}
