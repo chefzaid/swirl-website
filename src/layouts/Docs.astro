@@ -1,4 +1,5 @@
 ---
+import type { MarkdownHeading } from 'astro';
 import { getEntry } from 'astro:content';
 import Subpage from './Subpage.astro';
 import ContactCta from '../../components/ContactCta.astro';
@@ -17,7 +18,7 @@ if (!entry) throw new Error(`Missing help page: ${id}`);
 // The rendered HTML, with links between help pages turned into site addresses.
 const html = entry.rendered?.html;
 if (!html) throw new Error(`Help page not rendered: ${id}`);
-const headings = entry.rendered?.metadata?.headings ?? [];
+const headings = (entry.rendered?.metadata?.headings ?? []) as MarkdownHeading[];
 const page = entry.data;
 const sections = await helpSections();
 const section = sections.find(item => item.pages.some(other => other.id === id))!;
