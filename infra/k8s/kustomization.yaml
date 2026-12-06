@@ -12,5 +12,5 @@ resources:
   - cache-purge.yaml
 images:
   - name: registry.swirlit.dev/swirl/swirl-website/site
-    newTag: 1.3.3
-    digest: sha256:297ce82f1ea2ee2b8e5c7359d36b6d96c7335ceb252557ef7bb38aa7405ed280
+    newTag: 1.4.2
+    digest: sha256:57f895d8f97e709e376ea23d45aeff0770c733b967838911b7238138d68e3948
