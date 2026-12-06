@@ -1,0 +1,51 @@
+---
+import Subpage from './Subpage.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import '../../styles/swirl-cloud.css';
+import '../../styles/docs.css';
+import { absoluteUrl, productPath, siteConfig } from '../../data/site';
+import { helpPagePath, helpPath } from '../../data/help';
+import { helpSections } from '../../lib/help';
+// The help center's home: every section with its pages.
+const sections = await helpSections();
+const canonical = absoluteUrl(helpPath);
+const pages = sections.flatMap(section => section.pages);
+const list = {
+  '@type': 'ItemList', '@id': canonical + '#pages', numberOfItems: pages.length,
+  itemListElement: pages.map((page, index) => ({ '@type': 'ListItem', position: index + 1,
+    name: page.data.title, url: absoluteUrl(helpPagePath(page.id)) })),
+};
+const start = ['getting-started/overview', 'getting-started/requirements', 'installation/install', 'migration/move-to-a-new-server']
+  .map(id => pages.find(page => page.id === id)).filter(page => page !== undefined);
+---
+<Subpage lang="en" path={helpPath}
+  title={`${siteConfig.name} | Swirl Cloud documentation and help center`}
+  description="Install, migrate, use and run Swirl Cloud: step-by-step guides, what Swirl adds to each open-source component, and links to their own documentation."
+  breadcrumbs={[{ name: 'Swirl Cloud', path: productPath('en') }, { name: 'Documentation', path: helpPath }]}
+  structuredData={[list]} webPage={{ '@type': 'CollectionPage', mainEntity: { '@id': canonical + '#pages' } }}>
+  <header class="case-intro">
+    <p class="eyebrow section-kicker">SWIRL CLOUD · DOCUMENTATION</p>
+    <h1>Swirl Cloud documentation. <span>Install it, move in, run it.</span></h1>
+    <p class="case-lead">Swirl Cloud is built from standard open-source components. These pages explain how to
+      install and migrate it, what it adds to each component and how to operate it day to day; for everything else,
+      they link to each component’s own documentation.</p>
+  </header>
+  {start.length > 0 && <section class="docs-start" aria-labelledby="start-heading">
+    <h2 id="start-heading">Start here</h2>
+    <ul class="docs-cards">
+      {start.map(page => <li><a href={helpPagePath(page.id)}><span class="docs-card-title">{page.data.title}</span><span>{page.data.description}</span></a></li>)}
+    </ul>
+  </section>}
+  <div class="docs-sections">
+    {sections.map(section => <section class="docs-section" aria-labelledby={`section-${section.id}`}>
+      <h2 id={`section-${section.id}`}>{section.title}</h2>
+      <p>{section.description}</p>
+      <ul>
+        {section.pages.map(page => <li><a href={helpPagePath(page.id)}>{page.data.title}</a><span>{page.data.description}</span></li>)}
+      </ul>
+    </section>)}
+  </div>
+  <ContactCta lang="en" action="contact"
+    heading="Have a question these pages do not answer?"
+    text="Tell us about your installation or your plans; we reply with what applies to you." />
+</Subpage>

@@ -16,10 +16,18 @@ in `data/site.ts`; page text is in `data/` and the guides in
 | Resources and guides        | `/ressources/`, `/ressources/<slug>/` | `/en/resources/`, `/en/resources/<slug>/` |
 | Case studies (10)           | `/projets/`, `/projets/<slug>/`       | `/en/projects/`, `/en/projects/<slug>/`  |
 | Privacy                     | `/confidentialite/`                   | `/en/privacy/`                           |
+| Swirl Cloud documentation   | none yet                              | `/en/swirl-cloud/docs/`, `/en/swirl-cloud/docs/<section>/<page>/` |
 
 Service URLs sit at the root to carry the main search terms; the product keeps
 its name in both languages. Inner pages use `src/layouts/Subpage.astro` for the
 header, visible breadcrumbs and `BreadcrumbList`.
+
+The documentation is the `help/` folder of the `swirl-cloud` repository,
+fetched at build time ([deployment](deployment.md#swirl-cloud-documentation));
+its routes come from `data/help.ts` and `data/routes.ts`, which add them to the
+bilingual routes of `data/site.ts`. It is English only: its pages declare the
+English URL as `x-default` and no French alternate, and the header's French
+link leads to the French product page. Both product overviews link to it.
 
 ## Rules for every page
 
@@ -34,9 +42,9 @@ header, visible breadcrumbs and `BreadcrumbList`.
 - When adding or renaming a page, update both languages and the routes in
   `data/site.ts`; the sitemap, `llms.txt` and social cards follow.
 
-`/sitemap.xml` lists every page with its language alternates. Only guides carry
-a `lastmod`: their `updated` date, which you change whenever you re-check their
-facts. `/robots.txt` excludes the contact API. Unknown paths get the localized
+`/sitemap.xml` lists every page with its language alternates. Only guides and
+documentation pages carry a `lastmod`: their `updated` date, which you change
+whenever you re-check their facts. `/robots.txt` excludes the contact API. Unknown paths get the localized
 404 page with a 404 status and `noindex`.
 
 ## Structured data
@@ -50,6 +58,7 @@ CEO `Person` and a `WebPage`. On top of that:
 | Swirl Cloud                  | `SoftwareApplication` (no `offers` until prices are published) and `FAQPage` |
 | Security and sovereignty     | `FAQPage`                                         |
 | Guides                       | `Article`, with its sources as citations          |
+| Documentation pages          | `TechArticle`; the documentation home is a `CollectionPage` with an `ItemList` of every page |
 | Resources and case-study hubs| `CollectionPage` with an `ItemList`               |
 | Case studies                 | `CreativeWork`                                    |
 

@@ -6,12 +6,16 @@
     "node": ">=26.13.1"
   },
   "scripts": {
+    "help": "node scripts/fetch-help.mjs",
+    "predev": "node scripts/fetch-help.mjs",
     "dev": "astro dev --host 127.0.0.1",
+    "prebuild": "node scripts/fetch-help.mjs",
     "build": "astro build && vite build --config vite.runtime.config.ts",
     "start": "node --env-file-if-exists=.env dist/runtime/main.js",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "precheck": "node scripts/fetch-help.mjs",
     "check": "astro check",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:coverage": "mkdir -p coverage && node --experimental-strip-types --experimental-test-coverage ${TEST_CONCURRENCY:+--test-concurrency=$TEST_CONCURRENCY} --test-coverage-exclude=\"tests/**\" --test-coverage-exclude=\"node_modules/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test tests/*.test.ts",

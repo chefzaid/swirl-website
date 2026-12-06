@@ -104,6 +104,7 @@ time, sovereignty mode, compliance evidence); mark the rest as roadmap.
 - [ ] Trust center page: data location, subprocessors, data processing agreement template, certification status, status page link and security contact.
 - [x] Serve `/.well-known/security.txt` with the security contact (contact@swirlit.dev), policy links to the disclosure section and a 180-day expiry renewed by each build, and keep it in the built-security check. *(2026-10-09)*
 - [ ] Legal pages for the offer: terms of service, SLA, data processing agreement and acceptable use (FR and EN), linked from the footer.
+- [ ] Swirl Cloud documentation at `/en/swirl-cloud/docs/`: the help center written in `help/` of the swirl-cloud repository (its ADR 0039), fetched at build time by `scripts/fetch-help.mjs` and rendered with a section sidebar, its own SEO rules (English only, `TechArticle`, dated sitemap entries) and links from both product overviews. *(source 2026-12-06; close once released and checked live)* Follow-ups: French pages when swirl-cloud adds them, and a search box (Pagefind, built at build time, no third party).
 - [ ] Releases page listing platform versions, release channels and changelog highlights, linked to the published product documentation.
 - Resource articles (FR and EN) under `/ressources/` and `/en/resources/`, each with its sources, last-checked date and the demo call to action:
   - [x] NIS2 readiness checklist, with the French transposition status as of 2026-10-09. *(2026-10-09)*

@@ -1,13 +1,13 @@
 import { readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { documentRoutes } from '../data/site.ts';
+import { allRoutes } from '../data/routes.ts';
 
 // Bundle documents into the Node runtime so every HTML response receives the
 // security headers and aliases enforced by the request handler.
 export function pageBundle() {
   const root = resolve('dist/client');
   const sources = Object.fromEntries(
-    documentRoutes.map(({ path }) => [path, path.slice(1) + 'index.html']),
+    allRoutes.map(({ path }) => [path, path.slice(1) + 'index.html']),
   );
   // Astro writes the root 404 page as 404.html and nested ones as directories.
   const notFoundSources = { fr: '404.html', en: 'en/404/index.html' };

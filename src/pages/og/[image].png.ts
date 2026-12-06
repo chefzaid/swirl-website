@@ -7,16 +7,13 @@ import { howItWorks } from '../../../data/how-it-works';
 import { security } from '../../../data/security';
 import { sovereignty } from '../../../data/sovereignty';
 import { comparison } from '../../../data/comparison';
-import {
-  documentRoutes,
-  socialImagePath,
-  type DocumentRoute,
-} from '../../../data/site';
+import { socialImagePath } from '../../../data/site';
+import { allRoutes, type Route } from '../../../data/routes';
 import { socialCardPng, type SocialCard } from '../../../lib/social-image';
 
 export async function getStaticPaths() {
   return Promise.all(
-    documentRoutes.map(async (route) => ({
+    allRoutes.map(async (route) => ({
       params: { image: socialImagePath(route.path).slice('/og/'.length, -4) },
       props: {
         route,
@@ -24,14 +21,16 @@ export async function getStaticPaths() {
           route.page.kind === 'article'
             ? (await getEntry('articles', `${route.lang}/${route.page.id}`))
                 ?.data.heading
-            : undefined,
+            : route.page.kind === 'help'
+              ? (await getEntry('help', route.page.id))?.data.title
+              : undefined,
       },
     })),
   );
 }
 
 // Card copy mirrors each page's H1 so shared links preview what they open.
-function card({ page, lang }: DocumentRoute, heading = ''): SocialCard {
+function card({ page, lang }: Route, heading = ''): SocialCard {
   const en = lang === 'en';
   const upper = (text: string) => text.toLocaleUpperCase(lang);
   switch (page.kind) {
@@ -107,6 +106,19 @@ function card({ page, lang }: DocumentRoute, heading = ''): SocialCard {
         tags: project.tags[lang],
       };
     }
+    case 'help-index':
+      return {
+        eyebrow: 'SWIRL CLOUD · DOCUMENTATION',
+        title: 'Install it, move in, run it.',
+        accent: 'Swirl Cloud documentation.',
+        tags: ['Installation', 'Migration', 'Operations'],
+      };
+    case 'help':
+      return {
+        eyebrow: 'SWIRL CLOUD · DOCUMENTATION',
+        title: heading,
+        tags: [],
+      };
     case 'privacy':
       return {
         eyebrow: en ? 'PRIVACY' : 'CONFIDENTIALITÉ',
@@ -122,7 +134,7 @@ export const GET: APIRoute = async ({ props }) =>
   new Response(
     new Uint8Array(
       await socialCardPng(
-        card(props.route as DocumentRoute, props.heading as string | undefined),
+        card(props.route as Route, props.heading as string | undefined),
       ),
     ),
     { headers: { 'Content-Type': 'image/png' } },

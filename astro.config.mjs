@@ -3,13 +3,15 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/postcss';
 import { siteConfig } from './data/site.ts';
+import { helpLinks } from './lib/help-links.mjs';
 export default defineConfig({
   site: siteConfig.origin,
   trailingSlash: 'always',
   outDir: './dist/client',
   integrations: [react()],
-  // The site has no Markdown code blocks; avoid unused inline highlighting.
-  markdown: { syntaxHighlight: false },
+  // Help pages (.help/) link to each other by .md path; their code blocks stay
+  // unhighlighted, which keeps inline styles out of the CSP.
+  markdown: { syntaxHighlight: false, remarkPlugins: [helpLinks] },
   security: {
     csp: {
       directives: [

@@ -20,6 +20,8 @@ import {
   servicePath,
   siteConfig,
 } from '../../data/site';
+import { helpPagePath, helpPath } from '../../data/help';
+import { helpSections } from '../../lib/help';
 
 // Plain-language site summary for AI answer engines (https://llmstxt.org/),
 // generated from the same content as the pages.
@@ -30,6 +32,7 @@ export async function GET() {
       data: (await getEntry('articles', `en/${id}`))!.data,
     })),
   );
+  const docs = await helpSections();
   const link = (name: string, path: string, note?: string) =>
     `- [${name}](${absoluteUrl(path)})${note ? `: ${note}` : ''}`;
   const body = [
@@ -71,6 +74,23 @@ export async function GET() {
       'Swirl Cloud compared',
       productPagePath('comparison', 'en'),
       comparison.description.en,
+    ),
+    '',
+    '## Swirl Cloud documentation',
+    '',
+    link(
+      'Swirl Cloud documentation',
+      helpPath,
+      'Installation, migration and operation guides, and what Swirl Cloud adds to each open-source component.',
+    ),
+    ...docs.flatMap((section) =>
+      section.pages.map((page) =>
+        link(
+          `${section.title}: ${page.data.title}`,
+          helpPagePath(page.id),
+          page.data.description,
+        ),
+      ),
     ),
     '',
     '## Resources',

@@ -5,7 +5,8 @@ import '../../styles/fonts.css';
 import headingFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import type { Lang } from '../../data/portfolio';
 import { services, applicationService } from '../../data/portfolio';
-import { absoluteUrl, documentRoutes, homePath, servicePath, siteConfig, socialImagePath, socialImageSize } from '../../data/site';
+import { absoluteUrl, homePath, servicePath, siteConfig, socialImagePath, socialImageSize } from '../../data/site';
+import { allRoutes, defaultAlternate } from '../../data/routes';
 interface Props {
   lang: Lang; title?: string; description?: string; path?: string;
   structuredData?: Record<string, unknown>[];
@@ -24,7 +25,7 @@ const title = Astro.props.title ?? (en
 const description = Astro.props.description ?? (en
   ? 'Swirl builds tailored web and mobile applications and hosts them in a private cloud. Explore our embedded software, IoT, and AI expertise.'
   : 'Swirl développe vos applications web et mobiles sur mesure et les héberge dans un cloud privé. Découvrez aussi nos expertises en systèmes embarqués, IoT et IA.');
-const route = noindex ? undefined : documentRoutes.find(item => item.path === path);
+const route = noindex ? undefined : allRoutes.find(item => item.path === path);
 if (!route && !noindex) throw new Error(`Missing SEO route: ${path}`);
 const canonical = absoluteUrl(path);
 const image = absoluteUrl(socialImagePath(path));
@@ -102,9 +103,9 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
     {route && <>
       <link rel="canonical" href={canonical} />
-      <link rel="alternate" hreflang="fr" href={absoluteUrl(route.alternates.fr)} />
+      {route.alternates.fr && <link rel="alternate" hreflang="fr" href={absoluteUrl(route.alternates.fr)} />}
       <link rel="alternate" hreflang="en" href={absoluteUrl(route.alternates.en)} />
-      <link rel="alternate" hreflang="x-default" href={absoluteUrl(route.alternates.fr)} />
+      <link rel="alternate" hreflang="x-default" href={absoluteUrl(defaultAlternate(route))} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={siteConfig.name} />
       <meta property="og:title" content={title} />
@@ -116,7 +117,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...
       <meta property="og:image:height" content={String(socialImageSize.height)} />
       <meta property="og:image:alt" content={title} />
       <meta property="og:locale" content={en ? 'en_US' : 'fr_FR'} />
-      <meta property="og:locale:alternate" content={en ? 'fr_FR' : 'en_US'} />
+      {route.alternates.fr && <meta property="og:locale:alternate" content={en ? 'fr_FR' : 'en_US'} />}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />

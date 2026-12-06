@@ -7,6 +7,8 @@
 /e2e-results/
 /work/
 /.cache/
+# Swirl Cloud help center, fetched from swirl-cloud by scripts/fetch-help.mjs
+/.help/
 /release.env
 /image-digest.txt
 

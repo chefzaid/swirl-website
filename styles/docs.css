@@ -1,0 +1,233 @@
+/* Swirl Cloud help center: the documentation home and its pages. */
+.docs-start {
+  margin-top: 56px;
+}
+.docs-start h2,
+.docs-section h2 {
+  font-size: clamp(22px, 2.6vw, 28px);
+}
+.docs-cards {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.docs-cards a {
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.docs-cards a:hover {
+  border-color: var(--primary);
+}
+.docs-card-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.docs-sections {
+  margin-top: 56px;
+  display: grid;
+  gap: 40px 48px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.docs-section > p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.docs-section ul {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+.docs-section li {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.docs-section li a {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.docs-section li a:hover {
+  color: var(--primary);
+}
+
+/* A page: the article, then the section navigation (beside it on wide screens). */
+.docs-layout {
+  display: grid;
+  gap: 48px;
+  margin-top: 32px;
+}
+.docs-article {
+  min-width: 0;
+}
+.docs-header h1 {
+  font-size: clamp(32px, 4.4vw, 48px);
+}
+.docs-nav {
+  /* A block, unlike the site's flex navigation bars. */
+  display: block;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.docs-nav h2 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.docs-nav h2 a {
+  color: var(--muted-foreground);
+}
+.docs-nav h3 {
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.docs-nav ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.docs-nav a {
+  color: var(--muted-foreground);
+}
+.docs-nav a:hover,
+.docs-nav a[aria-current='page'] {
+  color: var(--primary);
+}
+.docs-nav a[aria-current='page'] {
+  font-weight: 600;
+}
+@media (min-width: 1024px) {
+  .docs-layout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+  .docs-nav {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* Markdown the articles do not use: code, tables and notes. */
+.docs-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--muted);
+}
+.docs-body pre {
+  margin-top: 18px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.docs-body pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+.docs-body table {
+  display: block;
+  margin-top: 22px;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.docs-body th,
+.docs-body td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.docs-body th {
+  font-weight: 600;
+  color: var(--foreground);
+  background: var(--muted);
+}
+.docs-body blockquote {
+  margin-top: 22px;
+  padding: 4px 18px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--muted);
+}
+.docs-body h4 {
+  margin-top: 24px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.docs-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.docs-pager a {
+  display: grid;
+  gap: 4px;
+  max-width: 48%;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.docs-pager a:hover {
+  color: var(--primary);
+}
+.docs-pager span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.docs-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media print {
+  .docs-nav,
+  .docs-pager {
+    display: none !important;
+  }
+}

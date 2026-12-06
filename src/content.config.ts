@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Resource articles, one Markdown file per language: src/content/articles/
@@ -18,4 +18,22 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { articles };
+// Swirl Cloud help center: help/ of the swirl-cloud repository, copied into
+// .help/ by scripts/fetch-help.mjs before every build. Its pages are
+// <section>/<page>.md, in the sections listed by sections.yaml.
+const help = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: './.help/pages' }),
+  schema: z.object({
+    title: z.string().max(60),
+    description: z.string().max(160),
+    order: z.number().int().min(1),
+    updated: z.coerce.date(),
+  }),
+});
+
+const helpSections = defineCollection({
+  loader: file('./.help/sections.yaml'),
+  schema: z.object({ title: z.string(), description: z.string() }),
+});
+
+export const collections = { articles, help, helpSections };

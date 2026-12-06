@@ -32,7 +32,10 @@ class Page(HTMLParser):
 manifest = json.loads(Path('dist/runtime/page-manifest.json').read_text())
 pages = dict(manifest['documents'])
 assert {'/', '/en/', '/confidentialite/', '/en/privacy/'} <= set(pages)
-assert len(pages) == 56, 'Expected bilingual home, 3 services, product overview and 4 detail pages, resources hub and 6 articles, case-study hub, 10 projects and privacy'
+docs = [path for path in pages if path.startswith('/en/swirl-cloud/docs/')]
+assert len(pages) - len(docs) == 56, 'Expected bilingual home, 3 services, product overview and 4 detail pages, resources hub and 6 articles, case-study hub, 10 projects and privacy'
+# The Swirl Cloud help center (English only): its home and the pages fetched from swirl-cloud.
+assert '/en/swirl-cloud/docs/' in docs and len(docs) > 1, 'The help center is missing from the build'
 assert set(manifest['notFound']) == {'fr', 'en'}
 pages.update({'404 (' + lang + ')': html for lang, html in manifest['notFound'].items()})
 assert not list(Path('dist/client').rglob('*.html')), 'HTML must be served by the Node request handler'

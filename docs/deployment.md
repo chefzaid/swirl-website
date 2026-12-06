@@ -30,6 +30,19 @@ in parallel. Kaniko (`03-package`, `01-release`) pulls base images through the
 credentials, and falls back to Docker Hub, so Docker Hub's anonymous pull limit
 does not fail builds.
 
+### Swirl Cloud documentation
+
+The help center at `/en/swirl-cloud/docs/` is the `help/` folder of the public
+`swirl/swirl-cloud` repository; this repository keeps no copy.
+`scripts/fetch-help.mjs` copies it into `.help/` (ignored by Git) before
+`npm run build`, `npm run check` and `npm run dev` (npm's `pre` scripts): in
+CI it clones `main` of `swirl-cloud` sparsely from the runner's GitLab address,
+anonymously (another project's job token is refused by its scope); on a
+workstation it uses `../swirl-cloud/help` when that checkout exists.
+`SWIRL_CLOUD_HELP_DIR`, `SWIRL_CLOUD_REPOSITORY` and `SWIRL_CLOUD_HELP_REF`
+override the source, and `.help/revision` records the commit used. A change to
+the help center reaches the site with the next website release.
+
 Release is manual on `main`. It runs automatically from **Run pipeline** with
 `PIPELINE_MODE=full` (which also runs quality and security) and from onboarding
 pipelines. It never runs on other branches, merge requests, or

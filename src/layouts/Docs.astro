@@ -1,0 +1,69 @@
+---
+import { getEntry, render } from 'astro:content';
+import Subpage from './Subpage.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import '../../styles/swirl-cloud.css';
+import '../../styles/articles.css';
+import '../../styles/docs.css';
+import { longDate } from '../../lib/utils';
+import { absoluteUrl, organizationRef, productPath, siteConfig, socialImagePath } from '../../data/site';
+import { helpPagePath, helpPath } from '../../data/help';
+import { helpSections } from '../../lib/help';
+interface Props { id: string; }
+const { id } = Astro.props;
+const entry = await getEntry('help', id);
+if (!entry) throw new Error(`Missing help page: ${id}`);
+const { Content, headings } = await render(entry);
+const page = entry.data;
+const sections = await helpSections();
+const section = sections.find(item => item.pages.some(other => other.id === id))!;
+const order = sections.flatMap(item => item.pages);
+const index = order.findIndex(other => other.id === id);
+const previous = order[index - 1];
+const next = order[index + 1];
+const contents = headings.filter(heading => heading.depth === 2);
+const path = helpPagePath(id);
+const canonical = absoluteUrl(path);
+const day = (value: Date) => value.toISOString().slice(0, 10);
+const structuredData = [
+  { '@type': 'TechArticle', '@id': canonical + '#article', headline: page.title, description: page.description,
+    inLanguage: 'en', dateModified: day(page.updated), author: organizationRef, publisher: organizationRef,
+    image: absoluteUrl(socialImagePath(path)), articleSection: section.title,
+    mainEntityOfPage: { '@id': canonical + '#webpage' }, isPartOf: { '@id': absoluteUrl(helpPath) + '#webpage' } },
+];
+---
+<Subpage lang="en" path={path} title={`${siteConfig.name} | ${page.title}`} description={page.description}
+  breadcrumbs={[{ name: 'Swirl Cloud', path: productPath('en') }, { name: 'Documentation', path: helpPath }, { name: page.title, path }]}
+  structuredData={structuredData} webPage={{ mainEntity: { '@id': canonical + '#article' } }}>
+  <div class="docs-layout">
+    <article class="docs-article">
+      <header class="docs-header">
+        <p class="eyebrow section-kicker">{section.title.toUpperCase()}</p>
+        <h1>{page.title}</h1>
+        <p class="case-lead">{page.description}</p>
+        <p class="article-meta">Swirl Cloud documentation · Updated <time datetime={day(page.updated)}>{longDate(page.updated, 'en')}</time></p>
+      </header>
+      {contents.length >= 3 && <nav class="article-contents" aria-labelledby="contents-heading">
+        <h2 id="contents-heading">On this page</h2>
+        <ul>{contents.map(heading => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+      </nav>}
+      <div class="article-body docs-body"><Content /></div>
+      <nav class="docs-pager" aria-label="Previous and next pages">
+        {previous && <a class="docs-previous" href={helpPagePath(previous.id)}><span>Previous</span>{previous.data.title}</a>}
+        {next && <a class="docs-next" href={helpPagePath(next.id)}><span>Next</span>{next.data.title}</a>}
+      </nav>
+    </article>
+    <nav class="docs-nav" aria-labelledby="docs-nav-heading">
+      <h2 id="docs-nav-heading"><a href={helpPath}>Documentation</a></h2>
+      {sections.map(item => <section aria-labelledby={`nav-${item.id}`}>
+        <h3 id={`nav-${item.id}`}>{item.title}</h3>
+        <ul>
+          {item.pages.map(other => <li><a href={helpPagePath(other.id)} aria-current={other.id === id ? 'page' : undefined}>{other.data.title}</a></li>)}
+        </ul>
+      </section>)}
+    </nav>
+  </div>
+  <ContactCta lang="en" action="demo"
+    heading="See Swirl Cloud on a real installation"
+    text="We show you the platform that runs our own website and applications, then size an installation for your company." />
+</Subpage>

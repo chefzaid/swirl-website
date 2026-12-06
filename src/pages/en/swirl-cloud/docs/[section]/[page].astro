@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import Docs from '../../../../../layouts/Docs.astro';
+export async function getStaticPaths() {
+  return (await getCollection('help')).map(entry => {
+    const [section, page] = entry.id.split('/');
+    return { params: { section, page }, props: { id: entry.id } };
+  });
+}
+const { id } = Astro.props;
+---
+<Docs id={id} />

@@ -98,6 +98,14 @@ blocks requests to Odoo. Install its browser once with
    `relatedArticles` (`data/site.ts`), and link it from the pages on its subject.
 3. Raise the page count in `scripts/check-built-security.py` by two.
 
+### Swirl Cloud documentation
+
+The pages under `/en/swirl-cloud/docs/` are written in the `help/` folder of the
+`swirl-cloud` repository, not here: the build fetches them
+([deployment](docs/deployment.md#swirl-cloud-documentation)). With a
+`swirl-cloud` checkout beside this one, `npm run help` (also run before `dev`,
+`build` and `check`) copies your local version to preview it.
+
 ## Contact form and data
 
 The form stores inquiries in the private `contact_messages` table and confirms

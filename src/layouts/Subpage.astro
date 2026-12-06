@@ -4,7 +4,8 @@ import SiteFooter from '../../components/SiteFooter';
 import SiteHeader from '../../components/SiteHeader';
 import SiteChat from '../../components/SiteChat.astro';
 import type { Lang } from '../../data/portfolio';
-import { documentRoutes, homePath } from '../../data/site';
+import { homePath, productPath } from '../../data/site';
+import { allRoutes } from '../../data/routes';
 interface Props {
   lang: Lang; path: string; title: string; description: string;
   // Trail after the homepage; the last item is the current page.
@@ -15,7 +16,9 @@ interface Props {
 const { lang, path, title, description, breadcrumbs, structuredData, webPage } = Astro.props;
 const en = lang === 'en';
 const home = homePath(lang);
-const alternates = documentRoutes.find(route => route.path === path)!.alternates;
+const route = allRoutes.find(item => item.path === path)!;
+// The help center is English only: its French link leads to the French product page.
+const alternates = { fr: route.alternates.fr ?? productPath('fr'), en: route.alternates.en };
 ---
 <Layout lang={lang} path={path} title={title} description={description} breadcrumbs={breadcrumbs} structuredData={structuredData} webPage={webPage}>
   <a class="skip-link" href="#main">{en ? 'Skip to content' : 'Aller au contenu'}</a>

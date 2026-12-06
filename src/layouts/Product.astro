@@ -7,6 +7,7 @@ import { services, type Lang } from '../../data/portfolio';
 import { servicePages } from '../../data/expertise';
 import { product } from '../../data/product';
 import { absoluteUrl, productPagePath, productPath, servicePath, siteConfig, relatedArticles, contactPath, organizationRef } from '../../data/site';
+import { helpPath } from '../../data/help';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const en = lang === 'en';
@@ -55,6 +56,7 @@ const structuredData = [
         <li><a class="text-link" href={productPagePath('sovereignty', lang)}>{en ? 'Sovereignty: where your data goes and every outside service' : 'Souveraineté : où vont vos données et chaque service externe'} <span aria-hidden="true">↗</span></a></li>
         <li><a class="text-link" href={productPagePath('comparison', lang)}>{en ? 'Comparison: against a hyperscaler, a do-it-yourself platform or SaaS' : 'Comparatif : face à un hyperscaler, à une plateforme à assembler ou au SaaS'} <span aria-hidden="true">↗</span></a></li>
         <li><a class="text-link" href={productPagePath('security', lang)}>{en ? 'Security and compliance: the controls and their evidence' : 'Sécurité et conformité : les contrôles et leurs preuves'} <span aria-hidden="true">↗</span></a></li>
+        <li><a class="text-link" href={helpPath} hreflang="en">{en ? 'Documentation: install, migrate and run Swirl Cloud' : 'Documentation (en anglais) : installer, migrer et exploiter Swirl Cloud'} <span aria-hidden="true">↗</span></a></li>
       </ul>
     </section>
     <section class="service-section" id="stack" aria-labelledby="stack-heading">
