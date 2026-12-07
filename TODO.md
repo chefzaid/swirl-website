@@ -12,6 +12,21 @@ Open website work, added 2026-09-27. Worked through with the coding loop in
 - [x] Probes waited 1 second, so a loaded node restarted a working server: now 5 seconds (readiness 3), restart after a minute. *(2026-10-23)*
 - [x] Light-theme buttons barely changed on hover after the contrast fix: new `--primary-hover` token. *(2026-10-23)*
 
+- [ ] **Swirl Cloud sentences that the platform's code does not support** (found 2026-12-07 by checking every product claim against the swirl-cloud repository; each sentence below was found at the line given; details in swirl-cloud's TODO, Bugs to fix and §62). Reword each to what is built, mark it as planned, or wait for the platform fix:
+  - `data/product.ts:213` and `:243`, `data/comparison.ts`: "Swirl installs and runs your platform on servers hosted in the EU" and "operated by Swirl" in the present tense. No managed service exists yet (swirl-cloud §39, Part V).
+  - `data/portfolio.ts:26-27`: "ready within hours" / "opérationnel en quelques heures". Installation time has never been measured (swirl-cloud §32 says to give none until it is).
+  - `data/expertise.ts:344`: "on GPUs when your models need them". The platform has no GPU support.
+  - `data/comparison.ts:62`: "plus the support you choose". No support offer or price is defined.
+  - `data/sovereignty.ts:24`: "Every outside service is listed." The GitHub Actions exposure check, the mail relay provider and Vaultwarden's icon fetches are missing from the list.
+  - `data/compliance-controls.ts:54`: "Administrator access to the platform requires a second factor." It is optional.
+  - `data/compliance-controls.ts:122`: "detected problems reach an operator." Every alert goes to a paused receiver.
+  - `data/compliance-controls.ts:138`: "on every host". Internet-facing servers only.
+  - `data/compliance-controls.ts:276`: "restart within a week". An alert, nothing restarts.
+  - `data/compliance-controls.ts:332`: "outside the failure domain". Off-site copies are optional and at the same provider here.
+  - `data/compliance-controls.ts:381`: "applied from reviewed Git revisions". No review is enforced.
+  - `data/how-it-works.ts:266`: "7 to 47 seconds", and the count of probed addresses: no source found in either repository.
+  - The customer logos of the consulting work follow the Swirl Cloud teaser on the home page and can read as product customers.
+
 ## Needs Input
 
 Parts of tasks that cannot advance without the owner's decision or information. Answer under the item, and the next agent run applies the answer and removes the entry.
@@ -98,6 +113,7 @@ time, sovereignty mode, compliance evidence); mark the rest as roadmap.
 - [ ] Editions and pricing page matching the licensing decision (self-hosted community, managed, enterprise/LTS): what each includes, support hours and the SLA.
 - [ ] Cost calculator (React island): server count and size, users and applications in; fixed monthly cost and an equivalent hyperscaler estimate out, with every assumption and price source shown and dated.
 - [x] Comparison page (`/swirl-cloud/comparatif/`, `/en/swirl-cloud/comparison/`) against a hyperscaler, a do-it-yourself Kubernetes distribution and a stack of separate SaaS subscriptions on seven factual criteria, with when to choose each. *(2026-10-09)*
+- [ ] Extend the comparison page (FR and EN) with the two kinds of provider it leaves out, from the comparison of 2026-12-07 in the swirl-cloud TODO (its Part VI): a platform as a service (`git push` deployment and managed add-ons) and an open-source cloud on rented servers (VMs, managed databases and clusters billed by use). One column each, described by kind and not by brand, with what Swirl Cloud has today, what is planned, and what it does not do; only features recorded as built in the platform's `docs/features.md` are stated as available.
 - [ ] Case study of the company's own installation: what runs on it, deployment frequency, recovery drills and availability, from real measurements. **Blocked:** needs a full month of availability measurements (recorded since 2026-10-05) and a measured restore drill.
 - [x] Demo request path: a "Swirl Cloud demo" choice in the contact form (preselected from the product page's demo links), naming the company instead of a subject, stored like other inquiries and sent to the CRM as a lead named after the company with the company as partner. *(2026-10-09)*
 - [ ] Guided product tour (screenshots or short videos of the setup hub, portal, deployment and compliance views) without requiring a live account.
