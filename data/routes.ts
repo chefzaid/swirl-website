@@ -3,9 +3,8 @@ import { documentRoutes, type PageRef } from './site.ts';
 import { helpPageIds, helpPagePath, helpPath } from './help.ts';
 
 // Every document the site serves: the bilingual pages of data/site.ts and the
-// English-only help center. Build-time module (it lists files), unlike
-// data/site.ts, which the homepage also hydrates.
-export type HelpPageRef = { kind: 'help-index' } | { kind: 'help'; id: string };
+// English-only help center. Build-time module (it lists files from `.help`).
+type HelpPageRef = { kind: 'help-index' } | { kind: 'help'; id: string };
 export interface Route {
   path: string;
   lang: Lang;

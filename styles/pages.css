@@ -1,4 +1,4 @@
-/* Footer, case-study pages, project dialog, skip link and privacy page. */
+/* Footer, case-study pages, skip link and privacy page. */
 .footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

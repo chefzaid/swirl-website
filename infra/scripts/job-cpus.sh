@@ -13,5 +13,12 @@ elif [ -r /sys/fs/cgroup/cpu/cpu.cfs_quota_us ] && [ -r /sys/fs/cgroup/cpu/cpu.c
 fi
 case "$quota" in
   max|-1|'') nproc ;;
-  *) echo $(( (quota + period - 1) / period )) ;;
+  *)
+    if [ "${period:-0}" -le 0 ]; then
+      nproc
+    else
+      cpus=$(( (quota + period - 1) / period ))
+      [ "$cpus" -ge 1 ] && echo "$cpus" || echo 1
+    fi
+    ;;
 esac

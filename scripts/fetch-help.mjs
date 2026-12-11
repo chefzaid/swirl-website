@@ -17,10 +17,11 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
-const target = resolve('.help');
-const sibling = resolve('../swirl-cloud/help');
+const root = resolve(import.meta.dirname, '..');
+const target = join(root, '.help');
+const sibling = resolve(root, '../swirl-cloud/help');
 
 // The runner's own address for GitLab, without this project's job token: the
 // repository is public, and another project's token is refused by its scope.
@@ -43,10 +44,9 @@ function copyHelp(source, revision) {
   rmSync(target, { recursive: true, force: true });
   cpSync(source, join(target, 'pages'), {
     recursive: true,
-    filter: (path) => !path.endsWith('README.md'),
+    filter: (path) => !['README.md', 'sections.yaml'].includes(basename(path)),
   });
   cpSync(join(source, 'sections.yaml'), join(target, 'sections.yaml'));
-  rmSync(join(target, 'pages', 'sections.yaml'));
   writeFileSync(join(target, 'revision'), `${revision}\n`);
   const pages = readdirSync(join(target, 'pages'), { recursive: true }).filter(
     (file) => String(file).endsWith('.md'),
@@ -68,9 +68,10 @@ if (local) {
   try {
     const url = repository();
     const ref = process.env.SWIRL_CLOUD_HELP_REF || 'main';
-    const git = (...args) =>
-      execFileSync('git', args, { cwd: work, encoding: 'utf8' }).trim();
+    const git = (cwd, ...args) =>
+      execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
     git(
+      work,
       'clone',
       '--quiet',
       '--depth=1',
@@ -80,14 +81,10 @@ if (local) {
       url,
       'repository',
     );
-    execFileSync('git', ['sparse-checkout', 'set', 'help'], {
-      cwd: join(work, 'repository'),
-    });
-    const sha = execFileSync('git', ['rev-parse', 'HEAD'], {
-      cwd: join(work, 'repository'),
-      encoding: 'utf8',
-    }).trim();
-    copyHelp(join(work, 'repository', 'help'), `swirl-cloud ${ref} ${sha}`);
+    const repo = join(work, 'repository');
+    git(repo, 'sparse-checkout', 'set', 'help');
+    const sha = git(repo, 'rev-parse', 'HEAD');
+    copyHelp(join(repo, 'help'), `swirl-cloud ${ref} ${sha}`);
   } finally {
     rmSync(work, { recursive: true, force: true });
   }

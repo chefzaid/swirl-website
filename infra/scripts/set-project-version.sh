@@ -10,6 +10,9 @@ version="${1:-}"
   exit 2
 }
 
+temporary_file=""
+trap '[[ -z "$temporary_file" ]] || rm -f -- "$temporary_file"' EXIT
+
 printf '%s\n' "$version" > VERSION
 for manifest in package.json package-lock.json; do
   expected_replacements=1
@@ -33,4 +36,5 @@ for manifest in package.json package-lock.json; do
   ' "$manifest" > "$temporary_file"
   chmod 0644 "$temporary_file"
   mv "$temporary_file" "$manifest"
+  temporary_file=""
 done

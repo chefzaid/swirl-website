@@ -130,11 +130,14 @@ Argo CD then follows `infra/k8s` on GitLab `main`.
 
 `.github/workflows/sync-gitlab.yml` reconciles branches and tags after a push on
 GitHub or a dispatch from GitLab. It fast-forwards the side that lags, merges
-compatible divergence and fails on conflicts; it never force-pushes or deletes
-branches, so delete a branch on both remotes.
+compatible divergence, and reports conflicts while continuing to sync other
+branches; `dependabot/*` branches are GitHub-owned and are mirrored or deleted
+on GitLab directly, while other branches are never force-pushed or deleted
+(delete them on both remotes).
 
 It uses the GitHub Actions secrets `GITLAB_SYNC_USERNAME`, `GITLAB_SYNC_TOKEN`
-and `REPOSITORY_SYNC_ADMIN_TOKEN` and the variable `GITLAB_PROJECT_ID`. The
+and `REPOSITORY_SYNC_ADMIN_TOKEN`, and the variables `GITLAB_API_URL`,
+`GITLAB_HOST` and `GITLAB_REPOSITORY` (plus `REPOSITORY_SYNC_EMAIL` when set). The
 sync runs as the GitLab user `swirl-website-sync`, Maintainer of this project and
 Guest of the `swirl` group, so pipelines of synced pushes pull base images through
 the group's Dependency Proxy (it refuses project bots); its mail is off. Its token

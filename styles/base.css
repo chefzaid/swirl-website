@@ -3,8 +3,6 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
   --color-cta-foreground: var(--cta-foreground);
@@ -16,14 +14,6 @@
   --color-destructive: light-dark(#b42318, #ff9c8e);
   --font-sans: 'DM Sans Variable', sans-serif;
 }
-@theme inline {
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--foreground);
-  --color-secondary: var(--muted);
-  --color-secondary-foreground: var(--foreground);
-  --color-accent: var(--muted);
-  --color-accent-foreground: var(--foreground);
-}
 :root,
 .dark {
   color-scheme: dark;
@@ -33,7 +23,6 @@
      7:1 contrast. A Walkman orange, the same in both themes, marks keyboard
      focus and the brand's full stop (at least 3:1 on both backgrounds). */
   --primary: light-dark(#5e2b93, #b9a1de);
-  --primary-foreground: light-dark(#ffffff, #1d1922);
   --cta: light-dark(#6a33a6, #7646ad);
   --cta-hover: light-dark(#5a2b8e, #6a33a6);
   --cta-foreground: #ffffff;

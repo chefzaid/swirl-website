@@ -1,24 +1,26 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import type { Lang } from '@/data/portfolio';
+import type { Lang, Project } from '@/data/portfolio';
 import type { ProjectView } from '@/data/project-view';
-import { projectsPath } from '@/data/site';
 import ClientLogo from './ClientLogo';
+type Filter = 'all' | Project['sector'];
 export default function ProjectGallery({
   lang,
   projects,
+  projectsHref,
 }: Readonly<{
   lang: Lang;
   projects: ProjectView[];
+  projectsHref: string;
 }>) {
   const en = lang === 'en';
   const t = (fr: string, eng: string) => (en ? eng : fr);
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState<Filter>('all');
   const matching = projects.filter(
     (p) => filter === 'all' || p.sector === filter,
   );
-  function sectorLabel(sector: string) {
+  function sectorLabel(sector: Project['sector']) {
     if (sector === 'finance')
       return t('BANQUE & ASSURANCE', 'BANKING & INSURANCE');
     if (sector === 'energy') return t('ÉNERGIE', 'ENERGY');
@@ -51,12 +53,14 @@ export default function ProjectGallery({
           className="filters"
           aria-label={t('Filtrer par secteur', 'Filter by sector')}
         >
-          {[
-            ['all', t('Tous les projets', 'All projects')],
-            ['finance', t('Banque & assurance', 'Banking & insurance')],
-            ['energy', t('Énergie', 'Energy')],
-            ['industry', t('Industrie & services', 'Industry & services')],
-          ].map(([value, label]) => (
+          {(
+            [
+              ['all', t('Tous les projets', 'All projects')],
+              ['finance', t('Banque & assurance', 'Banking & insurance')],
+              ['energy', t('Énergie', 'Energy')],
+              ['industry', t('Industrie & services', 'Industry & services')],
+            ] as const
+          ).map(([value, label]) => (
             <Button
               key={value}
               variant="ghost"
@@ -104,7 +108,7 @@ export default function ProjectGallery({
           ))}
         </div>
         <p className="projects-more">
-          <a className="text-link" href={projectsPath(lang)}>
+          <a className="text-link" href={projectsHref}>
             {t('Toutes nos études de cas', 'All our case studies')}
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>

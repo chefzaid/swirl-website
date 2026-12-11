@@ -1,4 +1,4 @@
-/* Homepage hero and client logos, then the first wide, tablet and phone rules (hero, header, footer). */
+/* Homepage hero, then the first wide, tablet and phone rules (hero, header, footer). */
 .hero {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -144,9 +144,6 @@ h1 > span {
   }
   .header {
     height: 80px;
-  }
-  .header nav {
-    display: none;
   }
   .brand {
     font-size: 26px;

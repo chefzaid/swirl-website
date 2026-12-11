@@ -164,6 +164,37 @@ void test('a claimed inquiry is not delivered twice at the same time', async () 
   const crm = new CrmDispatcher(DB, odoo, reply(200, { id: 3 }));
   const claims = await Promise.all([crm.claim(), crm.claim(), crm.claim()]);
   assert.equal(claims.filter(Boolean).length, 1);
+  DB.close();
+});
+
+void test('a stale worker cannot overwrite a lead already marked sent', async () => {
+  const { DB, contact } = stored();
+  await handleContact(post(contact), { DB });
+  let firstSending!: () => void;
+  const firstEntered = new Promise<void>((resolve) => {
+    firstSending = resolve;
+  });
+  let releaseFirst!: () => void;
+  const firstPending = new Promise<void>((resolve) => {
+    releaseFirst = resolve;
+  });
+  const first = new CrmDispatcher(DB, odoo, async () => {
+    firstSending();
+    await firstPending;
+    return new Response('unavailable', { status: 503 });
+  });
+  const firstRun = first.deliver();
+  await firstEntered;
+  // Expire the first worker's lease so a second worker claims and completes it.
+  DB.sqlite.prepare('UPDATE contact_crm_queue SET locked_until = 0').run();
+  const second = new CrmDispatcher(DB, odoo, reply(200, { id: 99 }));
+  assert.equal(await second.deliver(), true);
+  releaseFirst();
+  assert.equal(await firstRun, false);
+  const row = queue(DB, contact.id);
+  assert.equal(row?.status, 'sent');
+  assert.equal(row?.lead_id, 99);
+  DB.close();
 });
 
 void test('the outbox migration queues inquiries stored before it existed', async (t) => {

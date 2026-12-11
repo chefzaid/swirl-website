@@ -19,6 +19,9 @@ void test('development stores contacts in SQLite across restarts and rejects spo
     MS_TENANT_ID: '',
     MS_CLIENT_ID: '',
     MS_CLIENT_SECRET: '',
+    ODOO_URL: '',
+    ODOO_DATABASE: '',
+    ODOO_API_KEY: '',
   };
   const original = { ...process.env };
   // The fixture must never inherit real database or notification credentials.

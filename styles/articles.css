@@ -106,7 +106,7 @@
 }
 /* Printed or saved as PDF: the guide alone, in light colours, with links. */
 @media print {
-  /* Outranks the dark default in globals.css (`:root, .dark`). */
+  /* Outranks the dark default in base.css (`:root, .dark`). */
   html:root {
     color-scheme: light;
   }

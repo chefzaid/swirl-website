@@ -12,14 +12,14 @@ import {
 // the product, check that it can be trusted, then install and run it. The
 // header's "Swirl Cloud" menu shows the groups; the Swirl Cloud pages share the
 // tabs below and end on the next one.
-export interface CloudLink {
+interface CloudLink {
   label: Bilingual;
   text: Bilingual;
   href: (lang: Lang) => string;
   // The help center is in English only.
   english?: boolean;
 }
-export interface CloudGroup {
+interface CloudGroup {
   id: string;
   label: Bilingual;
   links: CloudLink[];

@@ -1,4 +1,5 @@
 import postgres from 'postgres';
+import { CONTACT_LOCK } from './postgres.ts';
 
 // Separate administrator-only hook; the website container never receives these
 // credentials. Database creation cannot run inside a transaction, so hold one
@@ -26,7 +27,7 @@ async function main() {
   try {
     const connection = await sql.reserve();
     try {
-      await connection.unsafe('SELECT pg_advisory_lock(193720)');
+      await connection.unsafe('SELECT pg_advisory_lock($1)', [CONTACT_LOCK]);
       const exists = await connection.unsafe(
         "SELECT 1 FROM pg_roles WHERE rolname = 'swirl_website_user'",
       );
@@ -54,7 +55,9 @@ async function main() {
       console.log('Swirl Website database and role are ready');
     } finally {
       try {
-        await connection.unsafe('SELECT pg_advisory_unlock(193720)');
+        await connection.unsafe('SELECT pg_advisory_unlock($1)', [
+          CONTACT_LOCK,
+        ]);
       } finally {
         connection.release();
       }

@@ -47,11 +47,11 @@ export const controlGroups: { theme: Bilingual; controls: Control[] }[] = [
       control(
         [
           'Double authentification des administrateurs',
-          'L’accès d’administration à la plateforme exige un second facteur.',
+          'Les administrateurs se connectent via l’authentification unique et Cloudflare Access ; un second facteur est proposé, et son usage est suivi dans les rapports.',
         ],
         [
           'Multi-factor authentication for administrators',
-          'Administrator access to the platform requires a second factor.',
+          'Administrators sign in through single sign-on and Cloudflare Access; a second factor is offered, and who uses one is reported.',
         ],
         {
           nis2: ['21(2)(j)'],
@@ -131,11 +131,11 @@ export const controlGroups: { theme: Bilingual; controls: Control[] }[] = [
       control(
         [
           'Prévention des intrusions',
-          'Fail2ban et CrowdSec bloquent la force brute et les sources malveillantes connues sur chaque serveur.',
+          'Fail2ban et CrowdSec bloquent la force brute et les sources malveillantes connues sur chaque serveur exposé à Internet.',
         ],
         [
           'Host intrusion prevention',
-          'Fail2ban and CrowdSec block brute-force and known-bad sources on every host.',
+          'Fail2ban and CrowdSec block brute-force and known-bad sources on every internet-facing host.',
         ],
         {
           nis2: ['21(2)(e)'],
@@ -269,11 +269,11 @@ export const controlGroups: { theme: Bilingual; controls: Control[] }[] = [
       control(
         [
           'Mises à jour de sécurité',
-          'Les serveurs installent automatiquement les mises à jour de sécurité et redémarrent sous une semaine quand une mise à jour l’exige.',
+          'Les serveurs installent automatiquement les mises à jour de sécurité, et un redémarrage attendu depuis plus d’une semaine déclenche une alerte.',
         ],
         [
           'Security updates',
-          'Hosts install security updates automatically and restart within a week when an update requires it.',
+          'Hosts install security updates automatically, and a restart an update needs raises an alert once it has waited a week.',
         ],
         {
           nis2: ['21(2)(e)'],
@@ -374,11 +374,11 @@ export const controlGroups: { theme: Bilingual; controls: Control[] }[] = [
       control(
         [
           'Gestion des changements',
-          'Les changements de la plateforme et des applications sont appliqués depuis des révisions Git revues, sans dérive de l’état réel.',
+          'Les changements de la plateforme et des applications sont appliqués depuis des révisions Git, sans dérive de l’état réel.',
         ],
         [
           'Change and configuration management',
-          'Platform and application changes are applied from reviewed Git revisions and live state does not drift.',
+          'Platform and application changes are applied from Git revisions and live state does not drift.',
         ],
         { nis2: ['21(2)(e)'], iso27001: ['A.8.9', 'A.8.32'], dora: ['Art. 9'] },
       ),

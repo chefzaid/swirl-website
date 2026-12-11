@@ -53,9 +53,9 @@ export default function SoftwareLifecycle({ lang }: Readonly<{ lang: Lang }>) {
           {t('VOTRE PROJET, SIMPLEMENT', 'YOUR PROJECT, MADE SIMPLE')}
           <ArrowUpRight size={16} aria-hidden="true" />
         </span>
-        <strong id="lifecycle-title">
+        <h2 id="lifecycle-title">
           {t('De l’idée à la mise en production.', 'From idea to production.')}
-        </strong>
+        </h2>
       </figcaption>
       <ol className="lifecycle-stages">
         {stages.map(({ title, description, Icon }, i) => (
@@ -73,7 +73,7 @@ export default function SoftwareLifecycle({ lang }: Readonly<{ lang: Lang }>) {
               </div>
               <p>{description}</p>
               {i === 1 && (
-                <fieldset
+                <ul
                   className="lifecycle-modules"
                   aria-label={t(
                     'Les trois briques de la solution',
@@ -85,16 +85,16 @@ export default function SoftwareLifecycle({ lang }: Readonly<{ lang: Lang }>) {
                     { label: t('Fonctions', 'Features'), Icon: Cog },
                     { label: t('Données', 'Data'), Icon: Database },
                   ].map(({ label, Icon: ModuleIcon }) => (
-                    <div className="lifecycle-module" key={label}>
+                    <li className="lifecycle-module" key={label}>
                       <ModuleIcon
                         size={18}
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
                       <span>{label}</span>
-                    </div>
+                    </li>
                   ))}
-                </fieldset>
+                </ul>
               )}
             </div>
             {i < stages.length - 1 && (

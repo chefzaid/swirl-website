@@ -222,13 +222,48 @@ export function incomingRequest(
   return new Request(new URL(path, origin).href, init);
 }
 
-function healthResponse(method: string, healthy: boolean): Response {
+export function parseHttpOrigin(value: string, label: string): URL {
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    throw new Error(
+      `${label} must be an HTTP(S) origin without a path or credentials`,
+    );
+  }
+  if (
+    !['http:', 'https:'].includes(parsed.protocol) ||
+    parsed.username ||
+    parsed.password ||
+    parsed.pathname !== '/' ||
+    parsed.search ||
+    parsed.hash
+  )
+    throw new Error(
+      `${label} must be an HTTP(S) origin without a path or credentials`,
+    );
+  return parsed;
+}
+
+async function healthResponse(
+  method: string,
+  check: () => boolean | Promise<boolean>,
+): Promise<Response> {
+  if (!['GET', 'HEAD'].includes(method))
+    return secureResponse(
+      new Response(null, {
+        status: 405,
+        headers: {
+          'Cache-Control': 'no-store',
+          Allow: 'GET, HEAD',
+        },
+      }),
+    );
+  const healthy = await check();
   const message = healthy ? 'ok\n' : 'unavailable\n';
-  let status = healthy ? 200 : 503;
-  if (!['GET', 'HEAD'].includes(method)) status = 405;
   return secureResponse(
     new Response(method === 'HEAD' ? null : message, {
-      status,
+      status: healthy ? 200 : 503,
       headers: {
         'Content-Type': 'text/plain',
         'Cache-Control': 'no-store',
@@ -246,18 +281,7 @@ export function createNodeServer(options: {
   trustedProxyCidrs?: string;
   healthy: () => boolean | Promise<boolean>;
 }) {
-  const origin = new URL(options.origin);
-  if (
-    !['http:', 'https:'].includes(origin.protocol) ||
-    origin.username ||
-    origin.password ||
-    origin.pathname !== '/' ||
-    origin.search ||
-    origin.hash
-  )
-    throw new Error(
-      'PUBLIC_ORIGIN must be an HTTP(S) origin without a path or credentials',
-    );
+  const origin = parseHttpOrigin(options.origin, 'PUBLIC_ORIGIN');
   const trust = trustedProxy(options.trustedProxyCidrs ?? '');
   const aliasHost = options.aliasHost ?? `www.${origin.hostname}`;
   if (
@@ -292,6 +316,7 @@ export function createNodeServer(options: {
       const method = request.method;
       let response: Response;
       const host = incoming.headers.host?.toLowerCase().replace(/:\d+$/, '');
+      const pathname = new URL(request.url).pathname;
       if (host === aliasHost) {
         response = secureResponse(
           new Response(null, {
@@ -299,10 +324,10 @@ export function createNodeServer(options: {
             headers: { Location: origin.origin + path },
           }),
         );
-      } else if (new URL(request.url).pathname === '/healthz') {
-        response = healthResponse(method, await options.healthy());
-      } else if (new URL(request.url).pathname === '/livez') {
-        response = healthResponse(method, true);
+      } else if (pathname === '/healthz') {
+        response = await healthResponse(method, options.healthy);
+      } else if (pathname === '/livez') {
+        response = await healthResponse(method, () => true);
       } else response = await options.handler.fetch(request, options.env);
       if (
         !incoming.complete ||

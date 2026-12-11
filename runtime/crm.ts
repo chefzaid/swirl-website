@@ -81,9 +81,9 @@ export class CrmDispatcher {
       await this.database
         .prepare(
           `UPDATE contact_crm_queue SET status = 'sent', lead_id = ?, last_error = NULL, locked_until = NULL
-          WHERE contact_id = ?`,
+          WHERE contact_id = ? AND status = 'queued' AND attempts = ?`,
         )
-        .bind(outcome.leadId, claim.contact_id)
+        .bind(outcome.leadId, claim.contact_id, claim.attempts)
         .run();
       return true;
     }
@@ -91,7 +91,7 @@ export class CrmDispatcher {
     await this.database
       .prepare(
         `UPDATE contact_crm_queue SET status = ?, run_at = ?, last_error = ?, locked_until = NULL
-        WHERE contact_id = ?`,
+        WHERE contact_id = ? AND status = 'queued' AND attempts = ?`,
       )
       .bind(
         outcome.status === 'rejected' ? 'manual' : 'queued',
@@ -99,6 +99,7 @@ export class CrmDispatcher {
           Math.min(MAX_BACKOFF_MS, 30_000 * 2 ** Math.min(claim.attempts, 20)),
         outcome.error,
         claim.contact_id,
+        claim.attempts,
       )
       .run();
     return false;

@@ -5,8 +5,6 @@ test.use(phone);
 
 test('the phone menu opens and closes on the homepage', async ({ page }) => {
   await page.goto('/en/');
-  // The homepage header hydrates at phone width so links close the menu.
-  await expect(page.locator('astro-island:not([ssr]) .header')).toBeAttached();
   const menu = page.getByRole('navigation', { name: 'Mobile navigation' });
   await expect(menu).toBeHidden();
   await page.getByRole('button', { name: 'Menu' }).click();

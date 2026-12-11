@@ -1,4 +1,3 @@
-import type { MouseEvent } from 'react';
 import {
   ArrowUpRight,
   ChevronDown,
@@ -14,10 +13,9 @@ import type { Lang } from '@/data/portfolio';
 import { contactPath, resourcesPath } from '@/data/site';
 
 // The header of every page. The Swirl Cloud menu and the phone menu are native
-// popovers, so they open without JavaScript: other pages render this as static
-// HTML, and the page script (src/layouts/Layout.astro) closes a menu after one
-// of its links. The homepage hydrates the header on narrow screens only to
-// close the phone menu after an in-page link.
+// popovers, so they open without JavaScript: every page renders this as static
+// HTML, and the page script (src/layouts/Layout.astro) closes any open menu
+// after one of its links.
 export default function SiteHeader({
   lang,
   home,
@@ -35,13 +33,13 @@ export default function SiteHeader({
   const en = lang === 'en';
   const t = (fr: string, eng: string) => (en ? eng : fr);
   const section = (id: string) => `${home ?? ''}#${id}`;
-  const before = [[home ?? '#home', t('Accueil', 'Home')]];
-  const after = [
+  const before: [string, string][] = [[home ?? '#home', t('Accueil', 'Home')]];
+  const after: [string, string][] = [
     [section('expertises'), t('Expertises', 'Expertise')],
     [section('projects'), t('Références', 'Projects')],
     [section('about'), t('L’entreprise', 'Company')],
   ];
-  const link = ([href, label]: string[]) => (
+  const link = ([href, label]: [string, string]) => (
     <a
       key={href}
       className={href === '#home' ? 'active' : undefined}
@@ -50,8 +48,6 @@ export default function SiteHeader({
       {label}
     </a>
   );
-  const close = (event: MouseEvent<HTMLAnchorElement>) =>
-    event.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover();
   const english = (only?: boolean) => (only && !en ? 'en' : undefined);
   return (
     <>
@@ -137,7 +133,7 @@ export default function SiteHeader({
       >
         <div className="wrap cloud-menu-inner">
           {cloudGroups.map((group) => (
-            <div key={group.id} className="cloud-menu-group">
+            <div key={group.id}>
               <p className="cloud-menu-label">{group.label[lang]}</p>
               <ul>
                 {group.links.map((item) => (
@@ -175,7 +171,7 @@ export default function SiteHeader({
       >
         <div className="wrap">
           {before.map(([href, label]) => (
-            <a key={href} href={href} onClick={close}>
+            <a key={href} href={href}>
               {label}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
@@ -187,17 +183,16 @@ export default function SiteHeader({
                 key={tab.id}
                 href={tab.href(lang)}
                 hrefLang={english(tab.id === 'docs')}
-                onClick={close}
               >
                 {tab.label[lang]}
               </a>
             ))}
-            <a href={resourcesPath(lang)} onClick={close}>
+            <a href={resourcesPath(lang)}>
               {t('Guides réglementaires', 'Regulation guides')}
             </a>
           </div>
           {[...after, [section('contact'), 'Contact']].map(([href, label]) => (
-            <a key={href} href={href} onClick={close}>
+            <a key={href} href={href}>
               {label}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>

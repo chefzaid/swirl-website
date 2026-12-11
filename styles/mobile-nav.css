@@ -8,6 +8,8 @@
   position: absolute;
   inset: 104px 0 auto;
   width: auto;
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
   margin: 0;
   padding: 0;
   border: 0;
@@ -49,12 +51,7 @@ body:has(.mobile-nav:popover-open) .menu-toggle .menu-close {
     margin-right: -1px;
   }
 }
-/* The phone menu's Swirl Cloud pages, indented under their label; a long menu
-   scrolls. */
-.mobile-nav {
-  max-height: calc(100dvh - 104px);
-  overflow-y: auto;
-}
+/* The phone menu's Swirl Cloud pages, indented under their label. */
 .mobile-nav-group {
   display: flex;
   flex-direction: column;

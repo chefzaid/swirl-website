@@ -6,7 +6,7 @@ export default defineConfig({
   ssr: { noExternal: ['postgres'] },
   build: {
     ssr: true,
-    target: 'node24',
+    target: 'node26',
     outDir: 'dist/runtime',
     emptyOutDir: true,
     copyPublicDir: false,

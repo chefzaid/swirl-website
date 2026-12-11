@@ -3,8 +3,8 @@
 Swirl's bilingual company website (French at `/`, English at `/en/`), live at
 `https://swirlit.dev`. Pages are built with Astro 7 and React 19 and served by a
 Node 26 application on Swirl's bare-metal Kubernetes cluster. Only the chat
-button hydrates on every page; the homepage also hydrates its project gallery,
-contact form and, on small screens, its header.
+button hydrates on every page; the homepage also hydrates its project gallery
+and contact form.
 
 | Guide                                           | When to read it                                          |
 | ----------------------------------------------- | -------------------------------------------------------- |

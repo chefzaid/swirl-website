@@ -16,7 +16,8 @@ interface Props {
 const { lang, path, title, description, breadcrumbs, structuredData, webPage } = Astro.props;
 const en = lang === 'en';
 const home = homePath(lang);
-const route = allRoutes.find(item => item.path === path)!;
+const route = allRoutes.find(item => item.path === path);
+if (!route) throw new Error(`Missing route metadata for ${path}`);
 // The help center is English only: its French link leads to the French product page.
 const alternates = { fr: route.alternates.fr ?? productPath('fr'), en: route.alternates.en };
 ---

@@ -94,8 +94,8 @@ spec:
                   name: swirl-website-odoo
                   key: ODOO_API_KEY
                   optional: true
-            # Ingress overwrites X-Real-IP; arbitrary forwarded headers from
-            # sockets outside the cluster pod network remain untrusted.
+            # Only X-Forwarded-For from the trusted ingress proxy CIDRs is read;
+            # X-Real-IP and forwarded headers from outside remain untrusted.
             - name: TRUSTED_PROXY_CIDRS
               value: 10.42.0.0/16
           ports:

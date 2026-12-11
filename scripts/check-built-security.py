@@ -29,7 +29,7 @@ class Page(HTMLParser):
             self.inline.append(self.active)
             self.active = None
 
-manifest = json.loads(Path('dist/runtime/page-manifest.json').read_text())
+manifest = json.loads(Path('dist/page-manifest.json').read_text())
 pages = dict(manifest['documents'])
 assert {'/', '/en/', '/confidentialite/', '/en/privacy/'} <= set(pages)
 docs = [path for path in pages if path.startswith('/en/swirl-cloud/docs/')]

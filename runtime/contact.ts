@@ -4,6 +4,7 @@ import { SqliteContactDatabase } from './sqlite.ts';
 import { PostgresContactDatabase } from './postgres.ts';
 import { NotificationDispatcher } from './notifications.ts';
 import { CrmDispatcher } from './crm.ts';
+import { parseHttpOrigin } from './server.ts';
 import { odooConfigured } from '../server/odoo.ts';
 
 // Development and production use the same migrations, storage and notifications.
@@ -32,9 +33,13 @@ export async function createContactRuntime(options: {
     ODOO_DATABASE: variables.ODOO_DATABASE,
     ODOO_API_KEY: variables.ODOO_API_KEY,
   };
-  if (odoo.ODOO_URL && !/^https?:\/\/[^/?#]+\/?$/.test(odoo.ODOO_URL)) {
-    await database.close();
-    throw new Error('ODOO_URL must be an http(s) origin');
+  if (odoo.ODOO_URL) {
+    try {
+      parseHttpOrigin(odoo.ODOO_URL, 'ODOO_URL');
+    } catch (error) {
+      await database.close();
+      throw error;
+    }
   }
   // Without Odoo settings, inquiries stay queued until they are provided.
   const crm = odooConfigured(odoo)

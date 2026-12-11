@@ -5,19 +5,14 @@ work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
 mkdir -p "$work/infra/scripts" "$work/bin"
 cp "$root/infra/scripts/ci-quality.sh" "$work/infra/scripts/"
-cat > "$work/bin/npm" <<'MOCK'
-#!/bin/sh
-exit 0
-MOCK
 cat > "$work/bin/sonar-scanner-npm" <<'MOCK'
 #!/bin/sh
 mkdir -p .scannerwork
 printf 'ceTaskId=test\n' > .scannerwork/report-task.txt
 exit "${MOCK_SCANNER_STATUS:-0}"
 MOCK
-cp "$work/bin/npm" "$work/bin/sleep"
 chmod +x "$work/bin/"*
-export PATH="$work/bin:$PATH" CI_COMMIT_BRANCH=main CI_DEFAULT_BRANCH=main
+export PATH="$work/bin:$PATH"
 export SONAR_TOKEN=fixture-analysis-token SONAR_HOST_URL=http://sonar.example APP_VERSION=1.0.0
 printf '{"version":"1.0.0"}\n' > "$work/package.json"
 bash "$work/infra/scripts/ci-quality.sh" > "$work/success.log" 2>&1

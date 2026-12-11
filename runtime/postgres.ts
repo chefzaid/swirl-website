@@ -139,7 +139,7 @@ export async function initializePostgres(
       if (!(version >= 1 && version < SCHEMA_VERSION))
         throw new Error('Unsupported Swirl Website schema version');
       if (version < 2) await createCrmQueue(sql);
-      await addInquiryTopic(sql);
+      if (version < 3) await addInquiryTopic(sql);
       await sql.unsafe('UPDATE swirl_website_schema SET version = $1', [
         SCHEMA_VERSION,
       ]);

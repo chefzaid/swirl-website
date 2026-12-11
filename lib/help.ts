@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type HelpPage = CollectionEntry<'help'>;
-export interface HelpSection {
+type HelpPage = CollectionEntry<'help'>;
+interface HelpSection {
   id: string;
   title: string;
   description: string;

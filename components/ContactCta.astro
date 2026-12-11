@@ -6,14 +6,14 @@ import { contactPath } from '../data/site';
 interface Props { lang: Lang; action: 'demo' | 'project' | 'contact'; heading: string; text: string; }
 const { lang, action, heading, text } = Astro.props;
 const en = lang === 'en';
-const button = {
-  demo: { href: contactPath(lang), label: en ? 'Request a demo' : 'Demander une démo' },
-  project: { href: contactPath(lang), label: en ? 'Let’s talk about your project' : 'Parlons de votre projet' },
-  contact: { href: contactPath(lang), label: en ? 'Contact Swirl' : 'Contacter Swirl' },
+const label = {
+  demo: en ? 'Request a demo' : 'Demander une démo',
+  project: en ? 'Let’s talk about your project' : 'Parlons de votre projet',
+  contact: en ? 'Contact Swirl' : 'Contacter Swirl',
 }[action];
 ---
 <aside class="case-contact">
   <h2>{heading}</h2>
   <p>{text}</p>
-  <a class="button" href={button.href}>{button.label} <span aria-hidden="true">↗</span></a>
+  <a class="button" href={contactPath(lang)}>{label} <span aria-hidden="true">↗</span></a>
 </aside>

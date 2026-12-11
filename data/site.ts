@@ -200,7 +200,6 @@ export const documentRoutes = pairs.flatMap(({ page, ...alternates }) =>
     page,
   })),
 );
-export type DocumentRoute = (typeof documentRoutes)[number];
 export const absoluteUrl = (path: string) =>
   new URL(path, siteConfig.origin).href;
 // JSON-LD reference to the Organization entity that every page declares.

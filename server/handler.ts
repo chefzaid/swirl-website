@@ -36,7 +36,13 @@ export function createRequestHandler(
   pages: Record<string, string> = {},
   notFound: Partial<Record<Lang, string>> = {},
 ) {
-  // Documents are static: compress each one once per encoding on first use.
+  // Documents are static: precompute exact/alias lookups and compress once on first use.
+  const routeMap = new Map(Object.entries(pages));
+  const aliasMap = new Map<string, string>();
+  for (const route of routeMap.keys()) {
+    aliasMap.set(`${route}index.html`, route);
+    if (route !== '/') aliasMap.set(route.slice(0, -1), route);
+  }
   const encoded = new Map<string, Uint8Array<ArrayBuffer>>();
   function documentResponse(
     request: Request,
@@ -75,11 +81,9 @@ export function createRequestHandler(
         return secureResponse(await handleContact(request, env));
       if (path.startsWith('/api/'))
         return secureResponse(new Response('Not found', { status: 404 }));
-      for (const [route, html] of Object.entries(pages)) {
-        const alias =
-          path === `${route}index.html` ||
-          (route !== '/' && path === route.slice(0, -1));
-        if (path !== route && !alias) continue;
+      const html = routeMap.get(path);
+      const canonical = html === undefined ? aliasMap.get(path) : undefined;
+      if (html !== undefined || canonical !== undefined) {
         if (!['GET', 'HEAD'].includes(request.method)) {
           return secureResponse(
             new Response(null, {
@@ -88,14 +92,14 @@ export function createRequestHandler(
             }),
           );
         }
-        if (alias)
+        if (canonical !== undefined)
           return secureResponse(
             new Response(null, {
               status: 308,
-              headers: { Location: route + url.search },
+              headers: { Location: canonical + url.search },
             }),
           );
-        return documentResponse(request, route, html);
+        return documentResponse(request, path, html!);
       }
       try {
         const response = await env.ASSETS.fetch(request);

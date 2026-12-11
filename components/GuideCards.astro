@@ -19,5 +19,5 @@ const entries = await Promise.all(ids.map(async id => {
   <div class="case-related-grid">{entries.map(article => <a href={articlePath(article.id, lang)}>
     <span class="eyebrow">{longDate(article.updated, lang)}</span>
     <h3>{article.heading}</h3><p>{article.description}</p>
-    <span class="text-link">{en ? 'Read the guide' : 'Lire le guide'} ↗</span></a>)}</div>
+    <span class="text-link">{en ? 'Read the guide' : 'Lire le guide'} <span aria-hidden="true">↗</span></span></a>)}</div>
 </section>}

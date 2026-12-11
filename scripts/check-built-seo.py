@@ -53,7 +53,7 @@ def png_size(path):
 
 # The Swirl Cloud help center is English only, without a French alternate yet.
 DOCS = '/en/swirl-cloud/docs/'
-manifest = json.loads(Path('dist/runtime/page-manifest.json').read_text())
+manifest = json.loads(Path('dist/page-manifest.json').read_text())
 raw = manifest['documents']
 pages = {path: Page(html) for path, html in raw.items()}
 origin = pages['/'].canonical().rstrip('/')

@@ -135,11 +135,15 @@ export class SqliteContactDatabase implements ContactDatabase {
   }
 
   healthy(): boolean {
-    return (
-      this.sqlite
-        .prepare('SELECT 1 AS ready FROM _swirl_website_migrations LIMIT 1')
-        .get()?.ready === 1
-    );
+    try {
+      return (
+        this.sqlite
+          .prepare('SELECT 1 AS ready FROM _swirl_website_migrations LIMIT 1')
+          .get()?.ready === 1
+      );
+    } catch {
+      return false;
+    }
   }
 
   close() {

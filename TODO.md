@@ -5,18 +5,13 @@ Open website work, added 2026-09-27. Worked through with the coding loop in
 
 ## Bugs to fix
 
-- [ ] **Swirl Cloud sentences that the platform's code does not support** (found 2026-12-07 by checking every product claim against the swirl-cloud repository; each sentence below was found at the line given; details in swirl-cloud's TODO, Bugs to fix and §62). Reword each to what is built, mark it as planned, or wait for the platform fix:
+- [ ] **Swirl Cloud sentences that the platform's code does not support** (found 2026-12-07 by checking every product claim against the swirl-cloud repository; each sentence below was found at the line given; details in swirl-cloud's TODO, Bugs to fix and §62; `data/portfolio.ts` "ready within hours" and the four updated `swirl-cloud` control objectives in `data/compliance-controls.ts` were synced on 2026-12-11). Reword each remaining sentence to what is built, mark it as planned, or wait for the platform fix:
   - `data/product.ts:213` and `:243`, `data/comparison.ts`: "Swirl installs and runs your platform on servers hosted in the EU" and "operated by Swirl" in the present tense. No managed service exists yet (swirl-cloud §39, Part V).
-  - `data/portfolio.ts:26-27`: "ready within hours" / "opérationnel en quelques heures". Installation time has never been measured (swirl-cloud §32 says to give none until it is).
   - `data/expertise.ts:344`: "on GPUs when your models need them". The platform has no GPU support.
   - `data/comparison.ts:62`: "plus the support you choose". No support offer or price is defined.
   - `data/sovereignty.ts:24`: "Every outside service is listed." The GitHub Actions exposure check, the mail relay provider and Vaultwarden's icon fetches are missing from the list.
-  - `data/compliance-controls.ts:54`: "Administrator access to the platform requires a second factor." It is optional.
   - `data/compliance-controls.ts:122`: "detected problems reach an operator." Every alert goes to a paused receiver.
-  - `data/compliance-controls.ts:138`: "on every host". Internet-facing servers only.
-  - `data/compliance-controls.ts:276`: "restart within a week". An alert, nothing restarts.
   - `data/compliance-controls.ts:332`: "outside the failure domain". Off-site copies are optional and at the same provider here.
-  - `data/compliance-controls.ts:381`: "applied from reviewed Git revisions". No review is enforced.
   - `data/how-it-works.ts:266`: "7 to 47 seconds", and the count of probed addresses: no source found in either repository.
   - The customer logos of the consulting work follow the Swirl Cloud teaser on the home page and can read as product customers.
 
@@ -51,7 +46,7 @@ Parts of tasks that cannot advance without the owner's decision or information. 
 - [x] Accessibility scan (axe, WCAG 2.2 AA) of every page template in both themes, at desktop and phone width; contrast and link-name issues fixed. *(2026-10-23)*
 - [x] Dependencies updated: Node types 24, React 19.3, Tailwind 4.3, oxlint 1.89, Astro React integration 7.1, TypeScript 6.0, satori 0.63 (with an `fflate` override; `npm audit` is clean). *(2026-10-23)*
 - [ ] TypeScript 7. **Blocked:** `@astrojs/check` needs TypeScript's JavaScript API, which 7.0 no longer ships.
-- [ ] Clear the `picomatch` `GHSA-fc5q-39xc-vjpf` exception in `scripts/audit.mjs` (expires `2026-12-31`) once a fixed release is available or re-assess before expiry.
+- [x] Clear the `picomatch` `GHSA-fc5q-39xc-vjpf` exception in `scripts/audit.mjs` (expires `2026-12-31`) once a fixed release is available or re-assess before expiry. *(2026-12-11: advisory cleared, exception removed)*
 - [x] Cleanup: styles split by area in `styles/`, shared layout blocks and helpers, dead exports and compatibility code removed, code formatting checked in CI, docs simplified. *(2026-10-31)*
 - [ ] Contact data retention: delete stored inquiries, their CRM queue rows and expired rate-limit records after a fixed period once the lead is in Odoo, and state the period on the privacy page (FR and EN). *(waiting: see Needs Input › Contact data retention)*
 

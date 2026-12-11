@@ -1,4 +1,10 @@
-import { readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import {
+  readFileSync,
+  readdirSync,
+  existsSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { resolve } from 'node:path';
 import { allRoutes } from '../data/routes.ts';
 
@@ -44,18 +50,16 @@ export function pageBundle() {
       notFound = read(notFoundSources);
       return `export default ${JSON.stringify(pages)};\nexport const notFound = ${JSON.stringify(notFound)};`;
     },
-    generateBundle() {
-      if (!pages || !notFound) throw new Error('Missing bundled pages');
-      // Private build evidence used by the CSP and SEO regression checkers.
-      this.emitFile({
-        type: 'asset',
-        fileName: 'page-manifest.json',
-        source: JSON.stringify({ documents: pages, notFound }),
-      });
-    },
     writeBundle() {
+      if (!pages || !notFound) throw new Error('Missing bundled pages');
       if (!existsSync(resolve('dist/runtime/main.js')))
         throw new Error('Node runtime build missing');
+      // Private build evidence outside dist/runtime so production images never
+      // ship a second copy of every HTML page.
+      writeFileSync(
+        resolve('dist/page-manifest.json'),
+        JSON.stringify({ documents: pages, notFound }),
+      );
       // Remove only after the Node runtime was successfully written.
       for (const file of [
         ...Object.values(sources),

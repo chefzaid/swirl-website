@@ -1,6 +1,6 @@
 @import '../node_modules/tailwindcss/index.css';
 /* Site styles by area, in cascade order: later files override earlier ones,
-   so keep the order when adding rules. Pages add swirl-cloud.css and articles.css. */
+   so keep the order when adding rules. Pages add swirl-cloud.css, articles.css and docs.css. */
 @import './base.css';
 @import './header.css';
 @import './hero.css';

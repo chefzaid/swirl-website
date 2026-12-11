@@ -91,5 +91,6 @@ const structuredData = [
       <h2 id="others-heading">{en ? 'Related expertise' : 'Expertise associée'}</h2>
       <div class="case-related-grid"><a href={servicePath(cloud.id, lang)}><span class="eyebrow">{cloud.title[lang]}</span><p>{servicePages[cloud.id].description[lang]}</p></a></div>
     </section>
+    <CloudNav lang={lang} current="product" variant="next" />
   </article>
 </Subpage>

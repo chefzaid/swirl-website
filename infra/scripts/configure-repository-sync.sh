@@ -105,7 +105,6 @@ case "$variable_status" in
   *) fail "Cannot inspect GitHub Actions project-ID variable (HTTP $variable_status)" ;;
 esac
 
-github_api GET "repos/$GITHUB_OWNER/$GITHUB_REPOSITORY" > "$work_dir/github-repository.json"
 github_api GET "repos/$GITHUB_OWNER/$GITHUB_REPOSITORY/actions/secrets?per_page=100"   > "$work_dir/github-secrets.json"
 github_api GET "repos/$GITHUB_OWNER/$GITHUB_REPOSITORY/actions/secrets/public-key"   > "$work_dir/github-public-key.json"
 
@@ -267,7 +266,8 @@ else
   gitlab_api PUT "projects/$project_id/hooks/$hook_id" "${webhook_args[@]}" >/dev/null
 fi
 
-gitlab_api PUT "projects/$project_id/hooks/$hook_id/custom_headers/Authorization"   --form-string "value=Bearer $GITHUB_ADMIN_TOKEN" >/dev/null
+jq -n --arg value "Bearer $GITHUB_ADMIN_TOKEN" '{value:$value}' > "$work_dir/hook-auth.json"
+gitlab_api PUT "projects/$project_id/hooks/$hook_id/custom_headers/Authorization" --header 'Content-Type: application/json' --data-binary "@$work_dir/hook-auth.json" >/dev/null
 gitlab_api PUT "projects/$project_id/hooks/$hook_id/custom_headers/Accept"   --form-string 'value=application/vnd.github+json' >/dev/null
 gitlab_api PUT "projects/$project_id/hooks/$hook_id/custom_headers/X-GitHub-Api-Version"   --form-string 'value=2022-11-28' >/dev/null
 

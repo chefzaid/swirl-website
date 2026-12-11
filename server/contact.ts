@@ -58,13 +58,17 @@ export function validateContact(value: unknown): ContactData | null {
     )
   )
     return null;
-  const data = {
-    ...v,
-    subject: (v.subject as string).trim(),
+  const data: ContactData = {
+    id: v.id as string,
     name: (v.name as string).trim(),
     email: (v.email as string).trim().toLowerCase(),
+    subject: (v.subject as string).trim(),
     message: (v.message as string).trim(),
-  } as unknown as ContactData;
+    lang: v.lang as ContactData['lang'],
+    consent: v.consent as true,
+    startedAt: v.startedAt as number,
+    website: v.website as string,
+  };
   if (
     !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
       data.id,
@@ -72,7 +76,7 @@ export function validateContact(value: unknown): ContactData | null {
     data.name.length < 2 ||
     data.name.length > 100 ||
     // oxlint-disable-next-line no-control-regex -- Reject control bytes in single-line input.
-    /[\x00-\x1f]/.test(data.name) ||
+    /[\x00-\x1f\x7f]/.test(data.name) ||
     data.email.length > 254 ||
     // oxlint-disable-next-line no-control-regex -- Reject address control bytes before storage or mail delivery.
     /[\x00-\x20\x7f<>]/.test(data.email) ||
@@ -86,7 +90,6 @@ export function validateContact(value: unknown): ContactData | null {
     !['fr', 'en'].includes(data.lang) ||
     data.consent !== true ||
     !Number.isFinite(data.startedAt) ||
-    typeof data.startedAt !== 'number' ||
     data.website.length > 200
   )
     return null;
@@ -206,6 +209,7 @@ export async function notifyExchange(
       `https://login.microsoftonline.com/${encodeURIComponent(env.MS_TENANT_ID)}/oauth2/v2.0/token`,
       {
         method: 'POST',
+        redirect: 'error',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({
           client_id: env.MS_CLIENT_ID,
@@ -223,6 +227,7 @@ export async function notifyExchange(
       `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(env.CONTACT_SENDER)}/sendMail`,
       {
         method: 'POST',
+        redirect: 'error',
         headers: {
           Authorization: `Bearer ${token.access_token}`,
           'Content-Type': 'application/json',

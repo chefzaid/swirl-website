@@ -30,7 +30,7 @@ export const product = {
     fr: 'Swirl Cloud installe sur des serveurs dédiés, loués ou à vous, ce qu’une entreprise assemble sinon chez un hyperscaler et plusieurs éditeurs SaaS : déploiement des applications, authentification SSO, bases de données, supervision, sécurité et un ERP. Les preuves de conformité sont produites par la plateforme en fonctionnement, et l’infrastructure coûte le prix mensuel fixe de vos serveurs, sans facturation à l’usage.',
     en: 'Swirl Cloud installs what a company otherwise assembles from a hyperscaler and several SaaS vendors on rented or owned bare-metal servers: application delivery, single sign-on, databases, monitoring, security and an ERP. Compliance evidence comes from the running platform, and the infrastructure costs the fixed monthly price of your servers, not usage billing.',
   },
-  // Homepage presentation, before the client logos.
+  // Homepage presentation, before the expertise section.
   teaser: {
     fr: 'Déploiement des applications, authentification SSO, données, supervision, sécurité, ERP et preuves de conformité, installés ensemble sur vos serveurs, à coût fixe.',
     en: 'Application delivery, single sign-on, data, monitoring, security, ERP and compliance evidence, installed together on your servers at a fixed cost.',

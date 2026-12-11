@@ -23,8 +23,8 @@ export const services = [
     id: 'cloud-ai',
     title: { fr: 'Cloud & IA', en: 'Cloud & AI' },
     text: {
-      fr: 'Votre cloud privé d’entreprise souverain, hébergé dans l’UE, opérationnel en quelques heures. Vos applications déployées automatiquement depuis Git. Nous intégrons également vos solutions d’IA et automatisons leur mise en production.',
-      en: 'Your sovereign private enterprise cloud, hosted in the EU, ready within hours. Your applications deployed automatically from Git. We also integrate your AI solutions and automate delivery.',
+      fr: 'Votre cloud privé d’entreprise souverain, hébergé dans l’UE. Vos applications déployées automatiquement depuis Git. Nous intégrons également vos solutions d’IA et automatisons leur mise en production.',
+      en: 'Your sovereign private enterprise cloud, hosted in the EU. Your applications deployed automatically from Git. We also integrate your AI solutions and automate delivery.',
     },
     tags: ['Dedicated Servers', 'DevOps · CI/CD', 'Machine Learning · GPU'],
   },

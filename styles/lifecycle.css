@@ -22,7 +22,7 @@
 .lifecycle-heading > span svg {
   color: var(--primary);
 }
-.lifecycle-heading strong {
+.lifecycle-heading h2 {
   display: block;
   font-family: 'Manrope Variable', sans-serif;
   font-size: 22px;
@@ -89,6 +89,7 @@
   background: light-dark(#d5d1de, #2f2b35);
 }
 .lifecycle-modules {
+  list-style: none;
   border: 0;
   padding: 0;
   margin: 0;
@@ -150,11 +151,8 @@
   .lifecycle-stage-content {
     padding: 13px;
   }
-  .lifecycle-heading strong {
+  .lifecycle-heading h2 {
     font-size: 20px;
-  }
-  .header nav {
-    gap: 21px;
   }
 }
 @media (max-width: 760px) {
@@ -165,7 +163,7 @@
   .lifecycle-figure {
     padding: 26px 20px;
   }
-  .lifecycle-heading strong {
+  .lifecycle-heading h2 {
     font-size: 22px;
   }
   .lifecycle-stage-title h3 {

@@ -82,11 +82,11 @@ export default function Portfolio({
             <div className="hero-actions">
               <a className="button" href="#contact">
                 {t('Parlons de votre projet', 'Let’s talk about your project')}
-                <ArrowUpRight size={18} />
+                <ArrowUpRight size={18} aria-hidden="true" />
               </a>
               <a className="text-link" href="#projects">
                 {t('Découvrir nos réalisations', 'Explore our work')}
-                <ArrowDown size={16} />
+                <ArrowDown size={16} aria-hidden="true" />
               </a>
             </div>
             <div className="hero-facts">
@@ -103,7 +103,7 @@ export default function Portfolio({
                 </small>
               </div>
               <div>
-                <strong>3</strong>
+                <strong>{services.length}</strong>
                 <small>{t('domaines d’expertise', 'areas of expertise')}</small>
               </div>
             </div>
@@ -170,7 +170,7 @@ export default function Portfolio({
               return (
                 <article className="service-card" key={s.id}>
                   <div className="service-top">
-                    <Icon size={28} strokeWidth={1.3} />
+                    <Icon size={28} strokeWidth={1.3} aria-hidden="true" />
                     <span>0{i + 1}</span>
                   </div>
                   <h3>
@@ -181,13 +181,7 @@ export default function Portfolio({
                   <p>{s.text[lang]}</p>
                   <div className="tags">
                     {s.tags.map((tag) => (
-                      <span key={tag}>
-                        {en
-                          ? tag
-                              .replace('intégration', 'integration')
-                              .replace('Supervision', 'Monitoring')
-                          : tag.replace('Observability', 'Observabilité')}
-                      </span>
+                      <span key={tag}>{tag}</span>
                     ))}
                   </div>
                 </article>
@@ -226,7 +220,7 @@ export default function Portfolio({
                 </span>
                 <span>
                   {t(
-                    "La perfection s'accomplit dans la simplicité.",
+                    'La perfection s’accomplit dans la simplicité.',
                     'Perfection is achieved in simplicity.',
                   )}
                 </span>
@@ -270,22 +264,22 @@ export default function Portfolio({
                 ),
               ].map((v) => (
                 <li key={v}>
-                  <Check size={16} />
+                  <Check size={16} aria-hidden="true" />
                   {v}
                 </li>
               ))}
             </ul>
             <div className="locations">
               <span className="location">
-                <MapPin size={15} />
+                <MapPin size={15} aria-hidden="true" />
                 Paris, France
               </span>
               <span className="location">
-                <MapPin size={15} />
+                <MapPin size={15} aria-hidden="true" />
                 New York, USA
               </span>
               <span className="location">
-                <MapPin size={15} />
+                <MapPin size={15} aria-hidden="true" />
                 {t('Casablanca, Maroc', 'Casablanca, Morocco')}
               </span>
             </div>
@@ -294,7 +288,7 @@ export default function Portfolio({
                 'Construisons la suite ensemble',
                 'Let’s build what comes next',
               )}
-              <ArrowUpRight size={17} />
+              <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
         </section>
@@ -328,7 +322,7 @@ export default function Portfolio({
               </p>
               <a className="contact-email" href="mailto:contact@swirlit.dev">
                 contact@swirlit.dev
-                <ArrowUpRight size={22} />
+                <ArrowUpRight size={22} aria-hidden="true" />
               </a>
               <div className="contact-footnote">
                 <img src="/assets/mark.svg" alt="" width="52" height="52" />

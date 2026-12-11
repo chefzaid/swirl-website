@@ -34,14 +34,25 @@ export function devContact() {
             await server.ssrLoadModule('/runtime/server.ts');
           const { handleContact } =
             await server.ssrLoadModule('/server/contact.ts');
-          const scheme = server.config.server.https ? 'https' : 'http';
-          const request = incomingRequest(
-            req,
-            req.url,
-            new URL(`${scheme}://${req.headers.host}`),
-            () => false,
+          const { secureResponse } = await server.ssrLoadModule(
+            '/server/security.ts',
           );
-          const response = await handleContact(request, contact.env);
+          const scheme = server.config.server.https ? 'https' : 'http';
+          let origin;
+          try {
+            if (!req.headers.host) throw new Error('missing host');
+            origin = new URL(`${scheme}://${req.headers.host}`);
+          } catch {
+            res.shouldKeepAlive = false;
+            res.statusCode = 400;
+            res.setHeader('X-Content-Type-Options', 'nosniff');
+            res.end();
+            return;
+          }
+          const request = incomingRequest(req, req.url, origin, () => false);
+          const response = secureResponse(
+            await handleContact(request, contact.env),
+          );
           if (
             !req.complete ||
             (!['GET', 'HEAD'].includes(request.method) && !request.bodyUsed)
@@ -60,6 +71,7 @@ export function devContact() {
           res.statusCode = 503;
           res.setHeader('Content-Type', 'application/json');
           res.setHeader('Cache-Control', 'no-store');
+          res.setHeader('X-Content-Type-Options', 'nosniff');
           res.end(JSON.stringify({ error: 'unavailable' }));
         }
       });

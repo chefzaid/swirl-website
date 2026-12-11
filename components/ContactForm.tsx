@@ -98,7 +98,7 @@ export default function ContactForm({
     <div className="contact-form-shell">
       {state === 'success' ? (
         <output className="form-success">
-          <CheckCircle2 size={36} />
+          <CheckCircle2 size={36} aria-hidden="true" />
           <h3>
             {t('Merci pour votre message.', 'Thank you for reaching out.')}
           </h3>
@@ -118,7 +118,7 @@ export default function ContactForm({
                 )}
           </p>
           <a className="text-link" href="mailto:contact@swirlit.dev">
-            contact@swirlit.dev <ArrowUpRight size={16} />
+            contact@swirlit.dev <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <Button
             variant="outline"
@@ -248,18 +248,18 @@ export default function ContactForm({
           >
             {state === 'sending' ? (
               <>
-                <Loader2 size={17} className="spin" />
+                <Loader2 size={17} className="spin" aria-hidden="true" />
                 {t('Envoi en cours…', 'Sending…')}
               </>
             ) : (
               <>
                 {t('Envoyer le message', 'Send message')}
-                <ArrowUpRight size={18} />
+                <ArrowUpRight size={18} aria-hidden="true" />
               </>
             )}
           </Button>
           <p className="form-note">
-            <ShieldCheck size={13} />
+            <ShieldCheck size={13} aria-hidden="true" />
             {t(
               'Vos informations restent privées. Aucun démarchage.',
               'Your details stay private. No marketing emails.',

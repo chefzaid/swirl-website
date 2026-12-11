@@ -7,16 +7,7 @@ import { execFile } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 
-const exceptions = [
-  {
-    id: 'GHSA-fc5q-39xc-vjpf',
-    package: 'picomatch',
-    reason:
-      'ReDoS from crafted glob patterns, with no fixed release yet. picomatch ' +
-      'only matches build and server configuration globs, never visitor input.',
-    expires: '2026-12-31',
-  },
-];
+const exceptions = [];
 
 const blocking = new Set(['high', 'critical']);
 const run = promisify(execFile);
@@ -47,6 +38,7 @@ async function fixFor(advisory, vulnerability) {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ [advisory.name]: [latest] }),
+      signal: AbortSignal.timeout(15_000),
     },
   );
   if (!response.ok)

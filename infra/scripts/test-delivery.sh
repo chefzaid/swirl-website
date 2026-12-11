@@ -1,7 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-for script in "$repository_root"/infra/scripts/*.sh; do bash -n "$script"; done
+for script in "$repository_root"/infra/scripts/*.sh; do
+  if head -n 1 "$script" | grep -q 'sh$'; then
+    if head -n 1 "$script" | grep -q 'bash'; then
+      bash -n "$script"
+    else
+      sh -n "$script"
+    fi
+  else
+    bash -n "$script"
+  fi
+done
 
 python3 - "$repository_root" <<'PY'
 import json
