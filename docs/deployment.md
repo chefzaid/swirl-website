@@ -137,7 +137,7 @@ on GitLab directly, while other branches are never force-pushed or deleted
 
 It uses the GitHub Actions secrets `GITLAB_SYNC_USERNAME`, `GITLAB_SYNC_TOKEN`
 and `REPOSITORY_SYNC_ADMIN_TOKEN`, and the variables `GITLAB_API_URL`,
-`GITLAB_HOST` and `GITLAB_REPOSITORY` (plus `REPOSITORY_SYNC_EMAIL` when set). The
+`GITLAB_HOST`, `GITLAB_REPOSITORY`, and `GITLAB_PROJECT_ID` (plus `REPOSITORY_SYNC_EMAIL` when set). The
 sync runs as the GitLab user `swirl-website-sync`, Maintainer of this project and
 Guest of the `swirl` group, so pipelines of synced pushes pull base images through
 the group's Dependency Proxy (it refuses project bots); its mail is off. Its token
@@ -267,8 +267,7 @@ Outages are retried with backoff up to hourly; a rejected key or request (401,
 UPDATE contact_crm_queue SET status = 'queued', run_at = 0 WHERE status = 'manual';
 ```
 
-The **Chat with us** button (`components/SiteChat.astro`) shows Chloé
-online. Nothing is requested or stored until it is selected (hovering only
+The **Chat with us** button (`components/SiteChat.astro` / `components/ChatLauncher.tsx`) shows an online indicator and opens a loading chat shell featuring Chloé once selected. Nothing is requested or stored until it is selected (hovering only
 opens a connection). It then shows at once a window drawn like Odoo's while it
 frames `https://odoo.swirlit.dev/platform_crm_intake/chat/1?lang=<fr|en>&open=1`;
 Odoo's widget (about 700 KB) replaces it once the chat is open, and after 20

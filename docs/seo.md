@@ -86,8 +86,9 @@ Manrope font); the same module builds `/logo.png`, `/apple-touch-icon.png` and
 `overrides` in `package.json` swaps in 0.8.3, which renders identical cards.
 Remove the override once satori depends on a fixed `fflate`.
 
-`/llms.txt` summarizes the company, services, Swirl Cloud, guides and case
-studies for AI answer engines, from the same data.
+`/llms.txt` summarizes the company, services, Swirl Cloud, Swirl Cloud
+documentation, guides and case studies for AI answer engines, from the same
+data.
 
 ## Checks
 

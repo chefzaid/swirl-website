@@ -66,7 +66,7 @@ blocks requests to Odoo. Install its browser once with
 
 | Area                         | Files                                                              |
 | ---------------------------- | ------------------------------------------------------------------ |
-| Text, routes and site data   | `data/` (French and US English side by side; routes in `site.ts`)  |
+| Text, routes and site data   | `data/` (French and US English side by side; routes in `site.ts`, `help.ts`, and `routes.ts`)  |
 | Resource guides              | `src/content/articles/<lang>/<id>.md`                              |
 | Pages and components         | `src/layouts/`, `components/` (Astro and React)                    |
 | Styles                       | `styles/` (`globals.css` imports the site-wide files)              |

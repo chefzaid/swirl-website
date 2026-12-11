@@ -76,8 +76,9 @@ use a temporary local connection URL with the same database and role. Keep
 URLs and snapshots out of Git, command history and logs. For a fresh empty
 installation, the schema hook is sufficient; no snapshot import is needed.
 
-The import runs in one transaction, preserving contact IDs, content,
-timestamps, notification statuses and quota counters. Repeating the same
+The import runs in one transaction, preserving contact IDs, topics, companies,
+content, timestamps, notification statuses, quota counters, and Odoo CRM queue
+state (`contact_crm_queue`). Repeating the same
 snapshot is a no-op. A conflicting existing record or counter aborts the
 whole import; it never overwrites newer data. Historical `failed`, pending
 and `unconfigured` notifications retain their status and are **not** enqueued
@@ -101,7 +102,9 @@ inquiry with its notification job in the same transaction. Request IDs remain
 idempotent across pods. A request tries immediate delivery after commit; each
 pod also drains queued jobs. Row locks claim work, a two-minute lease bounds
 ownership, and a unique claim token fences completion after recovery. A failed
-email attempt never removes the saved inquiry. Liveness uses `/livez`;
+email attempt never removes the saved inquiry. Odoo CRM lead delivery
+(`runtime/crm.ts`) runs across replicas the same way using 60-second
+`locked_until` leases on `contact_crm_queue`. Liveness uses `/livez`;
 readiness `/healthz` checks the database schema.
 
 Resend retries use the existing `contact/<id>` key and the stored sender and
