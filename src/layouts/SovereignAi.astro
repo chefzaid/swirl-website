@@ -1,0 +1,53 @@
+---
+import CloudPage from './CloudPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import SovereignAiCalculator from '../../components/SovereignAiCalculator';
+import type { Lang } from '../../data/portfolio';
+import { sovereignAi as page } from '../../data/sovereign-ai';
+import { absoluteUrl, productPagePath } from '../../data/site';
+import { faqJsonLd, stepNumber } from '../../lib/utils';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const canonical = absoluteUrl(productPagePath('sovereign-ai', lang));
+---
+<CloudPage
+  lang={lang} tab="sovereign-ai" breadcrumbName={en ? 'Sovereign AI' : 'IA souveraine'}
+  title={page.title[lang]} description={page.description[lang]}
+  heading={page.heading[lang]} accent={page.accent[lang]} lead={page.lead[lang]}
+  jumpHref="#calculator" jumpLabel={en ? 'Estimate token API savings' : 'Estimer l’économie vs API au jeton'}
+  tags={page.tags} tagsLabel={en ? 'AI stack' : 'Socle IA'}
+  structuredData={[faqJsonLd(canonical, lang, page.faq)]}
+  ctaHeading={en ? 'Run open-weight AI on your own servers' : 'Faites tourner votre IA open source chez vous'}
+  ctaText={en
+    ? 'We demonstrate our live in-cluster Ollama gateway and Qdrant RAG workbench, then size the right EU bare-metal setup for your team.'
+    : 'Nous vous montrons notre passerelle Ollama et notre espace RAG Qdrant en fonctionnement, puis nous dimensionnons le serveur bare metal européen adapté à votre équipe.'}>
+  <section class="service-section" aria-labelledby="benefits-heading">
+    <h2 id="benefits-heading">{en ? 'Freedom from per-token API bills' : 'Libéré de la facturation au jeton'}</h2>
+    <p class="product-intro">{page.benefitsIntro[lang]}</p>
+    <div class="service-capabilities">
+      {page.benefits.map(card => <section class="service-card"><h3>{card.title[lang]}</h3><p>{card.text[lang]}</p></section>)}
+    </div>
+  </section>
+  <section class="service-section" id="calculator" aria-labelledby="calculator-heading">
+    <h2 id="calculator-heading">{en ? 'Token API burn vs. fixed-cost sovereign AI' : 'Facture API au jeton face à l’IA souveraine à coût fixe'}</h2>
+    <p class="product-intro">{en
+      ? 'Pick your team size and monthly AI workload to compare recurring commercial per-token API bills against a fixed-cost EU bare-metal server.'
+      : 'Choisissez la taille de votre équipe et votre intensité d’usage pour comparer une API commerciale au jeton à un serveur bare metal européen à coût fixe.'}</p>
+    <SovereignAiCalculator lang={lang} client:visible={{ rootMargin: '300px' }} />
+  </section>
+  <section class="service-section" id="available" aria-labelledby="available-heading">
+    <h2 id="available-heading">{en ? 'Available today in Swirl Cloud' : 'Disponible aujourd’hui dans Swirl Cloud'}</h2>
+    <p class="product-intro">{page.availableIntro[lang]}</p>
+    <ol class="product-layers">
+      {page.available.map((item, index) => <li class="service-card"><span aria-hidden="true">{stepNumber(index)}</span><h3>{item.title[lang]}</h3><p>{item.text[lang]}</p></li>)}
+    </ol>
+  </section>
+  <section class="service-section" aria-labelledby="roadmap-heading">
+    <h2 id="roadmap-heading">{en ? 'On the AI roadmap' : 'Feuille de route IA'}</h2>
+    <p class="product-intro">{page.roadmapIntro[lang]}</p>
+    <ul class="product-roadmap">{page.roadmap.map(item => <li>{item[lang]}</li>)}</ul>
+  </section>
+  <FaqSection lang={lang} items={page.faq} />
+</CloudPage>

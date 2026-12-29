@@ -12,7 +12,7 @@ in `data/site.ts`; page text is in `data/` and the guides in
 | Home                        | `/`                                   | `/en/`                                   |
 | Services (3)                | `/developpement-applications-sur-mesure/`, `/logiciel-embarque-iot/`, `/cloud-prive-souverain-ia/` | `/en/custom-software-development/`, `/en/embedded-software-iot/`, `/en/sovereign-private-cloud-ai/` |
 | Swirl Cloud                 | `/swirl-cloud/`                       | `/en/swirl-cloud/`                       |
-| Swirl Cloud detail pages    | `/swirl-cloud/fonctionnement/`, `securite-conformite/`, `souverainete/`, `comparatif/` | `/en/swirl-cloud/how-it-works/`, `security-compliance/`, `sovereignty/`, `comparison/` |
+| Swirl Cloud detail pages    | `/swirl-cloud/fonctionnement/`, `ia-souveraine/`, `securite-conformite/`, `souverainete/`, `comparatif/` | `/en/swirl-cloud/how-it-works/`, `sovereign-ai/`, `security-compliance/`, `sovereignty/`, `comparison/` |
 | Resources and guides        | `/ressources/`, `/ressources/<slug>/` | `/en/resources/`, `/en/resources/<slug>/` |
 | Case studies (10)           | `/projets/`, `/projets/<slug>/`       | `/en/projects/`, `/en/projects/<slug>/`  |
 | Privacy                     | `/confidentialite/`                   | `/en/privacy/`                           |

@@ -83,6 +83,7 @@ export const productPath = (lang: Lang) =>
   lang === 'fr' ? '/swirl-cloud/' : '/en/swirl-cloud/';
 const productPageSlugs = {
   'how-it-works': { fr: 'fonctionnement', en: 'how-it-works' },
+  'sovereign-ai': { fr: 'ia-souveraine', en: 'sovereign-ai' },
   security: { fr: 'securite-conformite', en: 'security-compliance' },
   sovereignty: { fr: 'souverainete', en: 'sovereignty' },
   comparison: { fr: 'comparatif', en: 'comparison' },
@@ -142,6 +143,11 @@ export const relatedArticles: Record<
     'leaving-a-hyperscaler',
   ],
   'how-it-works': ['leaving-a-hyperscaler'],
+  'sovereign-ai': [
+    'sovereign-open-source-ai',
+    'cloud-act',
+    'leaving-a-hyperscaler',
+  ],
   security: ['nis2-checklist', 'dora-ict-suppliers', 'cyber-resilience-act'],
   sovereignty: [
     'sovereign-open-source-ai',

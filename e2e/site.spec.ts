@@ -102,3 +102,22 @@ test('the Swirl Cloud menu groups the product pages and regulation guides', asyn
   await expect(page).toHaveURL(/\/en\/swirl-cloud\/sovereignty\/$/);
   await context.close();
 });
+
+test('the sovereign AI ROI calculator updates token volume and savings', async ({
+  page,
+}) => {
+  await page.goto('/en/swirl-cloud/sovereign-ai/');
+  const calculator = page.locator('.ai-roi');
+  await calculator.scrollIntoViewIfNeeded();
+  await expect(page.locator('astro-island:not([ssr]) .ai-roi')).toBeVisible();
+  const results = calculator.locator('.ai-roi-results');
+  await expect(results).toContainText('200M');
+  await expect(results).toContainText('€900');
+  await calculator
+    .getByRole('button', { name: /Autonomous agents & CI/ })
+    .click();
+  await expect(results).toContainText('625M');
+  await expect(results).toContainText('€2,813');
+  await calculator.getByRole('button', { name: /EU GPU node/ }).click();
+  await expect(results).toContainText('€450');
+});

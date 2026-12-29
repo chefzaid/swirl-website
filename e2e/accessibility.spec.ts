@@ -10,6 +10,8 @@ const pages = [
   '/en/custom-software-development/',
   '/swirl-cloud/',
   '/en/swirl-cloud/how-it-works/',
+  '/swirl-cloud/ia-souveraine/',
+  '/en/swirl-cloud/sovereign-ai/',
   '/swirl-cloud/securite-conformite/',
   '/en/swirl-cloud/sovereignty/',
   '/swirl-cloud/comparatif/',

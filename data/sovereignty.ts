@@ -51,6 +51,16 @@ export const sovereignty = {
       },
     },
     {
+      title: {
+        fr: 'Vos modèles et prompts IA',
+        en: 'Your AI models and prompts',
+      },
+      text: {
+        fr: 'Le moteur Ollama et la base vectorielle Qdrant s’exécutent dans votre cluster bare metal : prompts, code, contrats et embeddings ne quittent jamais vos serveurs.',
+        en: 'The Ollama runtime and Qdrant vector store run inside your bare-metal cluster: prompts, source code, contracts and embeddings never leave your servers.',
+      },
+    },
+    {
       title: { fr: 'Aucune télémétrie d’usage', en: 'No usage telemetry' },
       text: {
         fr: 'Les rapports d’usage et les vérifications de version de GitLab, Grafana, Kibana, SonarQube, Portainer, Longhorn, Traefik et Odoo sont désactivés.',

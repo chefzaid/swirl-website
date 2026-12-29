@@ -99,7 +99,8 @@ for path, page in pages.items():
         assert len(crumbs) == 1 and crumbs[0]['itemListElement'][-1]['item'] == page.canonical(), path
         assert webpages[0]['breadcrumb']['@id'] == crumbs[0]['@id']
         islands = re.findall(r'<astro-island[^>]*component-url="([^"]+)"', raw[path])
-        assert all('ChatLauncher' in url for url in islands), ('Subpages hydrate only the chat launcher', path, islands)
+        allowed = ('ChatLauncher', 'SovereignAiCalculator') if path in ('/swirl-cloud/ia-souveraine/', '/en/swirl-cloud/sovereign-ai/') else ('ChatLauncher',)
+        assert all(any(name in url for name in allowed) for url in islands), ('Unexpected hydrated island on subpage', path, islands)
     project = re.match(r'/(?:en/projects|projets)/[^/]+/$', path)
     if project:
         assert len(page.entities('CreativeWork')) == 1

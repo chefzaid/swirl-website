@@ -4,6 +4,7 @@ import { projects, sectors, services } from '../../../data/portfolio';
 import { servicePages } from '../../../data/expertise';
 import { product } from '../../../data/product';
 import { howItWorks } from '../../../data/how-it-works';
+import { sovereignAi } from '../../../data/sovereign-ai';
 import { security } from '../../../data/security';
 import { sovereignty } from '../../../data/sovereignty';
 import { comparison } from '../../../data/comparison';
@@ -64,6 +65,7 @@ function card({ page, lang }: DocumentRoute, heading = ''): SocialCard {
     case 'product-page': {
       const detail = {
         'how-it-works': howItWorks,
+        'sovereign-ai': sovereignAi,
         security,
         sovereignty,
         comparison,

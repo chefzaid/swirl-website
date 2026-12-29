@@ -173,10 +173,21 @@ export const product = {
     {
       title: { fr: 'Applications métier', en: 'Business applications' },
       text: {
-        fr: 'Un ERP avec authentification SSO, dont le CRM et le chat en direct qui reçoivent les demandes de ce site, et un gestionnaire de mots de passe pour vos équipes.',
-        en: 'An ERP with single sign-on, including the CRM and live chat that handle this website’s inquiries, and a password manager for your staff.',
+        fr: 'Un ERP avec authentification SSO, dont le CRM et le chat en direct qui reçoivent les demandes de ce site, un centre de support et un gestionnaire de mots de passe pour vos équipes.',
+        en: 'An ERP with single sign-on, including the CRM and live chat that handle this website’s inquiries, a help desk and a password manager for your staff.',
       },
-      stack: ['Odoo', 'Vaultwarden'],
+      stack: ['Odoo', 'Zammad', 'Vaultwarden'],
+    },
+    {
+      title: {
+        fr: 'IA souveraine auto-hébergée',
+        en: 'Sovereign self-hosted AI',
+      },
+      text: {
+        fr: 'Exécution locale de modèles open-weight sur vos serveurs sans facturation au jeton ni sortie externe, passerelle compatible OpenAI avec en-têtes EU AI Act article 50 et recherche RAG cloisonnée par projet.',
+        en: 'Local open-weight model inference on your own servers with zero per-token fees and zero external egress, an OpenAI-compatible gateway with EU AI Act Article 50 headers and project-scoped RAG search.',
+      },
+      stack: ['Ollama', 'Qdrant'],
     },
   ] satisfies Layer[],
   stackHeading: {

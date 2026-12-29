@@ -444,3 +444,172 @@ nav.cloud-tabs {
     display: none !important;
   }
 }
+
+/* Interactive Sovereign AI token-vs-bare-metal ROI calculator
+   (components/SovereignAiCalculator.tsx). */
+.ai-roi {
+  margin-top: 28px;
+  padding: clamp(20px, 3vw, 32px);
+  background: light-dark(#eceaee, #18171c);
+  border: 1px solid light-dark(#c2b6d8, #3d354c);
+  border-radius: 8px;
+  display: grid;
+  gap: 28px;
+}
+.ai-roi-controls {
+  display: grid;
+  gap: 22px;
+}
+.ai-roi-field {
+  display: grid;
+  gap: 10px;
+}
+.ai-roi-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.ai-roi-label-row label,
+.ai-roi-group legend {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.ai-roi-value {
+  font-family: 'Manrope Variable', sans-serif;
+  font-size: 18px;
+  color: var(--primary);
+}
+.ai-roi-range {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.ai-roi-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: light-dark(#4e4a57, #a8a4b2);
+}
+.ai-roi-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 10px;
+}
+.ai-roi-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.ai-roi-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ai-roi-choices--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ai-roi-choice {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid light-dark(#c0bcc9, #3b3744);
+  border-radius: 6px;
+  background: light-dark(#f7f6f9, #1f1d25);
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.ai-roi-choice span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ai-roi-choice small {
+  font-size: 12px;
+  color: light-dark(#4a4654, #b2aebc);
+}
+.ai-roi-choice:hover {
+  border-color: var(--primary);
+}
+.ai-roi-choice.selected {
+  border-color: var(--primary);
+  background: light-dark(#e4dcf2, #2b223b);
+}
+.ai-roi-results {
+  display: grid;
+  gap: 18px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.ai-roi-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ai-roi-stat {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  background: light-dark(#f7f6f9, #1f1d25);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.ai-roi-stat--ours {
+  border-color: var(--primary);
+  background: light-dark(#ebe4f6, #261e34);
+}
+.ai-roi-stat span {
+  font-size: 12px;
+  color: light-dark(#4a4654, #b2aebc);
+}
+.ai-roi-stat strong {
+  font-family: 'Manrope Variable', sans-serif;
+  font-size: 26px;
+  letter-spacing: -0.6px;
+  color: var(--foreground);
+}
+.ai-roi-stat--ours strong {
+  color: var(--primary);
+}
+.ai-roi-stat em {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 500;
+  color: light-dark(#4a4654, #b2aebc);
+}
+.ai-roi-stat small {
+  font-size: 12px;
+  color: light-dark(#4a4654, #b2aebc);
+}
+.ai-roi-summary {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: light-dark(#f7f6f9, #1f1d25);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+.ai-roi-summary--positive {
+  border-color: var(--primary);
+}
+.ai-roi-footnote {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: light-dark(#4a4654, #b2aebc);
+}
+@media (max-width: 900px) {
+  .ai-roi-split,
+  .ai-roi-choices,
+  .ai-roi-cards {
+    grid-template-columns: 1fr;
+  }
+}

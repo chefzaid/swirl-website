@@ -45,6 +45,14 @@ export const cloudGroups: CloudGroup[] = [
         href: page('how-it-works'),
       },
       {
+        label: { fr: 'IA souveraine', en: 'Sovereign AI' },
+        text: {
+          fr: 'Modèles open source auto-hébergés sans coût au jeton',
+          en: 'Self-hosted open-weight models with zero per-token fees',
+        },
+        href: page('sovereign-ai'),
+      },
+      {
         label: { fr: 'Comparatif', en: 'Comparison' },
         text: {
           fr: 'Face à un hyperscaler, un PaaS, un cloud open source ou le SaaS',
@@ -102,6 +110,11 @@ export const cloudTabs: {
     id: 'how-it-works',
     label: { fr: 'Fonctionnement', en: 'How it works' },
     href: page('how-it-works'),
+  },
+  {
+    id: 'sovereign-ai',
+    label: { fr: 'IA souveraine', en: 'Sovereign AI' },
+    href: page('sovereign-ai'),
   },
   {
     id: 'comparison',

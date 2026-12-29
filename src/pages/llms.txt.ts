@@ -3,6 +3,7 @@ import { projects, services } from '../../data/portfolio';
 import { servicePages } from '../../data/expertise';
 import { product } from '../../data/product';
 import { howItWorks } from '../../data/how-it-works';
+import { sovereignAi } from '../../data/sovereign-ai';
 import { security } from '../../data/security';
 import { sovereignty } from '../../data/sovereignty';
 import { comparison } from '../../data/comparison';
@@ -56,6 +57,11 @@ export async function GET() {
       'How Swirl Cloud works',
       productPagePath('how-it-works', 'en'),
       howItWorks.description.en,
+    ),
+    link(
+      'Swirl Cloud sovereign open-source AI',
+      productPagePath('sovereign-ai', 'en'),
+      sovereignAi.description.en,
     ),
     link(
       'Swirl Cloud security and compliance',
