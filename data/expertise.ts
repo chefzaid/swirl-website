@@ -338,10 +338,13 @@ export const servicePages: Record<Service['id'], ServicePage> = {
         },
       },
       {
-        title: { fr: 'Calcul intensif sur GPU', en: 'GPU computing' },
+        title: {
+          fr: 'Modèles d’IA en production',
+          en: 'AI workloads in production',
+        },
         text: {
-          fr: 'La mise en production de vos traitements de machine learning, sur GPU lorsque vos modèles le demandent.',
-          en: 'Production deployment for your machine learning workloads, on GPUs when your models need them.',
+          fr: 'Exécution supervisée de vos traitements de machine learning et de vos modèles open source auto-hébergés sur serveurs dédiés (la prise en charge GPU dans Swirl Cloud est sur la feuille de route).',
+          en: 'Monitored production execution for your machine learning workloads and self-hosted open-source models on dedicated servers (GPU support in Swirl Cloud is on the roadmap).',
         },
       },
     ],

@@ -58,8 +58,8 @@ export const comparison = {
       name: { fr: 'Facturation', en: 'Billing' },
       values: {
         swirl: {
-          fr: 'Le prix mensuel fixe de vos serveurs, plus l’accompagnement choisi',
-          en: 'The fixed monthly price of your servers, plus the support you choose',
+          fr: 'Le prix mensuel fixe de vos serveurs, sans facturation à l’usage (offres de support à définir)',
+          en: 'The fixed monthly price of your servers, with no usage billing (support tiers to be published)',
         },
         hyperscaler: {
           fr: 'À l’usage : calcul, stockage, trafic et services gérés',
@@ -100,8 +100,8 @@ export const comparison = {
       name: { fr: 'Qui l’exploite', en: 'Who operates it' },
       values: {
         swirl: {
-          fr: 'Vos équipes, avec le hub d’installation et une procédure par alerte, ou Swirl, sur des serveurs hébergés dans l’UE',
-          en: 'Your team, with the setup hub and a runbook per alert, or Swirl, on servers hosted in the EU',
+          fr: 'Vos équipes, avec le hub d’installation et une procédure par alerte (exploitation par Swirl sur la feuille de route)',
+          en: 'Your team, with the setup hub and a runbook per alert (operation by Swirl on the roadmap)',
         },
         hyperscaler: {
           fr: 'Le fournisseur pour l’infrastructure, vous pour votre configuration',

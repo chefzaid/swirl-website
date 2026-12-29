@@ -207,10 +207,13 @@ export const product = {
       },
     },
     {
-      title: { fr: 'Opérée par Swirl', en: 'Operated by Swirl' },
+      title: {
+        fr: 'Opérée par Swirl (feuille de route)',
+        en: 'Operated by Swirl (roadmap)',
+      },
       text: {
-        fr: 'Swirl installe et exploite votre plateforme sur des serveurs hébergés dans l’UE.',
-        en: 'Swirl installs and runs your platform on servers hosted in the EU.',
+        fr: 'En préparation : installation et exploitation clé en main par Swirl sur des serveurs dédiés hébergés dans l’UE.',
+        en: 'On the roadmap: turnkey installation and operation by Swirl on dedicated servers hosted in the EU.',
       },
     },
   ] satisfies Card[],
@@ -239,8 +242,8 @@ export const product = {
         en: 'Where is our data stored?',
       },
       answer: {
-        fr: 'Sur les serveurs que vous choisissez : loués chez un hébergeur européen, installés dans vos locaux, ou opérés par Swirl sur des serveurs hébergés dans l’UE. La plateforme tient la liste de chaque service externe qu’elle contacte et des données qu’il reçoit, et la télémétrie des éditeurs est désactivée.',
-        en: 'On the servers you choose: rented from a European host, installed on your premises, or operated by Swirl on servers hosted in the EU. The platform keeps a list of every external service it contacts and the data each receives, and vendor telemetry is switched off.',
+        fr: 'Sur les serveurs que vous choisissez : loués chez un hébergeur européen ou installés dans vos locaux (une offre opérée par Swirl sur des serveurs hébergés dans l’UE est en préparation). La plateforme tient la liste de chaque service externe qu’elle contacte et des données qu’il reçoit, et la télémétrie des éditeurs est désactivée.',
+        en: 'On the servers you choose: rented from a European host or installed on your premises (a managed option operated by Swirl on EU servers is on the roadmap). The platform keeps a list of every external service it contacts and the data each receives, and vendor telemetry is switched off.',
       },
     },
     {
@@ -249,8 +252,8 @@ export const product = {
         en: 'Do we need specialist platform skills?',
       },
       answer: {
-        fr: 'Pas pour l’installer ni pour l’exploiter au quotidien. Le hub d’installation installe la plateforme, ajoute des serveurs et la vérifie ; les applications se déploient depuis leur dépôt de code ; chaque alerte renvoie à sa procédure. Swirl peut aussi l’installer avec vous, ou l’exploiter pour vous.',
-        en: 'Not to install it or run it day to day. The setup hub installs the platform, adds servers and verifies it; applications deploy from their repository; every alert links to its runbook. Swirl can also install it with you, or run it for you.',
+        fr: 'Pas pour l’installer ni pour l’exploiter au quotidien. Le hub d’installation installe la plateforme, ajoute des serveurs et la vérifie ; les applications se déploient depuis leur dépôt de code ; chaque alerte renvoie à sa procédure. Swirl peut aussi l’installer avec vous ; une offre d’exploitation par Swirl est sur la feuille de route.',
+        en: 'Not to install it or run it day to day. The setup hub installs the platform, adds servers and verifies it; applications deploy from their repository; every alert links to its runbook. Swirl can also install it with you; managed operation by Swirl is on the roadmap.',
       },
     },
     {
@@ -269,8 +272,8 @@ export const product = {
         en: 'What does Swirl Cloud cost?',
       },
       answer: {
-        fr: 'L’infrastructure coûte le prix mensuel fixe de vos serveurs, sans facturation à l’usage, et la plateforme répartit ce coût par environnement et par application. Contactez-nous pour l’installation, l’exploitation par Swirl et l’accompagnement.',
-        en: 'The infrastructure costs the fixed monthly price of your servers, with no usage billing, and the platform shows that cost per environment and application. Contact us for installation, operation by Swirl and support.',
+        fr: 'L’infrastructure coûte le prix mensuel fixe de vos serveurs, sans facturation à l’usage, et la plateforme répartit ce coût par environnement et par application. Contactez-nous pour l’installation et l’accompagnement.',
+        en: 'The infrastructure costs the fixed monthly price of your servers, with no usage billing, and the platform shows that cost per environment and application. Contact us for installation and onboarding support.',
       },
     },
     {

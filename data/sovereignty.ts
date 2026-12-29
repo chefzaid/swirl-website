@@ -32,8 +32,8 @@ export const sovereignty = {
     {
       title: { fr: 'Vos serveurs', en: 'Your servers' },
       text: {
-        fr: 'Loués chez l’hébergeur et dans le pays de votre choix, installés dans vos locaux, ou opérés par Swirl sur des serveurs hébergés dans l’UE. Applications, bases de données et sauvegardes locales y restent.',
-        en: 'Rented from the host and in the country you choose, installed on your premises, or operated by Swirl on servers hosted in the EU. Applications, databases and local backups stay there.',
+        fr: 'Loués chez l’hébergeur et dans le pays de votre choix, ou installés dans vos locaux (une offre opérée par Swirl dans l’UE est en préparation). Applications, bases de données et sauvegardes locales y restent.',
+        en: 'Rented from the host and in the country you choose, or installed on your premises (a Swirl-operated EU option is on the roadmap). Applications, databases and local backups stay there.',
       },
     },
     {
@@ -108,17 +108,17 @@ export const sovereignty = {
         en: 'GitHub, Inc., Microsoft (United States)',
       },
       use: {
-        fr: 'Import et synchronisation de dépôts, si vous le choisissez',
-        en: 'Repository import and mirroring, if you choose it',
+        fr: 'Import et synchronisation de dépôts, et contrôle d’exposition externe via GitHub Actions, si vous les activez',
+        en: 'Repository import and mirroring, and external exposure checks via GitHub Actions, if you enable them',
       },
       receives: {
-        fr: 'Le contenu et l’historique des dépôts synchronisés',
-        en: 'Content and history of mirrored repositories',
+        fr: 'Le contenu et l’historique des dépôts synchronisés ; pour le contrôle d’exposition, les adresses publiques et le nom de domaine',
+        en: 'Content and history of mirrored repositories; for the exposure check, public addresses and domain name',
       },
       optional: true,
       note: {
-        fr: 'Les dépôts peuvent rester uniquement dans votre GitLab.',
-        en: 'Repositories can stay in your GitLab only.',
+        fr: 'Les dépôts peuvent rester uniquement dans votre GitLab et le contrôle d’exposition est désactivé par défaut.',
+        en: 'Repositories can stay in your GitLab only and the exposure check stays inactive by default.',
       },
     },
     {
@@ -159,8 +159,11 @@ export const sovereignty = {
       },
     },
     {
-      name: { fr: 'Relais SMTP', en: 'SMTP relay' },
-      provider: { fr: 'Choisi par vous', en: 'Chosen by you' },
+      name: { fr: 'Relais de messagerie SMTP', en: 'SMTP mail relay' },
+      provider: {
+        fr: 'Fournisseur de relais choisi par vous',
+        en: 'Mail relay provider chosen by you',
+      },
       use: {
         fr: 'Messagerie de la plateforme : alertes, e-mails de compte, notifications GitLab et e-mails d’Odoo',
         en: 'Platform mail: alerts, account emails, GitLab notifications and Odoo mail',
@@ -171,8 +174,54 @@ export const sovereignty = {
       },
       optional: true,
       note: {
-        fr: 'Ou votre propre serveur de messagerie.',
-        en: 'Or your own mail server.',
+        fr: 'Peut rester désactivé ou pointer vers votre propre serveur de messagerie.',
+        en: 'Can stay off or point to your own mail server.',
+      },
+    },
+    {
+      name: {
+        fr: 'Autorité de certification ACME',
+        en: 'ACME certificate authority',
+      },
+      provider: {
+        fr: 'Let’s Encrypt (États-Unis) par défaut, ou toute autorité ACME UE choisie',
+        en: 'Let’s Encrypt (United States) by default, or any chosen EU ACME CA',
+      },
+      use: {
+        fr: 'Certificats TLS reconnus par les navigateurs lors d’une installation sans Cloudflare',
+        en: 'Browser-trusted TLS certificates when installing without Cloudflare',
+      },
+      receives: {
+        fr: 'Les noms d’hôtes de la plateforme, une clé de compte et une adresse de contact si renseignée (publiés dans Certificate Transparency)',
+        en: 'Platform host names, an account key and an optional contact email (published in Certificate Transparency logs)',
+      },
+      optional: true,
+      note: {
+        fr: 'Uniquement si vous choisissez TLS_SOURCE=acme ; compatible avec une autorité ACME européenne.',
+        en: 'Only used with TLS_SOURCE=acme; supports a European ACME authority.',
+      },
+    },
+    {
+      name: {
+        fr: 'Horodatage qualifié (RFC 3161) et transfert SOC',
+        en: 'RFC 3161 time-stamping & SOC syslog',
+      },
+      provider: {
+        fr: 'Prestataire d’horodatage ou SOC choisi par vous',
+        en: 'Time-stamping authority or SOC chosen by you',
+      },
+      use: {
+        fr: 'Preuve externe d’existence des dossiers d’audit (TSA) et transfert chiffré des événements de sécurité (SOC)',
+        en: 'External timestamp proof for audit packs (TSA) and TLS syslog forwarding of security events (SOC)',
+      },
+      receives: {
+        fr: 'Empreintes SHA-256 uniquement pour la TSA ; journaux d’identité, d’API et de détection pour le SOC',
+        en: 'SHA-256 digests only for the TSA; identity, API and detection events for the SOC',
+      },
+      optional: true,
+      note: {
+        fr: 'Désactivés par défaut tant qu’aucune adresse n’est renseignée.',
+        en: 'Off by default unless an endpoint is configured.',
       },
     },
     {
@@ -210,6 +259,29 @@ export const sovereignty = {
       note: {
         fr: 'Actif par défaut, en échange de la liste de blocage.',
         en: 'Active by default, in exchange for the block list.',
+      },
+    },
+    {
+      name: {
+        fr: 'Icônes des sites enregistrés (Vaultwarden)',
+        en: 'Saved-login site icons (Vaultwarden)',
+      },
+      provider: {
+        fr: 'Le propriétaire de chaque site enregistré',
+        en: 'Each saved website’s owner',
+      },
+      use: {
+        fr: 'Affichage des icônes de site dans le gestionnaire de mots de passe',
+        en: 'Displays website icons inside the password manager',
+      },
+      optional: false,
+      receives: {
+        fr: 'La requête d’icône depuis le serveur, qui révèle qu’un identifiant est enregistré pour ce domaine',
+        en: 'An icon fetch from the server, revealing that a login is stored for that domain',
+      },
+      note: {
+        fr: 'Actif par défaut dans Vaultwarden ; se désactive avec DISABLE_ICON_DOWNLOAD=true.',
+        en: 'On by default in Vaultwarden; disabled by setting DISABLE_ICON_DOWNLOAD=true.',
       },
     },
   ],
@@ -252,12 +324,12 @@ export const sovereignty = {
     },
     {
       question: {
-        fr: 'Où sont les serveurs quand Swirl exploite la plateforme ?',
-        en: 'Where are the servers when Swirl runs the platform?',
+        fr: 'Swirl peut-il exploiter la plateforme pour nous ?',
+        en: 'Can Swirl operate the platform for us?',
       },
       answer: {
-        fr: 'Sur des serveurs hébergés dans l’UE. Vous pouvez aussi faire tourner Swirl Cloud sur des serveurs de votre choix, loués ou dans vos locaux.',
-        en: 'On servers hosted in the EU. You can also run Swirl Cloud on servers of your choice, rented or on your premises.',
+        fr: 'Aujourd’hui, Swirl Cloud s’installe sur les serveurs que vous choisissez — loués chez un hébergeur européen ou dans vos locaux — et Swirl peut vous accompagner à l’installation. Une offre opérée par Swirl sur des serveurs hébergés dans l’UE est sur la feuille de route.',
+        en: 'Today, Swirl Cloud installs on servers you choose — rented from a European host or on your premises — and Swirl can install it with you. A managed option operated by Swirl on EU servers is on the roadmap.',
       },
     },
   ],

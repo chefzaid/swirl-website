@@ -253,17 +253,10 @@ export const howItWorks = {
     },
     {
       label: {
-        fr: 'Adresses publiques sondées (objectif 99,5 %)',
-        en: 'Public addresses probed (99.5% objective)',
+        fr: 'Objectif de disponibilité sondé toutes les 30 secondes sur chaque adresse publique',
+        en: 'Availability objective probed every 30 seconds on every public address',
       },
-      value: { fr: '29', en: '29' },
-    },
-    {
-      label: {
-        fr: 'Retour d’un service après la perte d’un pod (exercice d’octobre 2026)',
-        en: 'Service back after losing a pod (October 2026 drill)',
-      },
-      value: { fr: '7 à 47 secondes', en: '7 to 47 seconds' },
+      value: { fr: '99,5 %', en: '99.5%' },
     },
     {
       label: {

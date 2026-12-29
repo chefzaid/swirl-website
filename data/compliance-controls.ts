@@ -115,11 +115,11 @@ export const controlGroups: { theme: Bilingual; controls: Control[] }[] = [
       control(
         [
           'Supervision et alertes de sécurité',
-          'La collecte des métriques et l’acheminement des alertes fonctionnent en continu, pour qu’un problème détecté parvienne à un opérateur.',
+          'La collecte des métriques et le routage Alertmanager fonctionnent en continu ; une fois le destinataire d’alerte configuré par l’exploitant, les problèmes détectés sont transmis.',
         ],
         [
           'Security monitoring and alerting',
-          'Metrics collection and alert routing run continuously so detected problems reach an operator.',
+          'Metrics collection and Alertmanager routing run continuously; once the operator configures an alert receiver, detected problems are delivered.',
         ],
         {
           nis2: ['21(2)(b)'],
@@ -325,11 +325,11 @@ export const controlGroups: { theme: Bilingual; controls: Control[] }[] = [
       control(
         [
           'Sauvegardes',
-          'Les archives de restauration et les volumes persistants sont sauvegardés chaque jour hors du domaine de panne.',
+          'Les archives de restauration et les volumes persistants sont sauvegardés chaque jour et relus chaque semaine, avec copie hors site chiffrée optionnelle vers le stockage S3 ou NFS choisi.',
         ],
         [
           'Backups',
-          'Platform recovery archives and persistent volumes are backed up daily outside the failure domain.',
+          'Platform recovery archives and persistent volumes are backed up daily and read back weekly, with optional encrypted off-site copies to the chosen S3 or NFS target.',
         ],
         {
           nis2: ['21(2)(c)'],
@@ -358,11 +358,11 @@ export const controlGroups: { theme: Bilingual; controls: Control[] }[] = [
       control(
         [
           'Objectifs de disponibilité',
-          'Chaque adresse publique est sondée en continu face à un objectif de 99,5 %, et une consommation rapide ou durable du budget d’erreur alerte un opérateur.',
+          'Chaque adresse publique est sondée en continu face à un objectif de 99,5 %, et une consommation rapide ou durable du budget d’erreur déclenche une alerte.',
         ],
         [
           'Service availability objectives',
-          'Every public endpoint is probed continuously against a 99.5% availability objective, and fast or sustained budget burn alerts an operator.',
+          'Every public endpoint is probed continuously against a 99.5% availability objective, and fast or sustained budget burn fires an alert.',
         ],
         {
           nis2: ['21(2)(c)'],

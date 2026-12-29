@@ -44,8 +44,8 @@ export default function ProjectGallery({
           </div>
           <p className="section-intro">
             {t(
-              'Banque, assurance, énergie, industrie et services : des projets qui simplifient le quotidien et font avancer les entreprises.',
-              'Banking, insurance, energy, industry, and services: projects that simplify everyday work and help businesses move forward.',
+              'Missions de conseil et d’ingénierie logicielle réalisées depuis 2013 dans la banque, l’assurance, l’énergie, l’industrie et les services.',
+              'Software engineering and consulting engagements delivered since 2013 across banking, insurance, energy, industry, and services.',
             )}
           </p>
         </div>

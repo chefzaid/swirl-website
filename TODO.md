@@ -5,15 +5,7 @@ Open website work, added 2026-09-27. Worked through with the coding loop in
 
 ## Bugs to fix
 
-- [ ] **Swirl Cloud sentences that the platform's code does not support** (found 2026-12-07 by checking every product claim against the swirl-cloud repository; each sentence below was found at the line given; details in swirl-cloud's TODO, Bugs to fix and §62; `data/portfolio.ts` "ready within hours" and the four updated `swirl-cloud` control objectives in `data/compliance-controls.ts` were synced on 2026-12-11). Reword each remaining sentence to what is built, mark it as planned, or wait for the platform fix:
-  - `data/product.ts:213` and `:243`, `data/comparison.ts`: "Swirl installs and runs your platform on servers hosted in the EU" and "operated by Swirl" in the present tense. No managed service exists yet (swirl-cloud §39, Part V).
-  - `data/expertise.ts:344`: "on GPUs when your models need them". The platform has no GPU support.
-  - `data/comparison.ts:62`: "plus the support you choose". No support offer or price is defined.
-  - `data/sovereignty.ts:24`: "Every outside service is listed." The GitHub Actions exposure check, the mail relay provider and Vaultwarden's icon fetches are missing from the list.
-  - `data/compliance-controls.ts:122`: "detected problems reach an operator." Every alert goes to a paused receiver.
-  - `data/compliance-controls.ts:332`: "outside the failure domain". Off-site copies are optional and at the same provider here.
-  - `data/how-it-works.ts:266`: "7 to 47 seconds", and the count of probed addresses: no source found in either repository.
-  - The customer logos of the consulting work follow the Swirl Cloud teaser on the home page and can read as product customers.
+*(None open.)*
 
 ## Needs Input
 

@@ -26,7 +26,7 @@ export const services = [
       fr: 'Votre cloud privé d’entreprise souverain, hébergé dans l’UE. Vos applications déployées automatiquement depuis Git. Nous intégrons également vos solutions d’IA et automatisons leur mise en production.',
       en: 'Your sovereign private enterprise cloud, hosted in the EU. Your applications deployed automatically from Git. We also integrate your AI solutions and automate delivery.',
     },
-    tags: ['Dedicated Servers', 'DevOps · CI/CD', 'Machine Learning · GPU'],
+    tags: ['Dedicated Servers', 'DevOps · CI/CD', 'Machine Learning · AI'],
   },
 ] as const;
 export type Service = (typeof services)[number];
