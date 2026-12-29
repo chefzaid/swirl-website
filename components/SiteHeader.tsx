@@ -151,8 +151,8 @@ export default function SiteHeader({
           <div className="cloud-menu-footer">
             <p>
               {t(
-                'La documentation technique et la référence API sont intégrées hors ligne dans la Console Web de chaque installation.',
-                'Technical documentation and the API reference ship offline inside each installation’s Web Console.',
+                'La documentation technique et la référence API sont référencées dans la Console Cloud.',
+                'Technical documentation and the API reference are referenced in the Cloud Console.',
               )}
             </p>
             <a className="text-link" href={contactPath(lang)}>

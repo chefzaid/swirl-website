@@ -32,8 +32,8 @@ does not fail builds.
 
 ### Swirl Cloud documentation
 
-Swirl Cloud's operator help center and API reference ship offline inside each
-installation's Web Console (`/console/docs/` in `swirl-cloud`), so this website
+Swirl Cloud's operator help center and API reference are referenced in the
+Cloud Console (`/console/docs/` in `swirl-cloud`), so this website
 no longer fetches or duplicates documentation pages at build time.
 
 Release is manual on `main`. It runs automatically from **Run pipeline** with

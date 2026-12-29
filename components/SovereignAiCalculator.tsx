@@ -4,11 +4,14 @@ import {
   API_TIERS,
   estimateAiRoi,
   HARDWARE_TIERS,
+  SEAT_SUBSCRIPTION_EUR_PER_USER,
   WORKLOAD_PROFILES,
   type ApiTierId,
   type HardwareTierId,
   type WorkloadProfileId,
 } from '@/lib/ai-roi';
+
+const TEAM_PRESETS = [5, 25, 50, 100, 250] as const;
 
 export default function SovereignAiCalculator({
   lang,
@@ -16,10 +19,12 @@ export default function SovereignAiCalculator({
   const en = lang === 'en';
   const t = (fr: string, eng: string) => (en ? eng : fr);
   const usersId = useId();
+  const seatsId = useId();
   const [users, setUsers] = useState(25);
   const [workload, setWorkload] = useState<WorkloadProfileId>('coding-rag');
-  const [apiTier, setApiTier] = useState<ApiTierId>('mid');
-  const [hardware, setHardware] = useState<HardwareTierId>('cpu');
+  const [apiTier, setApiTier] = useState<ApiTierId>('balanced');
+  const [hardware, setHardware] = useState<HardwareTierId>('standard');
+  const [includeSeats, setIncludeSeats] = useState(true);
 
   const locale = en ? 'en-US' : 'fr-FR';
   const eur = (value: number) =>
@@ -33,38 +38,49 @@ export default function SovereignAiCalculator({
       maximumFractionDigits: 2,
       minimumFractionDigits: value < 10 ? 1 : 0,
     }).format(value);
+  const formatTokens = (millions: number) =>
+    millions >= 1000
+      ? `${decimal(millions / 1000)}${en ? 'B' : ' Md'}`
+      : `${decimal(millions)}M`;
 
-  const estimate = estimateAiRoi({ users, workload, apiTier, hardware });
+  const estimate = estimateAiRoi({
+    users,
+    workload,
+    apiTier,
+    hardware,
+    includeSeats,
+  });
   const savesMoney = estimate.monthlySavingsEur > 0;
+  const activeHardware = HARDWARE_TIERS[hardware];
 
   const workloads: { id: WorkloadProfileId; label: string; detail: string }[] =
     [
       {
-        id: 'light',
-        label: t('Chat & synthèses', 'Chat & summaries'),
-        detail: `${WORKLOAD_PROFILES.light.tokensPerUserMillions}M ${t('jetons / util. / mois', 'tokens / user / mo')}`,
+        id: 'chat-rag',
+        label: t('Chat d’entreprise & RAG', 'Company chat & RAG'),
+        detail: `${WORKLOAD_PROFILES['chat-rag'].tokensPerUserMillions}M ${t('jetons/util. · max', 'tokens/user · up to')} ${WORKLOAD_PROFILES['chat-rag'].usersPerNode[hardware]}/${t('serveur', 'server')}`,
       },
       {
         id: 'coding-rag',
-        label: t('Copilotes code & RAG', 'Coding copilots & RAG'),
-        detail: `${WORKLOAD_PROFILES['coding-rag'].tokensPerUserMillions}M ${t('jetons / util. / mois', 'tokens / user / mo')}`,
+        label: t('Assistants de code & RAG', 'IDE coding agents & RAG'),
+        detail: `${WORKLOAD_PROFILES['coding-rag'].tokensPerUserMillions}M ${t('jetons/util. · max', 'tokens/user · up to')} ${WORKLOAD_PROFILES['coding-rag'].usersPerNode[hardware]}/${t('serveur', 'server')}`,
       },
       {
         id: 'agents',
         label: t('Agents autonomes & CI', 'Autonomous agents & CI'),
-        detail: `${WORKLOAD_PROFILES.agents.tokensPerUserMillions}M ${t('jetons / util. / mois', 'tokens / user / mo')}`,
+        detail: `${WORKLOAD_PROFILES.agents.tokensPerUserMillions}M ${t('jetons/util. · max', 'tokens/user · up to')} ${WORKLOAD_PROFILES.agents.usersPerNode[hardware]}/${t('serveur', 'server')}`,
       },
     ];
 
   const apiOptions: { id: ApiTierId; label: string; detail: string }[] = [
     {
-      id: 'mid',
-      label: t('API commerciale standard', 'Mid-tier commercial API'),
-      detail: `~€${API_TIERS.mid.eurPerMillionBlended.toFixed(2)} / 1M`,
+      id: 'balanced',
+      label: t('API commerciale équilibrée', 'Balanced commercial API'),
+      detail: `~€${API_TIERS.balanced.eurPerMillionBlended.toFixed(2)} / 1M`,
     },
     {
       id: 'frontier',
-      label: t('API commerciale avancée', 'Frontier commercial API'),
+      label: t('API raisonnement avancé', 'Frontier reasoning API'),
       detail: `~€${API_TIERS.frontier.eurPerMillionBlended.toFixed(2)} / 1M`,
     },
   ];
@@ -75,16 +91,31 @@ export default function SovereignAiCalculator({
     detail: string;
   }[] = [
     {
-      id: 'cpu',
-      label: t('Bare metal CPU UE (disponible)', 'EU CPU bare metal (live)'),
-      detail: `~${eur(HARDWARE_TIERS.cpu.monthlyEur)}/${t('mois', 'mo')} · 0.5B–8B & RAG`,
+      id: 'standard',
+      label: t(
+        'Serveur IA UE dédié (48–96 Go VRAM)',
+        'Dedicated EU GPU node (48–96 GB VRAM)',
+      ),
+      detail: `${eur(HARDWARE_TIERS.standard.monthlyEurPerNode)}/${t('mois', 'mo')} · ~${eur(HARDWARE_TIERS.standard.serverRentalEur)} + ${t('marge', 'margin')}`,
     },
     {
-      id: 'gpu',
-      label: t('Nœud GPU UE (feuille de route)', 'EU GPU node (roadmap)'),
-      detail: `~${eur(HARDWARE_TIERS.gpu.monthlyEur)}/${t('mois', 'mo')} · 32B–70B vLLM`,
+      id: 'high-throughput',
+      label: t(
+        'Serveur haute densité UE (80–96 Go H100)',
+        'High-throughput EU GPU node (80–96 GB H100)',
+      ),
+      detail: `${eur(HARDWARE_TIERS['high-throughput'].monthlyEurPerNode)}/${t('mois', 'mo')} · 2× ${t('capacité', 'capacity')}`,
     },
   ];
+
+  const serverWord = (count: number) =>
+    en
+      ? count === 1
+        ? 'server'
+        : 'servers'
+      : count === 1
+        ? 'serveur'
+        : 'serveurs';
 
   return (
     <div className="ai-roi">
@@ -110,12 +141,24 @@ export default function SovereignAiCalculator({
               setUsers(Number(event.target.value));
             }}
           />
-          <div className="ai-roi-scale" aria-hidden="true">
-            <span>1</span>
-            <span>50</span>
-            <span>125</span>
-            <span>250</span>
-          </div>
+          <fieldset
+            className="ai-roi-presets"
+            aria-label={t('Tailles types', 'Team size presets')}
+          >
+            {TEAM_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                className={`ai-roi-preset${users === preset ? ' selected' : ''}`}
+                aria-pressed={users === preset}
+                onClick={() => {
+                  setUsers(preset);
+                }}
+              >
+                {preset} {t('util.', 'users')}
+              </button>
+            ))}
+          </fieldset>
         </div>
 
         <fieldset className="ai-roi-group">
@@ -162,13 +205,29 @@ export default function SovereignAiCalculator({
                 </button>
               ))}
             </div>
+            <label className="ai-roi-toggle" htmlFor={seatsId}>
+              <input
+                id={seatsId}
+                type="checkbox"
+                checked={includeSeats}
+                onChange={(event) => {
+                  setIncludeSeats(event.target.checked);
+                }}
+              />
+              <span>
+                {t(
+                  `Inclure les licences IA par siège (${eur(SEAT_SUBSCRIPTION_EUR_PER_USER)}/util./mois)`,
+                  `Include commercial AI seats (${eur(SEAT_SUBSCRIPTION_EUR_PER_USER)}/user/mo)`,
+                )}
+              </span>
+            </label>
           </fieldset>
 
           <fieldset className="ai-roi-group">
             <legend>
               {t(
-                'Serveur bare metal UE dédié',
-                'Fixed-cost EU bare-metal node',
+                'Dimensionnement serveur bare metal UE',
+                'EU bare-metal server sizing',
               )}
             </legend>
             <div className="ai-roi-choices ai-roi-choices--two">
@@ -195,39 +254,60 @@ export default function SovereignAiCalculator({
         <div className="ai-roi-cards">
           <div className="ai-roi-stat">
             <span>
-              {t('Volume mensuel estimé', 'Estimated monthly volume')}
+              {t('Cluster UE dimensionné', 'Sized EU server cluster')}
             </span>
-            <strong>{decimal(estimate.monthlyTokensMillions)}M</strong>
+            <strong>
+              {estimate.nodeCount} {serverWord(estimate.nodeCount)}
+            </strong>
             <small>
               {t(
-                'jetons / mois (illimités en local)',
-                'tokens / mo (unlimited locally)',
+                `Jusqu’à ${estimate.maxCapacityUsers} util. actifs (${estimate.utilizationPercent} % de charge)`,
+                `Up to ${estimate.maxCapacityUsers} active users (${estimate.utilizationPercent}% load)`,
               )}
             </small>
           </div>
           <div className="ai-roi-stat">
             <span>
-              {t('API commerciale au jeton', 'Commercial per-token API')}
+              {t('Volume mensuel estimé', 'Estimated monthly volume')}
+            </span>
+            <strong>{formatTokens(estimate.monthlyTokensMillions)}</strong>
+            <small>
+              {t(
+                'jetons / mois (illimités sur vos serveurs)',
+                'tokens / mo (unlimited on your servers)',
+              )}
+            </small>
+          </div>
+          <div className="ai-roi-stat">
+            <span>
+              {t('Coût commercial estimé', 'Estimated commercial spend')}
             </span>
             <strong>
-              {eur(estimate.monthlyApiEur)}
+              {eur(estimate.monthlyCommercialEur)}
               <em>/{t('mois', 'mo')}</em>
             </strong>
             <small>
-              {eur(estimate.annualApiEur)} / {t('an', 'year')}
+              {eur(estimate.commercialPerUserEur)}/{t('util.', 'user')} ·{' '}
+              {includeSeats
+                ? t(
+                    `${eur(estimate.monthlyApiOnlyEur)} API + ${eur(estimate.monthlySeatsEur)} sièges`,
+                    `${eur(estimate.monthlyApiOnlyEur)} API + ${eur(estimate.monthlySeatsEur)} seats`,
+                  )
+                : `${eur(estimate.annualCommercialEur)} / ${t('an', 'yr')}`}
             </small>
           </div>
           <div className="ai-roi-stat ai-roi-stat--ours">
             <span>
-              {t('Serveur bare metal UE fixe', 'Fixed EU bare-metal node')}
+              {t('Cluster Swirl Cloud estimé', 'Estimated Swirl Cloud cluster')}
             </span>
             <strong>
               {eur(estimate.monthlySelfHostedEur)}
               <em>/{t('mois', 'mo')}</em>
             </strong>
             <small>
-              ~€{decimal(estimate.effectiveEurPerMillion)} / 1M{' '}
-              {t('jetons', 'tokens')}
+              {eur(estimate.selfHostedPerUserEur)}/{t('util.', 'user')} ·{' '}
+              {estimate.nodeCount} × ({eur(activeHardware.serverRentalEur)} +{' '}
+              {eur(activeHardware.platformMarginEur)})
             </small>
           </div>
         </div>
@@ -237,19 +317,19 @@ export default function SovereignAiCalculator({
         >
           {savesMoney
             ? t(
-                `Économie estimée : ${eur(estimate.monthlySavingsEur)} / mois (${eur(estimate.annualSavingsEur)} / an) par rapport à une API facturée au jeton — rentabilisé dès ${estimate.breakEvenUsers} utilisateurs sur ce profil.`,
-                `Estimated savings: ${eur(estimate.monthlySavingsEur)} / month (${eur(estimate.annualSavingsEur)} / year) versus pay-per-token APIs — breaking even from ${estimate.breakEvenUsers} active users on this profile.`,
+                `Économie estimée : ${eur(estimate.monthlySavingsEur)} / mois (${eur(estimate.annualSavingsEur)} / an) avec ${estimate.nodeCount} ${serverWord(estimate.nodeCount)} dédiés (~€${decimal(estimate.effectiveEurPerMillion)} / 1M jetons) — rentable dès ${estimate.breakEvenUsers} utilisateurs sur ce profil.`,
+                `Estimated savings: ${eur(estimate.monthlySavingsEur)} / month (${eur(estimate.annualSavingsEur)} / year) on ${estimate.nodeCount} dedicated ${serverWord(estimate.nodeCount)} (~€${decimal(estimate.effectiveEurPerMillion)} / 1M tokens) — breaking even from ${estimate.breakEvenUsers} active users on this profile.`,
               )
             : t(
-                `Sur ce petit volume (${decimal(estimate.monthlyTokensMillions)}M jetons/mois), l’API au jeton reste moins chère que ce serveur dédié ; le seuil de rentabilité financière se situe autour de ${estimate.breakEvenUsers} utilisateurs (hors valeur de souveraineté et confidentialité).`,
-                `At this small volume (${decimal(estimate.monthlyTokensMillions)}M tokens/month), pay-per-token APIs cost less than a dedicated node; financial break-even is around ${estimate.breakEvenUsers} active users (before counting sovereignty and data control).`,
+                `Sur ce petit volume (${formatTokens(estimate.monthlyTokensMillions)} jetons/mois), la facturation commerciale reste inférieure au coût d’un serveur dédié ; le seuil de rentabilité financière se situe autour de ${estimate.breakEvenUsers} utilisateurs (hors valeur de souveraineté et confidentialité).`,
+                `At this small volume (${formatTokens(estimate.monthlyTokensMillions)} tokens/month), commercial billing stays below one dedicated server; financial break-even is around ${estimate.breakEvenUsers} active users (before counting sovereignty and data control).`,
               )}
         </p>
 
         <p className="ai-roi-footnote">
           {t(
-            'Hypothèses indicatives vérifiées en décembre 2026 : répartition 75 % jetons d’entrée / 25 % de sortie (standard ~2,50 € / 10,50 € par million, avancée ~4,50 € / 19,50 € par million) comparée aux tarifs publics indicatifs de location bare metal européen (~180 €/mois CPU 16 cœurs, ~450 €/mois GPU dédié), hors accompagnement ou licence Swirl éventuels.',
-            'Illustrative assumptions checked in December 2026: 75% input / 25% output token split (mid-tier ~€2.50 / €10.50 per million, frontier ~€4.50 / €19.50 per million) compared against illustrative European bare-metal server rental rates (~€180/mo 16-core CPU, ~€450/mo dedicated GPU), excluding optional Swirl onboarding or support.',
+            'Estimation indicative vérifiée en décembre 2026 (non contractuelle) : base 75 % entrée / 25 % sortie (API équilibrée ~1,90 € / 9,50 € par million, raisonnement avancé ~3,80 € / 19,00 € par million ; le cache de prompt commercial peut réduire le taux d’entrée effectif sur les contextes répétitifs). Le dimensionnement ajoute automatiquement des serveurs dédiés selon la concurrence (1 serveur standard ~900 € location bare metal UE + 250 € marge plateforme/exploitation = 1 150 €/mois pour jusqu’à 20 développeurs code & RAG, 12 en agents lourds ou 35 en chat/RAG). Aujourd’hui Swirl Cloud exécute Ollama en CPU ; l’orchestration GPU multi-nœuds (vLLM / Kueue) est sur la feuille de route.',
+            'Illustrative estimate checked in December 2026 (not a binding quote): 75% input / 25% output split (balanced API ~€1.90 / €9.50 per million, frontier reasoning ~€3.80 / €19.00 per million; commercial prompt caching can lower effective input rates on repeated contexts). Sizing automatically adds dedicated servers as team concurrency grows (1 standard node ~€900 EU bare-metal rental + €250 platform/ops margin = €1,150/mo for up to 20 coding & RAG developers, 12 heavy agent users, or 35 chat/RAG users). Swirl Cloud runs CPU Ollama today; multi-node GPU orchestration (vLLM / Kueue) is on the roadmap.',
           )}
         </p>
       </div>

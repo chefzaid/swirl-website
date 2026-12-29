@@ -79,7 +79,7 @@ export async function GET() {
       comparison.description.en,
     ),
     '',
-    'Full installation, operations and API documentation ships offline inside each Swirl Cloud installation’s Web Console (`/console/docs/`).',
+    'Full installation, operations and API documentation is referenced in the Cloud Console (`/console/docs/`).',
     '',
     '## Resources',
     '',

@@ -101,8 +101,8 @@ blocks requests to Odoo. Install its browser once with
 
 ### Swirl Cloud documentation
 
-Full technical, operator and API documentation ships offline inside each
-Swirl Cloud installation's Web Console (`/console/docs/`, built in the
+Full technical, operator and API documentation is referenced in the
+Cloud Console (`/console/docs/`, built in the
 `swirl-cloud` repository); this website stays focused on product overview,
 sovereignty, security & compliance, comparison and regulatory guides.
 

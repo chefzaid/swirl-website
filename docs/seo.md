@@ -26,7 +26,7 @@ Every Swirl Cloud page and the regulation guides are grouped in the header's
 discover the product, or check security, sovereignty and regulatory guides.
 The product pages share a row of tabs under the breadcrumbs, and each product
 page ends on the next one (`components/CloudNav.astro`). Full operator and API
-documentation ships offline inside each installation's Web Console (`/console/docs/`).
+documentation is referenced in the Cloud Console (`/console/docs/`).
 
 ## Rules for every page
 

@@ -8,8 +8,8 @@ import {
 
 // Everything about Swirl Cloud, grouped by what a visitor wants to do: discover
 // the product, then check security, sovereignty and regulatory guides. Full
-// operator and API documentation ships offline inside each Swirl Cloud
-// installation's Web Console (/console/docs/).
+// operator and API documentation is referenced in the Cloud Console
+// (/console/docs/).
 interface CloudLink {
   label: Bilingual;
   text: Bilingual;

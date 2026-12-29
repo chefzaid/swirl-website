@@ -103,7 +103,7 @@ test('the Swirl Cloud menu groups the product pages and regulation guides', asyn
   await context.close();
 });
 
-test('the sovereign AI ROI calculator updates token volume and savings', async ({
+test('the sovereign AI ROI calculator scales server count and updates savings', async ({
   page,
 }) => {
   await page.goto('/en/swirl-cloud/sovereign-ai/');
@@ -111,13 +111,25 @@ test('the sovereign AI ROI calculator updates token volume and savings', async (
   await calculator.scrollIntoViewIfNeeded();
   await expect(page.locator('astro-island:not([ssr]) .ai-roi')).toBeVisible();
   const results = calculator.locator('.ai-roi-results');
-  await expect(results).toContainText('200M');
-  await expect(results).toContainText('€900');
+  // Default: 25 users on IDE coding agents & RAG -> 2 standard servers (€2,300/mo)
+  await expect(results).toContainText('2 servers');
+  await expect(results).toContainText('€2,300');
+  // 5 users -> 1 server (€1,150/mo) and already saves vs commercial (€1,410/mo)
   await calculator
-    .getByRole('button', { name: /Autonomous agents & CI/ })
+    .getByRole('button', { name: '5 users', exact: true })
     .click();
-  await expect(results).toContainText('625M');
-  await expect(results).toContainText('€2,813');
-  await calculator.getByRole('button', { name: /EU GPU node/ }).click();
-  await expect(results).toContainText('€450');
+  await expect(results).toContainText('1 server');
+  await expect(results).toContainText('€1,150');
+  await expect(results).toContainText('Estimated savings:');
+  // 100 users -> 5 standard servers (€5,750/mo), or 3 high-throughput servers (€7,350/mo)
+  await calculator
+    .getByRole('button', { name: '100 users', exact: true })
+    .click();
+  await expect(results).toContainText('5 servers');
+  await expect(results).toContainText('€5,750');
+  await calculator
+    .getByRole('button', { name: /High-throughput EU GPU node/ })
+    .click();
+  await expect(results).toContainText('3 servers');
+  await expect(results).toContainText('€7,350');
 });
