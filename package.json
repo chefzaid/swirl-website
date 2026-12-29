@@ -50,6 +50,7 @@
   },
   "type": "module",
   "overrides": {
+    "domutils": "4.1.2",
     "fflate": "0.8.3"
   }
 }

@@ -5,7 +5,7 @@ Open website work, added 2026-09-27. Worked through with the coding loop in
 
 ## Bugs to fix
 
-- [ ] **High/critical npm advisories blocking `scripts/audit.mjs`** (found 2026-12-29): `GHSA-p4f5-76q4-ffq7` (critical in `vite`), `GHSA-42h4-gpjh-8xhf` and `GHSA-67qx-9g9r-35qr` (high in `domutils`). Update lockfile/overrides and re-verify `node scripts/audit.mjs` plus build & tests.
+*(None open.)*
 
 ## Needs Input
 
