@@ -1,0 +1,92 @@
+---
+// Shared frame for every Swirl Cloud product page: Subpage chrome, shared tabs,
+// intro header with demo CTA and jump link, page body slot, related guides,
+// closing demo CTA, optional trailing slot, and next-page link.
+import Subpage from './Subpage.astro';
+import GuideCards from '../../components/GuideCards.astro';
+import '../../styles/swirl-cloud.css';
+import ContactCta from '../../components/ContactCta.astro';
+import CloudNav from '../../components/CloudNav.astro';
+import type { CloudTab } from '../../data/cloud-nav';
+import type { Lang } from '../../data/portfolio';
+import { product } from '../../data/product';
+import {
+  absoluteUrl,
+  contactPath,
+  productPagePath,
+  productPath,
+  relatedArticles,
+  siteConfig,
+} from '../../data/site';
+
+interface Props {
+  lang: Lang;
+  tab: CloudTab;
+  title: string;
+  description: string;
+  heading: string;
+  accent: string;
+  lead: string;
+  jumpHref: string;
+  jumpLabel: string;
+  tags: string[];
+  tagsLabel: string;
+  breadcrumbName?: string;
+  structuredData?: Record<string, unknown>[];
+  webPage?: Record<string, unknown>;
+  ctaHeading: string;
+  ctaText: string;
+}
+
+const {
+  lang,
+  tab,
+  title,
+  description,
+  heading,
+  accent,
+  lead,
+  jumpHref,
+  jumpLabel,
+  tags,
+  tagsLabel,
+  breadcrumbName,
+  structuredData,
+  webPage,
+  ctaHeading,
+  ctaText,
+} = Astro.props;
+const en = lang === 'en';
+const overview = productPath(lang);
+const path = tab === 'product' ? overview : productPagePath(tab, lang);
+const breadcrumbs =
+  tab === 'product'
+    ? [{ name: product.name, path }]
+    : [
+        { name: product.name, path: overview },
+        { name: breadcrumbName ?? heading, path },
+      ];
+const resolvedWebPage =
+  webPage ?? { about: { '@id': `${absoluteUrl(overview)}#product` } };
+---
+<Subpage lang={lang} path={path} title={`${siteConfig.name} | ${title}`} description={description}
+  breadcrumbs={breadcrumbs} structuredData={structuredData} webPage={resolvedWebPage}>
+  <CloudNav lang={lang} current={tab} />
+  <article class="service-page product-page">
+    <header class="case-intro">
+      <p class="eyebrow section-kicker">{product.name.toLocaleUpperCase(lang)}</p>
+      <h1>{heading} <span>{accent}</span></h1>
+      <p class="case-lead">{lead}</p>
+      <div class="hero-actions">
+        <a class="button" href={contactPath(lang)}>{en ? 'Request a demo' : 'Demander une démo'} <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={jumpHref}>{jumpLabel} <span aria-hidden="true">↓</span></a>
+      </div>
+      <ul class="tags case-tags" aria-label={tagsLabel}>{tags.map(tag => <li>{tag}</li>)}</ul>
+    </header>
+    <slot />
+    <GuideCards lang={lang} ids={relatedArticles[tab]} heading={en ? 'Related guides' : 'Guides associés'} />
+    <ContactCta lang={lang} action="demo" heading={ctaHeading} text={ctaText} />
+    <slot name="after-cta" />
+    <CloudNav lang={lang} current={tab} variant="next" />
+  </article>
+</Subpage>

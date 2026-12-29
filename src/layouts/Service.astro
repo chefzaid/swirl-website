@@ -1,17 +1,19 @@
 ---
 import Subpage from './Subpage.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import FaqSection from '../../components/FaqSection.astro';
 import GuideCards from '../../components/GuideCards.astro';
 import { projects, services, type Lang, type Service } from '../../data/portfolio';
 import { servicePages } from '../../data/expertise';
 import { absoluteUrl, productPath, projectPath, projectsPath, relatedArticles, servicePath, siteConfig, contactPath, organizationRef } from '../../data/site';
+import { faqJsonLd, stepNumber } from '../../lib/utils';
 interface Props { service: Service; lang: Lang; }
 const { service, lang } = Astro.props;
 const en = lang === 'en';
 const page = servicePages[service.id];
 const path = servicePath(service.id, lang);
 const canonical = absoluteUrl(path);
-const number = String(services.findIndex(s => s.id === service.id) + 1).padStart(2, '0');
+const number = stepNumber(services.findIndex(s => s.id === service.id));
 const references = page.projects.map(id => projects.find(p => p.id === id)!);
 const others = services.filter(s => s.id !== service.id);
 const structuredData = [
@@ -22,9 +24,7 @@ const structuredData = [
       itemListElement: page.capabilities.map(capability => ({ '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: capability.title[lang], description: capability.text[lang], provider: organizationRef } })) },
     subjectOf: references.map(project => ({ '@id': absoluteUrl(projectPath(project.id, lang)) + '#case-study' })) },
-  { '@type': 'FAQPage', '@id': canonical + '#faq', inLanguage: lang, isPartOf: { '@id': canonical + '#webpage' },
-    mainEntity: page.faq.map(item => ({ '@type': 'Question', name: item.question[lang],
-      acceptedAnswer: { '@type': 'Answer', text: item.answer[lang] } })) },
+  faqJsonLd(canonical, lang, page.faq),
 ];
 ---
 <Subpage lang={lang} path={path} title={`${siteConfig.name} | ${page.title[lang]}`} description={page.description[lang]}
@@ -53,7 +53,7 @@ const structuredData = [
     <section class="service-section" aria-labelledby="method-heading">
       <h2 id="method-heading">{en ? 'How we work' : 'Notre méthode'}</h2>
       <ol class="service-steps">
-        {page.steps.map((step, index) => <li><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{step.title[lang]}</h3><p>{step.text[lang]}</p></li>)}
+        {page.steps.map((step, index) => <li><span aria-hidden="true">{stepNumber(index)}</span><h3>{step.title[lang]}</h3><p>{step.text[lang]}</p></li>)}
       </ol>
     </section>
     <section class="service-section case-related" id="references" aria-labelledby="references-heading">
@@ -61,12 +61,7 @@ const structuredData = [
       <div class="case-related-grid">{references.map(p => <a href={projectPath(p.id, lang)}><span class="eyebrow">{p.client} · {p.date}</span><h3>{p.title[lang]}</h3><p>{p.text[lang]}</p></a>)}</div>
       <p class="case-more"><a class="text-link" href={projectsPath(lang)}>{en ? 'All case studies' : 'Toutes les références'} <span aria-hidden="true">↗</span></a></p>
     </section>
-    <section class="service-section" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">{en ? 'Frequently asked questions' : 'Questions fréquentes'}</h2>
-      <div class="service-faq">
-        {page.faq.map(item => <details><summary><h3>{item.question[lang]}</h3></summary><p>{item.answer[lang]}</p></details>)}
-      </div>
-    </section>
+    <FaqSection lang={lang} items={page.faq} />
     <GuideCards lang={lang} ids={relatedArticles[service.id]} heading={en ? 'Related guides' : 'Guides associés'} />
     <ContactCta lang={lang} action="contact"
       heading={en ? 'Have a project in mind?' : 'Un projet en tête ?'}

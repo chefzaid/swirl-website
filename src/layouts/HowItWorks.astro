@@ -1,83 +1,63 @@
 ---
-import Subpage from './Subpage.astro';
-import GuideCards from '../../components/GuideCards.astro';
-import '../../styles/swirl-cloud.css';
-import ContactCta from '../../components/ContactCta.astro';
-import CloudNav from '../../components/CloudNav.astro';
+import CloudPage from './CloudPage.astro';
 import type { Lang } from '../../data/portfolio';
-import { product } from '../../data/product';
 import { howItWorks as page } from '../../data/how-it-works';
-import { absoluteUrl, productPagePath, productPath, siteConfig, relatedArticles, contactPath } from '../../data/site';
+import { stepNumber } from '../../lib/utils';
+
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const path = productPagePath('how-it-works', lang);
-const overview = productPath(lang);
-const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
-<Subpage lang={lang} path={path} title={`${siteConfig.name} | ${page.title[lang]}`} description={page.description[lang]}
-  breadcrumbs={[{ name: product.name, path: overview }, { name: en ? 'How it works' : 'Fonctionnement', path }]}
-  webPage={{ about: { '@id': absoluteUrl(overview) + '#product' } }}>
-  <CloudNav lang={lang} current="how-it-works" />
-  <article class="service-page product-page">
-    <header class="case-intro">
-      <p class="eyebrow section-kicker">{product.name.toLocaleUpperCase(lang)}</p>
-      <h1>{page.heading[lang]} <span>{page.accent[lang]}</span></h1>
-      <p class="case-lead">{page.lead[lang]}</p>
-      <div class="hero-actions">
-        <a class="button" href={contactPath(lang)}>{en ? 'Request a demo' : 'Demander une démo'} <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="#architecture">{en ? 'See the architecture' : 'Voir l’architecture'} <span aria-hidden="true">↓</span></a>
-      </div>
-      <ul class="tags case-tags" aria-label="Technologies">{page.tags.map(tag => <li>{tag}</li>)}</ul>
-    </header>
-    <section class="service-section" aria-labelledby="install-heading">
-      <h2 id="install-heading">{en ? 'Installation' : 'L’installation'}</h2>
-      <ol class="service-steps">
-        {page.install.map((step, index) => <li><span aria-hidden="true">{number(index)}</span><h3>{step.title[lang]}</h3><p>{step.text[lang]}</p></li>)}
+<CloudPage
+  lang={lang} tab="how-it-works" breadcrumbName={en ? 'How it works' : 'Fonctionnement'}
+  title={page.title[lang]} description={page.description[lang]}
+  heading={page.heading[lang]} accent={page.accent[lang]} lead={page.lead[lang]}
+  jumpHref="#architecture" jumpLabel={en ? 'See the architecture' : 'Voir l’architecture'}
+  tags={page.tags} tagsLabel="Technologies"
+  ctaHeading={en ? 'See it running' : 'Voyez-la fonctionner'}
+  ctaText={en
+    ? 'We walk you through the installation that runs our own website and applications, then size one for your servers.'
+    : 'Nous vous présentons l’installation qui fait tourner notre propre site et nos applications, puis nous en dimensionnons une pour vos serveurs.'}>
+  <section class="service-section" aria-labelledby="install-heading">
+    <h2 id="install-heading">{en ? 'Installation' : 'L’installation'}</h2>
+    <ol class="service-steps">
+      {page.install.map((step, index) => <li><span aria-hidden="true">{stepNumber(index)}</span><h3>{step.title[lang]}</h3><p>{step.text[lang]}</p></li>)}
+    </ol>
+  </section>
+  <section class="service-section" id="architecture" aria-labelledby="architecture-heading">
+    <h2 id="architecture-heading">{en ? 'Architecture' : 'L’architecture'}</h2>
+    <figure class="architecture">
+      <ol>
+        {page.architecture.map(row => <li>
+          <span class="architecture-layer">{row.layer[lang]}</span>
+          <ul>{row.boxes.map(box => <li><strong>{box.name[lang]}</strong><span>{box.detail[lang]}</span></li>)}</ul>
+        </li>)}
       </ol>
-    </section>
-    <section class="service-section" id="architecture" aria-labelledby="architecture-heading">
-      <h2 id="architecture-heading">{en ? 'Architecture' : 'L’architecture'}</h2>
-      <figure class="architecture">
-        <ol>
-          {page.architecture.map(row => <li>
-            <span class="architecture-layer">{row.layer[lang]}</span>
-            <ul>{row.boxes.map(box => <li><strong>{box.name[lang]}</strong><span>{box.detail[lang]}</span></li>)}</ul>
-          </li>)}
-        </ol>
-        <figcaption>{en
-          ? 'Requests go down the layers. Argo CD keeps the platform services and your applications aligned with Git; the setup hub updates the foundation.'
-          : 'Les requêtes traversent les couches de haut en bas. Argo CD aligne les services de la plateforme et vos applications sur Git ; le hub d’installation met à jour le socle.'}</figcaption>
-      </figure>
-      <p class="product-intro">{en
-        ? 'The complete operator handbook, diagrams and API reference ship offline inside each installation’s Web Console (/console/docs/).'
-        : 'Le guide d’exploitation complet, les schémas détaillés et la référence API sont intégrés hors ligne dans la Console Web de chaque installation (/console/docs/).'}</p>
-    </section>
-    <section class="service-section" aria-labelledby="delivery-heading">
-      <h2 id="delivery-heading">{en ? 'From commit to production' : 'Du commit à la production'}</h2>
-      <ol class="service-steps">
-        {page.delivery.map((step, index) => <li><span aria-hidden="true">{number(index)}</span><h3>{step.title[lang]}</h3><p>{step.text[lang]}</p></li>)}
-      </ol>
-    </section>
-    <section class="service-section" aria-labelledby="resilience-heading">
-      <h2 id="resilience-heading">{en ? 'High availability and recovery' : 'Haute disponibilité et reprise'}</h2>
-      <div class="service-capabilities">
-        {page.resilience.map(card => <section class="service-card"><h3>{card.title[lang]}</h3><p>{card.text[lang]}</p></section>)}
-      </div>
-    </section>
-    <section class="service-section" aria-labelledby="measured-heading">
-      <h2 id="measured-heading">{en ? 'Measured, not promised' : 'Mesuré, pas promis'}</h2>
-      <p class="product-intro">{page.measuredIntro[lang]}</p>
-      <dl class="product-figures">
-        {page.measured.map(figure => <div><dt>{figure.label[lang]}</dt><dd>{figure.value[lang]}</dd></div>)}
-      </dl>
-    </section>
-    <GuideCards lang={lang} ids={relatedArticles['how-it-works']} heading={en ? 'Related guides' : 'Guides associés'} />
-    <ContactCta lang={lang} action="demo"
-      heading={en ? 'See it running' : 'Voyez-la fonctionner'}
-      text={en
-      ? 'We walk you through the installation that runs our own website and applications, then size one for your servers.'
-      : 'Nous vous présentons l’installation qui fait tourner notre propre site et nos applications, puis nous en dimensionnons une pour vos serveurs.'} />
-    <CloudNav lang={lang} current="how-it-works" variant="next" />
-  </article>
-</Subpage>
+      <figcaption>{en
+        ? 'Requests go down the layers. Argo CD keeps the platform services and your applications aligned with Git; the setup hub updates the foundation.'
+        : 'Les requêtes traversent les couches de haut en bas. Argo CD aligne les services de la plateforme et vos applications sur Git ; le hub d’installation met à jour le socle.'}</figcaption>
+    </figure>
+    <p class="product-intro">{en
+      ? 'The complete operator handbook, diagrams and API reference ship offline inside each installation’s Web Console (/console/docs/).'
+      : 'Le guide d’exploitation complet, les schémas détaillés et la référence API sont intégrés hors ligne dans la Console Web de chaque installation (/console/docs/).'}</p>
+  </section>
+  <section class="service-section" aria-labelledby="delivery-heading">
+    <h2 id="delivery-heading">{en ? 'From commit to production' : 'Du commit à la production'}</h2>
+    <ol class="service-steps">
+      {page.delivery.map((step, index) => <li><span aria-hidden="true">{stepNumber(index)}</span><h3>{step.title[lang]}</h3><p>{step.text[lang]}</p></li>)}
+    </ol>
+  </section>
+  <section class="service-section" aria-labelledby="resilience-heading">
+    <h2 id="resilience-heading">{en ? 'High availability and recovery' : 'Haute disponibilité et reprise'}</h2>
+    <div class="service-capabilities">
+      {page.resilience.map(card => <section class="service-card"><h3>{card.title[lang]}</h3><p>{card.text[lang]}</p></section>)}
+    </div>
+  </section>
+  <section class="service-section" aria-labelledby="measured-heading">
+    <h2 id="measured-heading">{en ? 'Measured, not promised' : 'Mesuré, pas promis'}</h2>
+    <p class="product-intro">{page.measuredIntro[lang]}</p>
+    <dl class="product-figures">
+      {page.measured.map(figure => <div><dt>{figure.label[lang]}</dt><dd>{figure.value[lang]}</dd></div>)}
+    </dl>
+  </section>
+</CloudPage>

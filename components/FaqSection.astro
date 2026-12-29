@@ -1,0 +1,17 @@
+---
+import type { Lang } from '../data/portfolio';
+import type { FaqItem } from '../lib/utils';
+
+interface Props {
+  lang: Lang;
+  items: FaqItem[];
+}
+const { lang, items } = Astro.props;
+const en = lang === 'en';
+---
+<section class="service-section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">{en ? 'Frequently asked questions' : 'Questions fréquentes'}</h2>
+  <div class="service-faq">
+    {items.map(item => <details><summary><h3>{item.question[lang]}</h3></summary><p>{item.answer[lang]}</p></details>)}
+  </div>
+</section>

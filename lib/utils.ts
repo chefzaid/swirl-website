@@ -1,6 +1,8 @@
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import type { Lang } from '@/data/portfolio';
+import type { Bilingual, Lang } from '@/data/portfolio';
+
+export type FaqItem = { question: Bilingual; answer: Bilingual };
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -12,4 +14,22 @@ export function longDate(value: Date, lang: Lang) {
     dateStyle: 'long',
     timeZone: 'UTC',
   }).format(value);
+}
+
+// Zero-padded step index: 0 -> "01", 1 -> "02".
+export const stepNumber = (index: number) => String(index + 1).padStart(2, '0');
+
+// Schema.org FAQPage node linked to the page's WebPage entity.
+export function faqJsonLd(canonical: string, lang: Lang, items: FaqItem[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    inLanguage: lang,
+    isPartOf: { '@id': `${canonical}#webpage` },
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question[lang],
+      acceptedAnswer: { '@type': 'Answer', text: item.answer[lang] },
+    })),
+  };
 }
