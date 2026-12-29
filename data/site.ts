@@ -113,6 +113,10 @@ const articleSlugs = {
     en: 'cyber-resilience-act',
   },
   'cloud-act': { fr: 'cloud-act', en: 'cloud-act' },
+  'sovereign-open-source-ai': {
+    fr: 'ia-open-source-souveraine-sans-facturation-au-jeton',
+    en: 'sovereign-open-source-ai',
+  },
 } satisfies Record<string, Bilingual>;
 export type Article = keyof typeof articleSlugs;
 export const articles = Object.keys(articleSlugs) as Article[];
@@ -126,18 +130,41 @@ export const relatedArticles: Record<
 > = {
   web: ['french-e-invoicing'],
   embedded: ['cyber-resilience-act'],
-  'cloud-ai': ['cloud-act', 'leaving-a-hyperscaler'],
-  product: ['nis2-checklist', 'dora-ict-suppliers', 'leaving-a-hyperscaler'],
+  'cloud-ai': [
+    'sovereign-open-source-ai',
+    'cloud-act',
+    'leaving-a-hyperscaler',
+  ],
+  product: [
+    'sovereign-open-source-ai',
+    'nis2-checklist',
+    'dora-ict-suppliers',
+    'leaving-a-hyperscaler',
+  ],
   'how-it-works': ['leaving-a-hyperscaler'],
   security: ['nis2-checklist', 'dora-ict-suppliers', 'cyber-resilience-act'],
-  sovereignty: ['cloud-act', 'leaving-a-hyperscaler', 'dora-ict-suppliers'],
-  comparison: ['leaving-a-hyperscaler', 'cloud-act'],
+  sovereignty: [
+    'sovereign-open-source-ai',
+    'cloud-act',
+    'leaving-a-hyperscaler',
+    'dora-ict-suppliers',
+  ],
+  comparison: [
+    'sovereign-open-source-ai',
+    'leaving-a-hyperscaler',
+    'cloud-act',
+  ],
   'nis2-checklist': ['dora-ict-suppliers', 'cyber-resilience-act'],
   'dora-ict-suppliers': ['nis2-checklist', 'leaving-a-hyperscaler'],
-  'leaving-a-hyperscaler': ['cloud-act', 'dora-ict-suppliers'],
+  'leaving-a-hyperscaler': [
+    'cloud-act',
+    'sovereign-open-source-ai',
+    'dora-ict-suppliers',
+  ],
   'french-e-invoicing': [],
   'cyber-resilience-act': ['nis2-checklist'],
-  'cloud-act': ['leaving-a-hyperscaler'],
+  'cloud-act': ['sovereign-open-source-ai', 'leaving-a-hyperscaler'],
+  'sovereign-open-source-ai': ['cloud-act', 'leaving-a-hyperscaler'],
 };
 export const projectSlug = (id: Project['id'], lang: Lang) => slugs[id][lang];
 export const projectPath = (id: Project['id'], lang: Lang) =>

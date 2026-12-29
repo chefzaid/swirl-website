@@ -52,7 +52,7 @@ Swirl Cloud answers, with sources and dates as for the existing ones.
 - [x] Guides: sitemap `lastmod`, contents list, print styles, newest first on the hub, linked from the homepage and the 404 page. *(2026-10-23)*
 - [x] Guide (FR and EN): the Cyber Resilience Act for makers of software and connected products. *(2026-10-23)*
 - [x] Guide (FR and EN): the CLOUD Act and data hosted in Europe. *(2026-10-23)*
-- [ ] Guide (FR and EN): **Sovereign Open-Source AI without Per-Token API Bills** — why companies running AI coding assistants, internal RAG search, and autonomous agents face runaway token bills, rate limits, and US CLOUD Act / GDPR / EU AI Act exposure on commercial LLM APIs, and how self-hosting open-weight models (Mistral, Qwen, Llama, DeepSeek via Ollama + Qdrant RAG) on EU bare metal unlocks unlimited usage at predictable fixed cost with full data sovereignty. *(added 2026-12-27)*
+- [x] Guide (FR and EN): **Sovereign Open-Source AI without Per-Token API Bills** — why companies running AI coding assistants, internal RAG search, and autonomous agents face runaway token bills, rate limits, and US CLOUD Act / GDPR / EU AI Act exposure on commercial LLM APIs, and how self-hosting open-weight models (Mistral, Qwen, Llama, DeepSeek via Ollama + Qdrant RAG) on EU bare metal unlocks unlimited usage at predictable fixed cost with full data sovereignty. *(2026-12-29)*
 - [x] NIS2 guide re-checked: France has still not voted its transposition law. *(2026-10-23)*
 
 ## Company details
