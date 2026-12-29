@@ -230,16 +230,19 @@
   color: light-dark(#423e4a, #bcb9c1);
 }
 /* Comparison table; one card per criterion on narrow screens. */
+.comparison-wrap {
+  margin-top: 28px;
+  overflow-x: auto;
+}
 .comparison {
   width: 100%;
-  margin-top: 28px;
   border-collapse: collapse;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 .comparison th,
 .comparison td {
-  padding: 16px 14px;
+  padding: 14px 12px;
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
@@ -252,7 +255,7 @@
   font-weight: 500;
 }
 .comparison tbody th {
-  width: 15%;
+  width: 13%;
   font-weight: 500;
   color: var(--foreground);
 }
@@ -266,7 +269,7 @@
 .comparison thead .ours {
   color: var(--primary);
 }
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .comparison thead {
     position: absolute;
     width: 1px;

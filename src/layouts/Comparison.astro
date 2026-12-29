@@ -19,17 +19,19 @@ const en = lang === 'en';
     : 'Dites-nous ce que vous faites tourner aujourd’hui : nous dimensionnons une installation Swirl Cloud et vous montrons la plateforme en fonctionnement.'}>
   <section class="service-section" aria-labelledby="table-heading">
     <h2 id="table-heading">{en ? 'Side by side' : 'Côte à côte'}</h2>
-    <table class="comparison">
-      <thead>
-        <tr><th scope="col">{en ? 'Criterion' : 'Critère'}</th>{options.map(option => <th scope="col" class:list={{ ours: option === 'swirl' }}>{optionNames[option][lang]}</th>)}</tr>
-      </thead>
-      <tbody>
-        {page.criteria.map(criterion => <tr>
-          <th scope="row">{criterion.name[lang]}</th>
-          {options.map(option => <td class:list={{ ours: option === 'swirl' }} data-label={optionNames[option][lang]}>{criterion.values[option][lang]}</td>)}
-        </tr>)}
-      </tbody>
-    </table>
+    <div class="comparison-wrap">
+      <table class="comparison">
+        <thead>
+          <tr><th scope="col">{en ? 'Criterion' : 'Critère'}</th>{options.map(option => <th scope="col" class:list={{ ours: option === 'swirl' }}>{optionNames[option][lang]}</th>)}</tr>
+        </thead>
+        <tbody>
+          {page.criteria.map(criterion => <tr>
+            <th scope="row">{criterion.name[lang]}</th>
+            {options.map(option => <td class:list={{ ours: option === 'swirl' }} data-label={optionNames[option][lang]}>{criterion.values[option][lang]}</td>)}
+          </tr>)}
+        </tbody>
+      </table>
+    </div>
   </section>
   <section class="service-section" id="choose" aria-labelledby="choose-heading">
     <h2 id="choose-heading">{en ? 'When to choose which' : 'Quand choisir quoi'}</h2>

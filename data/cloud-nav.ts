@@ -47,8 +47,8 @@ export const cloudGroups: CloudGroup[] = [
       {
         label: { fr: 'Comparatif', en: 'Comparison' },
         text: {
-          fr: 'Face à un hyperscaler, au fait maison ou au SaaS',
-          en: 'Against a hyperscaler, do-it-yourself or SaaS',
+          fr: 'Face à un hyperscaler, un PaaS, un cloud open source ou le SaaS',
+          en: 'Against a hyperscaler, PaaS, open-source cloud or SaaS',
         },
         href: page('comparison'),
       },
