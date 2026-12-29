@@ -1,6 +1,9 @@
 import { getEntry } from 'astro:content';
-import { absoluteUrl } from '../../data/site';
-import { allRoutes, defaultAlternate, type Route } from '../../data/routes';
+import {
+  absoluteUrl,
+  documentRoutes,
+  type DocumentRoute,
+} from '../../data/site';
 const escapeXml = (value: string) =>
   value.replace(
     /[<>&"']/g,
@@ -13,28 +16,26 @@ const escapeXml = (value: string) =>
         "'": '&apos;',
       })[char]!,
   );
-// Articles and help pages record when their facts were last checked; other
-// pages have no trustworthy modification date, so they carry none.
-async function lastmod({ page, lang }: Route) {
+// Articles record when their facts were last checked; other pages have no
+// trustworthy modification date, so they carry none.
+async function lastmod({ page, lang }: DocumentRoute) {
   const updated =
     page.kind === 'article'
       ? (await getEntry('articles', `${lang}/${page.id}`))!.data.updated
-      : page.kind === 'help'
-        ? (await getEntry('help', page.id))!.data.updated
-        : undefined;
+      : undefined;
   return updated
     ? `<lastmod>${updated.toISOString().slice(0, 10)}</lastmod>`
     : '';
 }
 export async function GET() {
-  const dates = await Promise.all(allRoutes.map(lastmod));
-  const urls = allRoutes
+  const dates = await Promise.all(documentRoutes.map(lastmod));
+  const urls = documentRoutes
     .map(
       (route, index) =>
         `<url><loc>${escapeXml(absoluteUrl(route.path))}</loc>${dates[index]}${Object.entries(
           {
             ...route.alternates,
-            'x-default': defaultAlternate(route),
+            'x-default': route.alternates.fr,
           },
         )
           .map(

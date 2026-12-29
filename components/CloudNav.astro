@@ -10,18 +10,17 @@ const index = cloudTabs.findIndex(tab => tab.id === current);
 const next = cloudTabs[index + 1];
 const nextHref = next?.href(lang);
 const nextText = cloudGroups.flatMap(group => group.links).find(link => link.href(lang) === nextHref)?.text[lang];
-const english = (id: CloudTab) => (id === 'docs' && !en ? 'en' : undefined);
 ---
 {variant === 'tabs'
   ? <nav class="cloud-tabs" aria-label={en ? 'Swirl Cloud pages' : 'Pages Swirl Cloud'}>
       <ul>
-        {cloudTabs.map(tab => <li><a href={tab.href(lang)} hreflang={english(tab.id)}
+        {cloudTabs.map(tab => <li><a href={tab.href(lang)}
           aria-current={tab.id === current ? 'page' : undefined}>{tab.label[lang]}</a></li>)}
       </ul>
     </nav>
   : next && <section class="service-others" aria-labelledby="next-heading">
       <h2 id="next-heading">{en ? 'Next' : 'À suivre'}</h2>
       <div class="case-related-grid">
-        <a href={nextHref} hreflang={english(next.id)}><span class="eyebrow">{next.label[lang]}</span>{nextText && <p>{nextText}</p>}<span class="text-link">{en ? 'Continue' : 'Continuer'} <span aria-hidden="true">→</span></span></a>
+        <a href={nextHref}><span class="eyebrow">{next.label[lang]}</span>{nextText && <p>{nextText}</p>}<span class="text-link">{en ? 'Continue' : 'Continuer'} <span aria-hidden="true">→</span></span></a>
       </div>
     </section>}

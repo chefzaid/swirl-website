@@ -21,9 +21,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-# The Swirl Cloud help center comes from the context's .help/ (run `npm run help`
-# first); --ignore-scripts skips the prebuild fetch, which needs git and GitLab.
-RUN test -r .help/sections.yaml && npm run build --ignore-scripts
+RUN npm run build
 
 FROM runtime-base AS runtime
 COPY --from=build --chown=node:node /app/dist/client ./dist/client

@@ -8,8 +8,7 @@ export default defineConfig({
   trailingSlash: 'always',
   outDir: './dist/client',
   integrations: [react()],
-  // Help pages (.help/) have code blocks; they stay unhighlighted, which keeps
-  // inline styles out of the CSP.
+  // Keep Markdown code blocks unhighlighted so inline styles stay out of CSP.
   markdown: { syntaxHighlight: false },
   security: {
     csp: {

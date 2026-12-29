@@ -48,7 +48,6 @@ export default function SiteHeader({
       {label}
     </a>
   );
-  const english = (only?: boolean) => (only && !en ? 'en' : undefined);
   return (
     <>
       <header className="header wrap">
@@ -138,7 +137,7 @@ export default function SiteHeader({
               <ul>
                 {group.links.map((item) => (
                   <li key={item.label.en}>
-                    <a href={item.href(lang)} hrefLang={english(item.english)}>
+                    <a href={item.href(lang)}>
                       <span className="cloud-menu-title">
                         {item.label[lang]}
                       </span>
@@ -152,8 +151,8 @@ export default function SiteHeader({
           <div className="cloud-menu-footer">
             <p>
               {t(
-                'Le cloud de votre entreprise, sur des serveurs que vous maîtrisez.',
-                'Your company cloud, on servers you control.',
+                'La documentation technique et la référence API sont intégrées hors ligne dans la Console Web de chaque installation.',
+                'Technical documentation and the API reference ship offline inside each installation’s Web Console.',
               )}
             </p>
             <a className="text-link" href={contactPath(lang)}>
@@ -179,11 +178,7 @@ export default function SiteHeader({
           <div className="mobile-nav-group">
             <p>Swirl Cloud</p>
             {cloudTabs.map((tab) => (
-              <a
-                key={tab.id}
-                href={tab.href(lang)}
-                hrefLang={english(tab.id === 'docs')}
-              >
+              <a key={tab.id} href={tab.href(lang)}>
                 {tab.label[lang]}
               </a>
             ))}

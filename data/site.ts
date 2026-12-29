@@ -88,10 +88,6 @@ const productPageSlugs = {
   comparison: { fr: 'comparatif', en: 'comparison' },
 } satisfies Record<string, Bilingual>;
 export type ProductPage = keyof typeof productPageSlugs;
-// The Swirl Cloud help center, rendered from swirl-cloud's help/ (data/help.ts),
-// in English only for now.
-export const helpPath = '/en/swirl-cloud/docs/';
-export const helpPagePath = (id: string) => `${helpPath}${id}/`;
 const productPages = Object.keys(productPageSlugs) as ProductPage[];
 export const productPagePath = (id: ProductPage, lang: Lang) =>
   `${productPath(lang)}${productPageSlugs[id][lang]}/`;
@@ -200,6 +196,7 @@ export const documentRoutes = pairs.flatMap(({ page, ...alternates }) =>
     page,
   })),
 );
+export type DocumentRoute = (typeof documentRoutes)[number];
 export const absoluteUrl = (path: string) =>
   new URL(path, siteConfig.origin).href;
 // JSON-LD reference to the Organization entity that every page declares.

@@ -66,7 +66,7 @@ blocks requests to Odoo. Install its browser once with
 
 | Area                         | Files                                                              |
 | ---------------------------- | ------------------------------------------------------------------ |
-| Text, routes and site data   | `data/` (French and US English side by side; routes in `site.ts`, `help.ts`, and `routes.ts`)  |
+| Text, routes and site data   | `data/` (French and US English side by side; routes in `site.ts`)  |
 | Resource guides              | `src/content/articles/<lang>/<id>.md`                              |
 | Pages and components         | `src/layouts/`, `components/` (Astro and React)                    |
 | Styles                       | `styles/` (`globals.css` imports the site-wide files)              |
@@ -100,11 +100,10 @@ blocks requests to Odoo. Install its browser once with
 
 ### Swirl Cloud documentation
 
-The pages under `/en/swirl-cloud/docs/` are written in the `help/` folder of the
-`swirl-cloud` repository, not here: the build fetches them
-([deployment](docs/deployment.md#swirl-cloud-documentation)). With a
-`swirl-cloud` checkout beside this one, `npm run help` (also run before `dev`,
-`build` and `check`) copies your local version to preview it.
+Full technical, operator and API documentation ships offline inside each
+Swirl Cloud installation's Web Console (`/console/docs/`, built in the
+`swirl-cloud` repository); this website stays focused on product overview,
+sovereignty, security & compliance, comparison and regulatory guides.
 
 ## Contact form and data
 

@@ -1,7 +1,5 @@
 import type { Bilingual, Lang } from './portfolio.ts';
 import {
-  helpPagePath,
-  helpPath,
   productPagePath,
   productPath,
   resourcesPath,
@@ -9,15 +7,13 @@ import {
 } from './site.ts';
 
 // Everything about Swirl Cloud, grouped by what a visitor wants to do: discover
-// the product, check that it can be trusted, then install and run it. The
-// header's "Swirl Cloud" menu shows the groups; the Swirl Cloud pages share the
-// tabs below and end on the next one.
+// the product, then check security, sovereignty and regulatory guides. Full
+// operator and API documentation ships offline inside each Swirl Cloud
+// installation's Web Console (/console/docs/).
 interface CloudLink {
   label: Bilingual;
   text: Bilingual;
   href: (lang: Lang) => string;
-  // The help center is in English only.
-  english?: boolean;
 }
 interface CloudGroup {
   id: string;
@@ -26,7 +22,6 @@ interface CloudGroup {
 }
 
 const page = (id: ProductPage) => (lang: Lang) => productPagePath(id, lang);
-const docs = (id: string) => () => helpPagePath(id);
 
 export const cloudGroups: CloudGroup[] = [
   {
@@ -89,43 +84,10 @@ export const cloudGroups: CloudGroup[] = [
       },
     ],
   },
-  {
-    id: 'docs',
-    label: { fr: 'Documentation (en anglais)', en: 'Documentation' },
-    links: [
-      {
-        label: { fr: 'Premiers pas', en: 'Getting started' },
-        text: {
-          fr: 'Ce qu’est Swirl Cloud et ce qu’il faut',
-          en: 'What Swirl Cloud is and what you need',
-        },
-        href: docs('getting-started/overview'),
-        english: true,
-      },
-      {
-        label: { fr: 'Architecture', en: 'Architecture' },
-        text: {
-          fr: 'La plateforme en cinq schémas',
-          en: 'The platform in five diagrams',
-        },
-        href: docs('getting-started/architecture'),
-        english: true,
-      },
-      {
-        label: { fr: 'Toute la documentation', en: 'All documentation' },
-        text: {
-          fr: 'Installer, migrer, utiliser, exploiter',
-          en: 'Install, migrate, use and operate',
-        },
-        href: () => helpPath,
-        english: true,
-      },
-    ],
-  },
 ];
 
 // The tabs of the Swirl Cloud pages, in reading order.
-export type CloudTab = 'product' | ProductPage | 'docs';
+export type CloudTab = 'product' | ProductPage;
 export const cloudTabs: {
   id: CloudTab;
   label: Bilingual;
@@ -155,10 +117,5 @@ export const cloudTabs: {
     id: 'sovereignty',
     label: { fr: 'Souveraineté', en: 'Sovereignty' },
     href: page('sovereignty'),
-  },
-  {
-    id: 'docs',
-    label: { fr: 'Documentation', en: 'Docs' },
-    href: () => helpPath,
   },
 ];

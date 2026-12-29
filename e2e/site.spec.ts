@@ -71,7 +71,7 @@ test('a printed guide keeps only the article, in light colours', async ({
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
 });
 
-test('the Swirl Cloud menu groups the product pages, guides and documentation', async ({
+test('the Swirl Cloud menu groups the product pages and regulation guides', async ({
   browser,
 }) => {
   // A native popover: it works on pages that load no JavaScript of their own.
@@ -84,9 +84,10 @@ test('the Swirl Cloud menu groups the product pages, guides and documentation', 
   await expect(menu).toBeVisible();
   for (const name of [
     /Overview/,
+    /How it works/,
     /Security and compliance/,
+    /Sovereignty/,
     /Regulation guides/,
-    /Architecture/,
   ])
     await expect(menu.getByRole('link', { name })).toBeVisible();
   await menu.getByRole('link', { name: /Security and compliance/ }).click();
@@ -97,15 +98,7 @@ test('the Swirl Cloud menu groups the product pages, guides and documentation', 
     'aria-current',
     'page',
   );
-  await tabs.getByRole('link', { name: 'Docs' }).click();
-  await expect(page).toHaveURL(/\/en\/swirl-cloud\/docs\/$/);
+  await tabs.getByRole('link', { name: 'Sovereignty' }).click();
+  await expect(page).toHaveURL(/\/en\/swirl-cloud\/sovereignty\/$/);
   await context.close();
-});
-
-test('help diagrams are inlined and follow the theme', async ({ page }) => {
-  await page.goto('/en/swirl-cloud/docs/getting-started/architecture/');
-  const diagrams = page.locator('.docs-diagram svg[role="img"]');
-  await expect(diagrams).toHaveCount(5);
-  await expect(diagrams.first()).toHaveAttribute('aria-label', /Cloudflare/);
-  await expect(page.locator('img[src*="diagrams/"]')).toHaveCount(0);
 });

@@ -7,7 +7,7 @@ import CloudNav from '../../components/CloudNav.astro';
 import type { Lang } from '../../data/portfolio';
 import { product } from '../../data/product';
 import { howItWorks as page } from '../../data/how-it-works';
-import { absoluteUrl, helpPagePath, productPagePath, productPath, siteConfig, relatedArticles, contactPath } from '../../data/site';
+import { absoluteUrl, productPagePath, productPath, siteConfig, relatedArticles, contactPath } from '../../data/site';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const en = lang === 'en';
@@ -49,9 +49,9 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
           ? 'Requests go down the layers. Argo CD keeps the platform services and your applications aligned with Git; the setup hub updates the foundation.'
           : 'Les requêtes traversent les couches de haut en bas. Argo CD aligne les services de la plateforme et vos applications sur Git ; le hub d’installation met à jour le socle.'}</figcaption>
       </figure>
-      <p class="case-more"><a class="text-link" href={helpPagePath('getting-started/architecture')} hreflang={en ? undefined : 'en'}>{en
-        ? 'The architecture in five diagrams, in the documentation'
-        : 'L’architecture en cinq schémas, dans la documentation (en anglais)'} <span aria-hidden="true">↗</span></a></p>
+      <p class="product-intro">{en
+        ? 'The complete operator handbook, diagrams and API reference ship offline inside each installation’s Web Console (/console/docs/).'
+        : 'Le guide d’exploitation complet, les schémas détaillés et la référence API sont intégrés hors ligne dans la Console Web de chaque installation (/console/docs/).'}</p>
     </section>
     <section class="service-section" aria-labelledby="delivery-heading">
       <h2 id="delivery-heading">{en ? 'From commit to production' : 'Du commit à la production'}</h2>

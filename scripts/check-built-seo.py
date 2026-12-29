@@ -51,8 +51,6 @@ def png_size(path):
     assert data[:8] == b'\x89PNG\r\n\x1a\n', path
     return struct.unpack('>II', data[16:24])
 
-# The Swirl Cloud help center is English only, without a French alternate yet.
-DOCS = '/en/swirl-cloud/docs/'
 manifest = json.loads(Path('dist/page-manifest.json').read_text())
 raw = manifest['documents']
 pages = {path: Page(html) for path, html in raw.items()}
@@ -81,13 +79,10 @@ for path, page in pages.items():
     assert page.meta['og:image:alt'] == page.meta['twitter:image:alt'] == page.titles[0]
     assert page.meta['twitter:card'] == 'summary_large_image'
     alts = page.alternates()
-    if path.startswith(DOCS):
-        assert set(alts) == {'en', 'x-default'} and alts['x-default'] == alts['en'], path
-    else:
-        assert set(alts) == {'fr', 'en', 'x-default'}
-        assert alts['x-default'] == alts['fr']
+    assert set(alts) == {'fr', 'en', 'x-default'}
+    assert alts['x-default'] == alts['fr']
     assert alts[page.lang] == page.canonical()
-    for lang in set(alts) - {'x-default'}:
+    for lang in ('fr', 'en'):
         other = pages[urlsplit(alts[lang]).path]
         assert other.lang == lang and other.alternates() == alts, ('non-reciprocal hreflang', path)
     assert len(page.graphs) == 1
@@ -116,12 +111,10 @@ for path, page in pages.items():
         faq = page.entities('FAQPage')
         assert len(faq) == 1 and all(q['acceptedAnswer']['text'] for q in faq[0]['mainEntity']), path
         assert not page.entities('Service'), path
-        # The overview links to every product detail page in its language, and
-        # to the documentation, which is English in both.
+        # The overview links to every product detail page in its language.
         hrefs = {a.get('href') for tag, a in page.links if tag == 'a'}
-        details = {p for p in pages if p.startswith(path) and p != path and not p.startswith(DOCS)}
+        details = {p for p in pages if p.startswith(path) and p != path}
         assert details and details <= hrefs, ('Product detail pages not linked', path)
-        assert DOCS in hrefs, ('Documentation not linked', path)
     # Every page offers the live chat and the light/dark theme switch.
     assert 'ChatLauncher' in raw[path], ('Chat missing', path)
     assert 'data-theme-toggle' in raw[path] and "localStorage.getItem('theme')" in raw[path], ('Theme switch missing', path)
@@ -132,10 +125,6 @@ for path, page in pages.items():
         article = page.entities('Article')
         assert len(article) == 1 and article[0]['headline'] == page.h1s[0], path
         assert article[0]['datePublished'] <= article[0]['dateModified'], path
-        assert webpages[0]['mainEntity']['@id'] == article[0]['@id']
-    if path.startswith(DOCS) and path != DOCS:
-        article = page.entities('TechArticle')
-        assert len(article) == 1 and article[0]['headline'] == page.h1s[0], path
         assert webpages[0]['mainEntity']['@id'] == article[0]['@id']
     if page.entities('Service') and not home:
         assert len(page.entities('Service')) == 1 and len(page.entities('FAQPage')) == 1, path
@@ -176,13 +165,6 @@ for home, hub, prefix in [('/', '/projets/', '/projets/'), ('/en/', '/en/project
     people = page.entities('Person')
     assert len(people) == 1 and people[0]['sameAs'] == ['https://www.linkedin.com/in/chefzaid/']
 
-# The documentation home lists and links every help page.
-docs = {path for path in pages if path.startswith(DOCS) and path != DOCS}
-listed = pages[DOCS].entities('ItemList')[0]['itemListElement']
-assert docs and {item['url'] for item in listed} == {origin + path for path in docs}
-assert docs <= {a.get('href') for tag, a in pages[DOCS].links if tag == 'a'}
-print(f'{len(docs)} help pages listed and linked from the documentation home')
-
 for lang, html in manifest['notFound'].items():
     page = Page(html)
     assert page.lang == lang and len(page.h1s) == 1 and 'ChatLauncher' in html
@@ -200,8 +182,8 @@ for url in urls:
     path = urlsplit(url.findtext('s:loc', namespaces=ns)).path
     alts = {link.attrib['hreflang']: link.attrib['href'] for link in url.findall('x:link', ns)}
     assert alts == pages[path].alternates()
-    # Only guides and help pages carry a real modification date (`updated`).
-    articles = pages[path].entities('Article') or pages[path].entities('TechArticle')
+    # Only guides carry a real modification date (`updated`).
+    articles = pages[path].entities('Article')
     lastmod = url.findtext('s:lastmod', namespaces=ns)
     if articles:
         assert lastmod == articles[0]['dateModified'], path

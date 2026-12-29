@@ -16,12 +16,7 @@ import {
   type Lang,
 } from '@/data/portfolio';
 import { product } from '@/data/product';
-import {
-  helpPath,
-  productPagePath,
-  productPath,
-  servicePath,
-} from '@/data/site';
+import { productPagePath, productPath, servicePath } from '@/data/site';
 import SoftwareLifecycle from './SoftwareLifecycle';
 import SiteFooter from './SiteFooter';
 interface Props {
@@ -135,12 +130,8 @@ export default function Portfolio({
               {t('Comment elle fonctionne', 'How it works')}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <a
-              className="text-link"
-              href={helpPath}
-              hrefLang={en ? undefined : 'en'}
-            >
-              {t('La documentation (en anglais)', 'The documentation')}
+            <a className="text-link" href={productPagePath('security', lang)}>
+              {t('Sécurité et conformité', 'Security and compliance')}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
