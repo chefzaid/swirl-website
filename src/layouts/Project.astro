@@ -11,6 +11,7 @@ interface Props { project: Project; lang: Lang; }
 const { project, lang } = Astro.props;
 const en = lang === 'en';
 const path = projectPath(project.id, lang);
+const detail = localizeCaseStudy(project.id, lang);
 const related = projects.filter(p => p.id !== project.id && p.sector === project.sector).slice(0, 2);
 const expertise = services.filter(service => projectServices(project.id).includes(service.id));
 const title = en
@@ -39,8 +40,8 @@ const caseStudy = {
       <ul class="tags case-tags" aria-label={en ? 'Project domains' : 'Domaines du projet'}>{project.tags[lang].map(tag => <li>{tag}</li>)}</ul>
     </header>
     <section class="case-body" aria-labelledby="project-heading">
-      <h2 id="project-heading">{en ? 'The project' : 'Le projet'}</h2>
-      <ProjectCaseStudy lang={lang} caseStudy={localizeCaseStudy(project.caseStudy, lang)} />
+      <h2 id="project-heading">{detail.subtitle}</h2>
+      <ProjectCaseStudy lang={lang} caseStudy={detail} />
       <p class="case-expertise">{en ? 'Related expertise:' : 'Expertises associées :'} {expertise.map((service, index) => <>{index > 0 && ', '}<a href={servicePath(service.id, lang)}>{service.title[lang]}</a></>)}</p>
     </section>
     <ContactCta lang={lang} action="project"

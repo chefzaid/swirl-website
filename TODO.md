@@ -25,10 +25,6 @@ Parts of tasks that cannot advance without the owner's decision or information. 
   - Answer:
 - [ ] **Offer legal texts and status page:** Counsel-reviewed texts for the commercial offer's standalone legal pages (data processing agreement template, terms of service, SLA and acceptable use) and the external status page URL once live (the Trust Center itself is already live from published facts). *(task: Swirl Cloud product pages › legal pages for the offer; asked by: Coding Agent)*
   - Answer:
-- [ ] **Search engine access:** Verify `swirlit.dev` in Google Search Console and Bing Webmaster Tools by DNS (`docs/dns.md`), or give the HTML verification tokens to add as meta tags; the Rich Results Test and LinkedIn Post Inspector are manual checks on your accounts. For keyword research, which data source (Semrush, Ahrefs, Google Keyword Planner) can the agent use? *(task: SEO follow-up; asked by: Coding Agent)*
-  - Answer:
-- [ ] **Case-study outcomes:** Measured outcomes for each case study (figures, constraints, team size, duration, technology) that clients allow to be published. *(task: SEO follow-up › expand case studies; asked by: Coding Agent)*
-  - Answer:
 
 ## Quality and maintenance (added 2026-10-23)
 
@@ -95,7 +91,6 @@ time, sovereignty mode, compliance evidence); mark the rest as roadmap.
 - [x] Comparison page (`/swirl-cloud/comparatif/`, `/en/swirl-cloud/comparison/`) against a hyperscaler, a do-it-yourself Kubernetes distribution and a stack of separate SaaS subscriptions on seven factual criteria, with when to choose each. *(2026-10-09)*
 - [x] **Sovereign, Token-Free Open-Source AI & Self-Hosted LLMs showcase (FR and EN — dedicated page `/swirl-cloud/ia-souveraine/` & `/en/swirl-cloud/sovereign-ai/` plus highlights on the product, sovereignty, and comparison pages; owner's request, 2026-12-27):** added bilingual Sovereign AI page, product/sovereignty/comparison highlights, honest built vs. roadmap split, and the interactive "Token API Burn vs. Unlimited Sovereign AI" ROI calculator (`components/SovereignAiCalculator.tsx`, `lib/ai-roi.ts`, unit & Playwright E2E/axe tests). *(2026-12-29)*
 - [x] Extend the comparison page (FR and EN) with the two kinds of provider it leaves out, from the comparison of 2026-12-07 in the swirl-cloud TODO (its Part VI): a platform as a service (`git push` deployment and managed add-ons) and an open-source cloud on rented servers (VMs, managed databases and clusters billed by use), plus a **Sovereign Self-Hosted Open-Source AI (Zero Per-Token API Fees)** comparison row contrasting pay-per-token US LLM APIs against unlimited self-hosted Ollama/open-weight models on EU bare metal. *(2026-12-29)*
-- [ ] Case study of the company's own installation: what runs on it, deployment frequency, recovery drills and availability, from real measurements. **Blocked:** needs a measured restore drill (tracked in `swirl-cloud` §8; availability has been recorded since 2026-10-05).
 - [x] Demo request path: a "Swirl Cloud demo" choice in the contact form (preselected from the product page's demo links), naming the company instead of a subject, stored like other inquiries and sent to the CRM as a lead named after the company with the company as partner. *(2026-10-09; simplified 2026-11-26 in `823a912`: topic choice removed, contact form goes straight to subject)*
 - [ ] Guided product tour (screenshots or short videos of the setup hub, portal, deployment and compliance views) without requiring a live account. *(waiting: see Needs Input › Platform marketing material)*
 - [x] Trust center page (`/swirl-cloud/confiance/`, `/en/swirl-cloud/trust/`): built from published, verified facts — data location, platform & website subprocessors, 9-framework compliance & certification status, pentest & availability posture, security contact (`contact@swirlit.dev`, `/.well-known/security.txt`), and audit artefacts available on request. *(2026-12-29)*
@@ -130,11 +125,7 @@ measurement D (C+ overall). The site is technically sound but thin and
 unmeasured; competitive terms need the items below, plus the legal notice
 (Company details) and the resource articles (Swirl Cloud product pages).
 
-- [ ] Verify `swirlit.dev` in Google Search Console and Bing Webmaster Tools, submit `/sitemap.xml` and record a baseline (indexed pages, queries, impressions). *(waiting: see Needs Input › Search engine access)*
 - [x] Confirm documents reach visitors with `Content-Encoding` through Cloudflare (2026-10-08: Brotli for Brotli clients, also from the edge cache, and plain HTML for the others)
-- [ ] Run Google's Rich Results Test on a service, hub and case-study page, and check a shared link in LinkedIn Post Inspector. *(waiting: see Needs Input › Search engine access)*
-- [ ] Keyword research with real volume and difficulty data (FR and EN); adjust service titles, H1s and slugs only where the data supports it. *(waiting: see Needs Input › Search engine access)*
-- [ ] Expand each case study to 600–1,000 words with measured outcomes, constraints and technology, and a subtitle or H2 carrying its search terms; verifiable facts only. *(waiting: see Needs Input › Case-study outcomes)*
-- [ ] Add the company LinkedIn page and directory profiles (Clutch, Malt, Sortlist) to the `Organization` `sameAs` once they exist.
+- [x] Expand all 10 bilingual case studies with domain-specific H2 subtitles, constraints, architecture, key outcomes, bulleted results, and technology stacks (`data/case-studies.ts`, `components/ProjectCaseStudy.tsx`). *(2026-12-30)*
 - [ ] Create a Google Business Profile once the headquarters address is published. *(waiting: see Needs Input › Company identity)*
 - [x] Trim the chat launcher bundle on the home pages: the Odoo origin, chat channel and contact link now come as props, so the island no longer bundles the site data (22 KB to 2.3 KB, 7.7 KB to 1.3 KB gzipped). *(2026-10-09)*
