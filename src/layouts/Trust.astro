@@ -1,0 +1,62 @@
+---
+import CloudPage from './CloudPage.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import type { Lang } from '../../data/portfolio';
+import { trust as page } from '../../data/trust';
+import { absoluteUrl, privacyPath, productPagePath, siteConfig } from '../../data/site';
+import { faqJsonLd } from '../../lib/utils';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const canonical = absoluteUrl(productPagePath('trust', lang));
+---
+<CloudPage
+  lang={lang} tab="trust" breadcrumbName={en ? 'Trust center' : 'Centre de confiance'}
+  title={page.title[lang]} description={page.description[lang]}
+  heading={page.heading[lang]} accent={page.accent[lang]} lead={page.lead[lang]}
+  jumpHref="#subprocessors" jumpLabel={en ? 'Review subprocessors and security contact' : 'Voir sous-traitants et contact sécurité'}
+  tags={page.tags} tagsLabel={en ? 'Trust highlights' : 'Repères de confiance'}
+  structuredData={[faqJsonLd(canonical, lang, page.faq)]}
+  ctaHeading={en ? 'Need our security documentation for a vendor review?' : 'Besoin de nos éléments pour une revue fournisseur ?'}
+  ctaText={en
+    ? 'Ask for our external-services inventory, control mappings or a live walkthrough of the Compliance Evidence dashboard.'
+    : 'Demandez notre inventaire des services externes, la correspondance des contrôles ou une démonstration en direct du tableau de bord de conformité.'}>
+  <section class="service-section" aria-labelledby="pillars-heading">
+    <h2 id="pillars-heading">{en ? 'Security & compliance posture' : 'Posture sécurité et conformité'}</h2>
+    <div class="service-capabilities">
+      {page.pillars.map(card => <section class="service-card"><h3>{card.title[lang]}</h3><p>{card.text[lang]}</p></section>)}
+    </div>
+    <p class="case-more"><a class="text-link" href={productPagePath('security', lang)}>{en
+      ? 'Explore all 27 controls mapped across 9 frameworks'
+      : 'Consulter les 27 contrôles rattachés à 9 référentiels'} <span aria-hidden="true">↗</span></a></p>
+  </section>
+  <section class="service-section" id="subprocessors" aria-labelledby="subprocessors-heading">
+    <h2 id="subprocessors-heading">{en ? 'Subprocessors & external services' : 'Sous-traitants et services externes'}</h2>
+    <p class="product-intro">{page.subprocessorsIntro[lang]}</p>
+    <div class="service-capabilities">
+      {page.subprocessors.map(card => <section class="service-card"><h3>{card.title[lang]}</h3><p>{card.text[lang]}</p></section>)}
+    </div>
+    <p class="case-more">
+      <a class="text-link" href={productPagePath('sovereignty', lang)}>{en
+        ? 'Full platform external-services inventory'
+        : 'Inventaire complet des services externes de la plateforme'} <span aria-hidden="true">↗</span></a>
+      {' · '}
+      <a class="text-link" href={privacyPath(lang)}>{en
+        ? 'Website privacy notice'
+        : 'Politique de confidentialité du site'} <span aria-hidden="true">↗</span></a>
+    </p>
+  </section>
+  <section class="service-section" id="contact-security" aria-labelledby="contact-security-heading">
+    <h2 id="contact-security-heading">{en ? 'Security contact & audit artefacts' : 'Contact sécurité et dossiers d’audit'}</h2>
+    <div class="service-capabilities">
+      {page.documents.map(card => <section class="service-card"><h3>{card.title[lang]}</h3><p>{card.text[lang]}</p></section>)}
+    </div>
+    <p class="case-more">
+      <a class="text-link" href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(en ? 'Security or compliance request' : 'Demande sécurité ou conformité')}`}>{siteConfig.email} <span aria-hidden="true">↗</span></a>
+      {' · '}
+      <a class="text-link" href="/.well-known/security.txt">/.well-known/security.txt <span aria-hidden="true">↗</span></a>
+    </p>
+  </section>
+  <FaqSection lang={lang} items={page.faq} />
+</CloudPage>

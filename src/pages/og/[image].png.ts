@@ -7,6 +7,7 @@ import { howItWorks } from '../../../data/how-it-works';
 import { sovereignAi } from '../../../data/sovereign-ai';
 import { security } from '../../../data/security';
 import { sovereignty } from '../../../data/sovereignty';
+import { trust } from '../../../data/trust';
 import { comparison } from '../../../data/comparison';
 import {
   documentRoutes,
@@ -68,6 +69,7 @@ function card({ page, lang }: DocumentRoute, heading = ''): SocialCard {
         'sovereign-ai': sovereignAi,
         security,
         sovereignty,
+        trust,
         comparison,
       }[page.id];
       return {

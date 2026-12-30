@@ -136,7 +136,8 @@ for path, page in pages.items():
         href = a.get('href', '')
         if href.startswith('/'):
             target = urlsplit(href)
-            assert target.path in pages, ('broken internal document link', path, href)
+            static_asset = (CLIENT / target.path.lstrip('/')).is_file()
+            assert target.path in pages or static_asset, ('broken internal document link', path, href)
             if target.fragment:
                 assert target.fragment in pages[target.path].ids, ('missing link target', path, href)
     print(path + ': metadata, social card, language pairing and structured data OK')

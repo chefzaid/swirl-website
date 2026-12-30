@@ -14,6 +14,8 @@ const pages = [
   '/en/swirl-cloud/sovereign-ai/',
   '/swirl-cloud/securite-conformite/',
   '/en/swirl-cloud/sovereignty/',
+  '/swirl-cloud/confiance/',
+  '/en/swirl-cloud/trust/',
   '/swirl-cloud/comparatif/',
   '/en/resources/',
   '/ressources/checklist-nis2/',

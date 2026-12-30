@@ -83,6 +83,14 @@ export const cloudGroups: CloudGroup[] = [
         href: page('sovereignty'),
       },
       {
+        label: { fr: 'Centre de confiance', en: 'Trust center' },
+        text: {
+          fr: 'Localisation, sous-traitants, contact sécurité',
+          en: 'Data location, subprocessors, security contact',
+        },
+        href: page('trust'),
+      },
+      {
         label: { fr: 'Guides réglementaires', en: 'Regulation guides' },
         text: {
           fr: 'NIS2, DORA, CRA, Cloud Act…',
@@ -130,5 +138,10 @@ export const cloudTabs: {
     id: 'sovereignty',
     label: { fr: 'Souveraineté', en: 'Sovereignty' },
     href: page('sovereignty'),
+  },
+  {
+    id: 'trust',
+    label: { fr: 'Confiance', en: 'Trust' },
+    href: page('trust'),
   },
 ];

@@ -86,6 +86,7 @@ const productPageSlugs = {
   'sovereign-ai': { fr: 'ia-souveraine', en: 'sovereign-ai' },
   security: { fr: 'securite-conformite', en: 'security-compliance' },
   sovereignty: { fr: 'souverainete', en: 'sovereignty' },
+  trust: { fr: 'confiance', en: 'trust' },
   comparison: { fr: 'comparatif', en: 'comparison' },
 } satisfies Record<string, Bilingual>;
 export type ProductPage = keyof typeof productPageSlugs;
@@ -155,6 +156,7 @@ export const relatedArticles: Record<
     'leaving-a-hyperscaler',
     'dora-ict-suppliers',
   ],
+  trust: ['nis2-checklist', 'dora-ict-suppliers', 'cloud-act'],
   comparison: [
     'sovereign-open-source-ai',
     'leaving-a-hyperscaler',

@@ -6,6 +6,7 @@ import { howItWorks } from '../../data/how-it-works';
 import { sovereignAi } from '../../data/sovereign-ai';
 import { security } from '../../data/security';
 import { sovereignty } from '../../data/sovereignty';
+import { trust } from '../../data/trust';
 import { comparison } from '../../data/comparison';
 import {
   absoluteUrl,
@@ -72,6 +73,11 @@ export async function GET() {
       'Swirl Cloud sovereignty',
       productPagePath('sovereignty', 'en'),
       sovereignty.description.en,
+    ),
+    link(
+      'Swirl Cloud trust center',
+      productPagePath('trust', 'en'),
+      trust.description.en,
     ),
     link(
       'Swirl Cloud compared',

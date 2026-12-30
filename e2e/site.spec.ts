@@ -87,6 +87,7 @@ test('the Swirl Cloud menu groups the product pages and regulation guides', asyn
     /How it works/,
     /Security and compliance/,
     /Sovereignty/,
+    /Trust center/,
     /Regulation guides/,
   ])
     await expect(menu.getByRole('link', { name })).toBeVisible();
