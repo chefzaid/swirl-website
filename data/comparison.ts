@@ -170,8 +170,8 @@ export const comparison = {
       name: { fr: 'IA souveraine et LLM', en: 'Sovereign AI & LLMs' },
       values: {
         swirl: {
-          fr: 'Modèles open source auto-hébergés sur vos serveurs (Ollama, passerelle OpenAI, RAG Qdrant) à coût fixe, sans facturation au jeton ni sortie vers des API américaines (chat SSO clé en main, point IDE et GPU vLLM sur la feuille de route)',
-          en: 'Self-hosted open-weight models on your servers (Ollama, OpenAI-compatible gateway, Qdrant RAG) at fixed server cost, with zero per-token API fees and zero US egress (turnkey SSO chat, IDE endpoint and GPU vLLM on the roadmap)',
+          fr: 'Modèles open source auto-hébergés sur vos serveurs (Ollama, passerelle OpenAI, espace RAG Console et base vectorielle Qdrant) à coût fixe, sans facturation au jeton ni sortie vers des API américaines (chat SSO clé en main, point IDE et GPU vLLM sur la feuille de route)',
+          en: 'Self-hosted open-weight models on your servers (Ollama, OpenAI-compatible gateway, Console RAG workbench and standalone Qdrant vector DB) at fixed server cost, with zero per-token API fees and zero US egress (turnkey SSO chat, IDE endpoint and GPU vLLM on the roadmap)',
         },
         hyperscaler: {
           fr: 'API LLM facturées au jeton ou instances GPU à l’heure ; requêtes traitées chez le fournisseur, souvent sous juridiction américaine',

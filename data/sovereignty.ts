@@ -296,8 +296,8 @@ export const sovereignty = {
     },
   ],
   downloads: {
-    fr: 'Les images, paquets et chartes Helm proviennent de sources publiques (Docker Hub, Quay, GitHub, Google, AWS, Elastic, Fluent Bit, Kubernetes, les dépôts Helm des projets, Ubuntu, CrowdSec, les signatures ClamAV), qui ne voient que l’adresse qui télécharge et ce qui est téléchargé ; rdap.org vérifie le nom de domaine à l’installation. Chaque image est figée par son empreinte.',
-    en: 'Images, packages and Helm charts come from public sources (Docker Hub, Quay, GitHub, Google, AWS, Elastic, Fluent Bit, Kubernetes, the projects’ Helm repositories, Ubuntu, CrowdSec, ClamAV signatures), which only see the downloading address and what is downloaded; rdap.org checks the domain name during installation. Every image is pinned by its digest.',
+    fr: 'Les images, paquets et chartes Helm proviennent de sources publiques (Docker Hub, Quay, GitHub, Google, AWS, Elastic, Fluent Bit, Kubernetes, les dépôts Helm des projets, Ubuntu, CrowdSec, les signatures ClamAV et, uniquement si le téléchargement de modèles Ollama est explicitement activé, registry.ollama.ai), qui ne voient que l’adresse qui télécharge et ce qui est téléchargé ; rdap.org vérifie le nom de domaine à l’installation. Chaque image est figée par son empreinte.',
+    en: 'Images, packages and Helm charts come from public sources (Docker Hub, Quay, GitHub, Google, AWS, Elastic, Fluent Bit, Kubernetes, the projects’ Helm repositories, Ubuntu, CrowdSec, ClamAV signatures and, only when Ollama model pulls are explicitly enabled, registry.ollama.ai), which only see the downloading address and what is downloaded; rdap.org checks the domain name during installation. Every image is pinned by its digest.',
   },
   roadmap: [
     {

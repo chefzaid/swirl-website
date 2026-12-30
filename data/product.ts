@@ -103,8 +103,8 @@ export const product = {
     {
       title: { fr: 'Accès et identité', en: 'Access and identity' },
       text: {
-        fr: 'Une authentification SSO, en français et en anglais, pour tous les outils d’administration. Les droits d’administrateur sont accordés pour 1 à 24 heures, approuvés, enregistrés et retirés automatiquement.',
-        en: 'Single sign-on, in English and French, for every administration tool. Administrator rights are granted for 1 to 24 hours, approved, recorded and removed automatically.',
+        fr: 'Une authentification SSO, en français, en anglais et en allemand, pour tous les outils d’administration. Les droits d’administrateur sont accordés pour 1 à 24 heures, approuvés, enregistrés et retirés automatiquement.',
+        en: 'Single sign-on, in English, French and German, for every administration tool. Administrator rights are granted for 1 to 24 hours, approved, recorded and removed automatically.',
       },
       stack: ['Keycloak', 'OAuth2 Proxy', 'Traefik', 'Cloudflare'],
     },
@@ -119,8 +119,8 @@ export const product = {
     {
       title: { fr: 'Données et secrets', en: 'Data and secrets' },
       text: {
-        fr: 'Une base relationnelle, un cache et un flux d’événements pour vos applications, avec des identifiants distincts par environnement, et l’analyse antivirus des fichiers reçus. Un coffre-fort conserve les secrets et les transmet aux applications.',
-        en: 'A relational database, caching and event streaming for your applications, with separate credentials per environment, and malware scanning of uploaded files. A secure store holds the secrets and delivers them to applications.',
+        fr: 'Bases relationnelles et documentaires, cache et flux d’événements pour vos applications, avec identifiants distincts par environnement en option pour PostgreSQL, Redis et Kafka, et analyse antivirus des fichiers reçus. Un coffre-fort conserve les secrets et les transmet aux applications.',
+        en: 'Relational and document databases, caching and event streaming for your applications, with opt-in per-environment credentials for PostgreSQL, Redis and Kafka, and malware scanning of uploaded files. A secure store holds the secrets and delivers them to applications.',
       },
       stack: [
         'PostgreSQL',
@@ -165,8 +165,8 @@ export const product = {
     {
       title: { fr: 'Preuves de conformité', en: 'Compliance evidence' },
       text: {
-        fr: 'Des contrôles rattachés à NIS2, ISO/IEC 27001, DORA, au RGPD et aux benchmarks CIS, évalués en continu, un dossier de preuves signé, des revues d’accès, un registre des traitements RGPD et un rapport mensuel conservé 13 mois.',
-        en: 'Controls mapped to NIS2, ISO/IEC 27001, DORA, GDPR and the CIS benchmarks, evaluated continuously, a signed evidence pack, access reviews, GDPR records of processing and a monthly report kept for 13 months.',
+        fr: 'Des contrôles rattachés à 9 référentiels (NIS2, ISO/IEC 27001, DORA, RGPD, CIS, SOC 2, HDS, BSI C5 et BSI IT-Grundschutz), évalués en continu, un dossier de preuves signé, des revues d’accès, un registre des traitements RGPD et un rapport mensuel conservé 13 mois.',
+        en: 'Controls mapped to 9 frameworks (NIS2, ISO/IEC 27001, DORA, GDPR, CIS, SOC 2, HDS, BSI C5 and BSI IT-Grundschutz), evaluated continuously, a signed evidence pack, access reviews, GDPR records of processing and a monthly report kept for 13 months.',
       },
       stack: ['Prometheus', 'Grafana', 'CycloneDX', 'OpenVEX'],
     },
@@ -184,8 +184,8 @@ export const product = {
         en: 'Sovereign self-hosted AI',
       },
       text: {
-        fr: 'Exécution locale de modèles open-weight sur vos serveurs sans facturation au jeton ni sortie externe, passerelle compatible OpenAI avec en-têtes EU AI Act article 50 et recherche RAG cloisonnée par projet.',
-        en: 'Local open-weight model inference on your own servers with zero per-token fees and zero external egress, an OpenAI-compatible gateway with EU AI Act Article 50 headers and project-scoped RAG search.',
+        fr: 'Exécution locale de modèles open-weight sur vos serveurs sans facturation au jeton ni sortie externe, passerelle compatible OpenAI avec en-têtes EU AI Act article 50, espace RAG cloisonné par projet dans la Console Cloud et base vectorielle Qdrant dédiée.',
+        en: 'Local open-weight model inference on your own servers with zero per-token fees and zero external egress, an OpenAI-compatible gateway with EU AI Act Article 50 headers, a project-scoped RAG workbench in the Cloud Console and a standalone Qdrant vector database.',
       },
       stack: ['Ollama', 'Qdrant'],
     },
@@ -206,8 +206,8 @@ export const product = {
     {
       title: { fr: 'Installée chez vous', en: 'Installed on your servers' },
       text: {
-        fr: 'Sur des serveurs loués ou dans vos locaux, par vos équipes ou avec Swirl. Le hub d’installation, en français ou en anglais, vérifie le serveur, ne demande que l’essentiel, installe et contrôle le résultat.',
-        en: 'On rented servers or on your premises, by your team or with Swirl. The setup hub, in English or French, checks the server, asks only what is needed, installs and verifies the result.',
+        fr: 'Sur des serveurs loués ou dans vos locaux, par vos équipes ou avec Swirl. Le hub d’installation, en français, en anglais ou en allemand, vérifie le serveur, ne demande que l’essentiel, installe et contrôle le résultat.',
+        en: 'On rented servers or on your premises, by your team or with Swirl. The setup hub, in English, French or German, checks the server, asks only what is needed, installs and verifies the result.',
       },
     },
     {
@@ -242,8 +242,8 @@ export const product = {
       en: 'Offline installation from a signed bundle, and platform upgrades in a single operation.',
     },
     {
-      fr: 'Des projets en libre-service avec leurs quotas, leurs rôles et leurs bases de données.',
-      en: 'Self-service projects with their own quotas, roles and databases.',
+      fr: 'Des clusters GPU dédiés (vLLM / Kueue), un chat d’entreprise SSO (Open WebUI) et un point d’accès externe/IDE authentifié.',
+      en: 'Dedicated GPU clusters (vLLM / Kueue), turnkey SSO company chat (Open WebUI) and an authenticated external/IDE AI endpoint.',
     },
   ] satisfies Bilingual[],
   faq: [

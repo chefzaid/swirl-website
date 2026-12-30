@@ -11,8 +11,8 @@ export const security = {
     en: 'Swirl Cloud Security and Compliance: NIS2, ISO 27001, DORA',
   },
   description: {
-    fr: 'Les contrôles de Swirl Cloud rattachés à NIS2, ISO/IEC 27001, DORA, au RGPD et aux benchmarks CIS, leurs preuves pour vos audits et notre politique de divulgation.',
-    en: 'Swirl Cloud controls mapped to NIS2, ISO/IEC 27001, DORA, GDPR and the CIS benchmarks, the evidence they give your audits, and our disclosure policy.',
+    fr: 'Les 27 contrôles de Swirl Cloud rattachés à 9 référentiels (NIS2, ISO 27001, DORA, RGPD, CIS, SOC 2, HDS, BSI C5 et Grundschutz) et leurs preuves.',
+    en: 'Swirl Cloud’s 27 controls mapped to 9 frameworks (NIS2, ISO 27001, DORA, GDPR, CIS, SOC 2, HDS, BSI C5 and Grundschutz) and the evidence they produce.',
   },
   heading: {
     fr: 'Une sécurité que vous pouvez prouver.',
@@ -23,10 +23,19 @@ export const security = {
     en: 'Evidence from the running platform.',
   },
   lead: {
-    fr: 'Swirl Cloud rattache ses contrôles à NIS2, ISO/IEC 27001, DORA, au RGPD et aux benchmarks CIS, évalue les contrôles techniques en continu à partir de la plateforme elle-même et rassemble les preuves pour vos auditeurs. Ces preuves soutiennent un audit ; elles ne valent pas certification.',
-    en: 'Swirl Cloud maps its controls to NIS2, ISO/IEC 27001, DORA, GDPR and the CIS benchmarks, evaluates the technical ones continuously from the platform itself and gathers the evidence for your auditors. The evidence supports an audit; it does not certify compliance.',
+    fr: 'Swirl Cloud rattache ses contrôles à 9 référentiels — NIS2, ISO/IEC 27001, DORA, RGPD, CIS, SOC 2, HDS, BSI C5 et BSI IT-Grundschutz — évalue les contrôles techniques en continu à partir de la plateforme elle-même et rassemble les preuves pour vos auditeurs. Ces preuves soutiennent un audit ; elles ne valent pas certification.',
+    en: 'Swirl Cloud maps its controls to 9 frameworks — NIS2, ISO/IEC 27001, DORA, GDPR, CIS, SOC 2, HDS, BSI C5 and BSI IT-Grundschutz — evaluates the technical ones continuously from the platform itself and gathers the evidence for your auditors. The evidence supports an audit; it does not certify compliance.',
   },
-  tags: ['NIS2', 'ISO/IEC 27001', 'DORA', 'GDPR · RGPD', 'CIS'],
+  tags: [
+    'NIS2',
+    'ISO/IEC 27001',
+    'DORA',
+    'GDPR · RGPD',
+    'CIS',
+    'SOC 2',
+    'HDS',
+    'BSI C5',
+  ],
   evidence: [
     {
       title: { fr: 'Cataloguer', en: 'Catalog' },

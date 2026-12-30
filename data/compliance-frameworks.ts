@@ -1,7 +1,16 @@
 import type { Bilingual, Lang } from './portfolio.ts';
 
 // Frameworks the Swirl Cloud controls map to, and how their references read.
-export type Framework = 'nis2' | 'iso27001' | 'dora' | 'gdpr' | 'cis';
+export type Framework =
+  | 'nis2'
+  | 'iso27001'
+  | 'dora'
+  | 'gdpr'
+  | 'cis'
+  | 'soc2'
+  | 'hds'
+  | 'bsi_c5'
+  | 'bsi_grundschutz';
 
 export const frameworkNames: Record<Framework, Bilingual> = {
   nis2: { fr: 'NIS2', en: 'NIS2' },
@@ -9,6 +18,10 @@ export const frameworkNames: Record<Framework, Bilingual> = {
   dora: { fr: 'DORA', en: 'DORA' },
   gdpr: { fr: 'RGPD', en: 'GDPR' },
   cis: { fr: 'CIS', en: 'CIS' },
+  soc2: { fr: 'SOC 2', en: 'SOC 2' },
+  hds: { fr: 'HDS', en: 'HDS' },
+  bsi_c5: { fr: 'BSI C5', en: 'BSI C5' },
+  bsi_grundschutz: { fr: 'BSI IT-Grundschutz', en: 'BSI IT-Grundschutz' },
 };
 
 // Descriptive CIS references; numbered ones read the same in both languages.

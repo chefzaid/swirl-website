@@ -63,6 +63,6 @@ Swirl Cloud already ships and runs live the core sovereign AI foundation on EU b
 
 - **In-cluster Ollama runtime** with zero external egress for open-weight inference;
 - **OpenAI-compatible gateway** (`/v1/ai/openai/chat/completions`) with per-project EUR cost metering and **EU AI Act Article 50** transparency headers;
-- **Qdrant vector database** and a project-scoped **RAG Workbench** with source access control.
+- **Project-scoped RAG Workbench** in the Cloud Console (pgvector-compatible relational storage with source ACLs), plus a standalone **Qdrant** vector database for your applications.
 
 To keep every claim grounded in what is deployed today, the next layers remain clearly marked on the roadmap: a turnkey SSO company chat interface (Open WebUI), an authenticated external/IDE endpoint (`ai.<domain>`), a one-click Console Model Library with air-gapped S3 weight mirroring, and dedicated GPU (`vLLM` / Kueue) clusters. See [Sovereign Open-Source AI on Swirl Cloud](/en/swirl-cloud/sovereign-ai/), [how Swirl Cloud compares](/en/swirl-cloud/comparison/) and [where your data goes](/en/swirl-cloud/sovereignty/).

@@ -28,7 +28,7 @@ export const sovereignAi = {
   },
   tags: [
     'Ollama',
-    'Qdrant RAG',
+    'RAG Workbench · Qdrant',
     'Mistral · Qwen · Llama · DeepSeek',
     'EU AI Act Art. 50',
   ],
@@ -105,12 +105,12 @@ export const sovereignAi = {
     },
     {
       title: {
-        fr: 'Base vectorielle Qdrant et RAG Workbench',
-        en: 'Qdrant vector database & RAG Workbench',
+        fr: 'Espace RAG Workbench et base vectorielle Qdrant',
+        en: 'RAG Workbench & standalone Qdrant vector DB',
       },
       text: {
-        fr: 'Indexation et recherche sémantique cloisonnées par projet avec contrôle d’accès aux sources documentaires, directement dans la Console Web.',
-        en: 'Project-scoped indexing and semantic search with source access control lists, built directly into the Web Console.',
+        fr: 'Indexation et recherche sémantique cloisonnées par projet dans la Console Cloud (stockage compatible pgvector avec contrôle d’accès aux sources), complétées par une base vectorielle Qdrant autonome pour vos applications.',
+        en: 'Project-scoped document indexing and semantic retrieval inside the Cloud Console (pgvector-compatible relational store with source ACLs), paired with a standalone Qdrant vector database for your applications.',
       },
     },
     {

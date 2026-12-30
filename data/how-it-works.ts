@@ -131,8 +131,8 @@ export const howItWorks = {
     {
       title: { fr: 'Répondre au hub', en: 'Answer the hub' },
       text: {
-        fr: 'Le hub, en français ou en anglais, vérifie le serveur, ne pose que les questions d’une installation express (ou toutes en mode avancé) et teste vos jetons avant d’installer.',
-        en: 'The hub, in English or French, checks the server, asks only what an express installation needs (or everything in advanced mode) and tests your tokens before installing.',
+        fr: 'Le hub, en français, en anglais ou en allemand, vérifie le serveur, ne pose que les questions d’une installation express (ou toutes en mode avancé) et teste vos jetons avant d’installer.',
+        en: 'The hub, in English, French or German, checks the server, asks only what an express installation needs (or everything in advanced mode) and tests your tokens before installing.',
       },
     },
     {
@@ -217,18 +217,18 @@ export const howItWorks = {
     },
   ] satisfies Card[],
   measuredIntro: {
-    fr: 'Mesuré sur notre propre installation, un serveur de 16 cœurs et 128 Gio, en décembre 2026.',
-    en: 'Measured on our own installation, one server with 16 cores and 128 GiB, in December 2026.',
+    fr: 'Mesuré sur notre propre installation (plateforme, services IaaS et IA locale), un serveur de 16 cœurs et 128 Gio, fin décembre 2026.',
+    en: 'Measured on our own installation (platform, IaaS services and local AI), one server with 16 cores and 128 GiB, late December 2026.',
   },
   measured: [
     {
       label: {
-        fr: 'Réservé par les services de la plateforme (profil large)',
-        en: 'Reserved by platform services (large profile)',
+        fr: 'Réservé par les services de la plateforme, IaaS et IA inclus',
+        en: 'Reserved by platform, IaaS and local AI services',
       },
       value: {
-        fr: 'environ 8 cœurs et 42 Gio',
-        en: 'about 8 cores and 42 GiB',
+        fr: 'environ 12,4 cœurs et 58 Gio',
+        en: 'about 12.4 cores and 58 GiB',
       },
     },
     {
@@ -237,8 +237,8 @@ export const howItWorks = {
         en: 'Memory in use over 7 days, applications and CI included',
       },
       value: {
-        fr: '45 Gio en moyenne, 66 Gio au pic',
-        en: '45 GiB on average, 66 GiB at peak',
+        fr: '55 Gio en moyenne, 86 Gio au pic',
+        en: '55 GiB on average, 86 GiB at peak',
       },
     },
     {
@@ -247,8 +247,8 @@ export const howItWorks = {
         en: 'Average CPU use over 7 days',
       },
       value: {
-        fr: '5,5 cœurs ; les builds CI prennent le reste',
-        en: '5.5 cores; CI builds use the rest',
+        fr: '4,7 cœurs ; les builds CI prennent le reste',
+        en: '4.7 cores; CI builds use the rest',
       },
     },
     {
