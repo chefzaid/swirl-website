@@ -121,8 +121,10 @@ lists messages.
 - **CRM:** every inquiry is queued and sent to Odoo as a lead, retried until
   Odoo accepts it, never twice. The chat button opens Odoo Live Chat.
 - **Email:** optional notifications through Resend (or Microsoft Graph).
-- **Retention:** inquiries are not deleted automatically yet; the period waits
-  on a decision (`TODO.md`).
+- **Retention:** inquiries accepted by Odoo CRM (and their queue rows) are
+  automatically deleted from the website database after 90 days; expired
+  rate-limit records are purged hourly (`runtime/retention.ts`). Prospect leads
+  in Odoo are retained up to 3 years after last contact (`src/layouts/Privacy.astro`).
 
 Inspect a local database without changing it:
 

@@ -4,6 +4,7 @@ import { SqliteContactDatabase } from './sqlite.ts';
 import { PostgresContactDatabase } from './postgres.ts';
 import { NotificationDispatcher } from './notifications.ts';
 import { CrmDispatcher } from './crm.ts';
+import { startRetentionPoller } from './retention.ts';
 import { parseHttpOrigin } from './server.ts';
 import { odooConfigured } from '../server/odoo.ts';
 
@@ -56,6 +57,7 @@ export async function createContactRuntime(options: {
   };
   let stopNotifications: (() => Promise<void>) | undefined;
   const stopCrm = crm?.start();
+  const stopRetention = startRetentionPoller(database);
   if (database instanceof PostgresContactDatabase) {
     const dispatcher = new NotificationDispatcher(database, env);
     database.deliverNotification = (id) => dispatcher.deliver(id);
@@ -66,6 +68,7 @@ export async function createContactRuntime(options: {
     healthy: () => database.healthy(),
     async close() {
       await stopNotifications?.();
+      await stopRetention();
       await stopCrm?.();
       await database.close();
     },
